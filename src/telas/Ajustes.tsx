@@ -1,0 +1,49 @@
+import { useState } from "react";
+import { para, toca, tomGrave, useTocador } from "../audio/tocador";
+import { extrasVazios, geraCopia, METAS, mudaExtras, restauraCopia, useExtras } from "../nucleo/extras";
+import { zera } from "../nucleo/progresso";
+
+const TEMAS = [["", "Igual ao aparelho"], ["claro", "Claro"], ["escuro", "Escuro"]] as const;
+
+export function Ajustes() {
+  const { meta } = useExtras(), { chave } = useTocador();
+  const [tema, setTema] = useState(document.documentElement.dataset.tema ?? "");
+  const [aviso, setAviso] = useState<{ ok: boolean; texto: string } | null>(null);
+  const [confirma, setConfirma] = useState(false);
+  const mudaTema = (t: string) => {
+    if (t) document.documentElement.dataset.tema = t; else delete document.documentElement.dataset.tema;
+    try { if (t) localStorage.setItem("ausculta-tema", t); else localStorage.removeItem("ausculta-tema"); } catch { /* modo privado */ }
+    setTema(t);
+  };
+  const baixa = () => {
+    const a = document.createElement("a"), u = URL.createObjectURL(new Blob([geraCopia()], { type: "application/json" }));
+    a.href = u; a.download = `ausculta-${new Date().toLocaleDateString("sv")}.json`; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000);
+  };
+  const abre = async (f?: File) => {
+    if (!f) return;
+    try { restauraCopia(await f.text()); setAviso({ ok: true, texto: "Progresso restaurado." }); }
+    catch { setAviso({ ok: false, texto: "Este arquivo não é uma cópia do Ausculta. Escolha o arquivo .json que você baixou aqui." }); }
+  };
+  return (
+    <section className="inicio">
+      <h1>Ajustes</h1>
+      <fieldset><legend>Meta por dia</legend><div className="escolhas">{METAS.map((m) => <button key={m} aria-pressed={meta === m} onClick={() => mudaExtras({ meta: m })}>{m} sons</button>)}</div></fieldset>
+      <fieldset><legend>Aparência</legend><div className="escolhas">{TEMAS.map(([k, n]) => <button key={k} aria-pressed={tema === k} onClick={() => mudaTema(k)}>{n}</button>)}</div></fieldset>
+      <h2>Fones</h2>
+      <p>B3, B4 e o ruflar mitral são graves e quase somem no alto-falante do celular. O teste toca pulsos graves: se você não os ouvir bem, troque de fone.</p>
+      <button className="secundario" onClick={() => (chave === "fone" ? para() : void toca("fone", tomGrave()))}>{chave === "fone" ? "Parar teste" : "Testar o fone"}</button>
+      <h2>Seu progresso</h2>
+      <p>Ele fica só neste aparelho. Para levar a outro, baixe uma cópia e restaure lá.</p>
+      <div className="linha-botoes">
+        <button className="secundario" onClick={baixa}>Baixar cópia</button>
+        <label className="secundario arquivo">Restaurar cópia<input type="file" accept=".json,application/json" onChange={(e) => { void abre(e.target.files?.[0]); e.target.value = ""; }} /></label>
+        {!confirma && <button className="secundario" onClick={() => setConfirma(true)}>Apagar progresso</button>}
+      </div>
+      <p role="status" className={aviso && !aviso.ok ? "erro" : undefined}>{aviso?.texto}</p>
+      {confirma && <><p>Isto apaga respostas, revisões, casos e simulados deste aparelho. Não dá para desfazer.</p>
+        <div className="linha-botoes"><button className="perigo" onClick={() => { zera(); mudaExtras({ ...extrasVazios(), meta }); setConfirma(false); setAviso({ ok: true, texto: "Progresso apagado." }); }}>Apagar tudo</button>
+          <button className="secundario" onClick={() => setConfirma(false)}>Manter</button></div></>}
+    </section>
+  );
+}

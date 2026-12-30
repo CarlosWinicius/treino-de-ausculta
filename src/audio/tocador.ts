@@ -1,11 +1,12 @@
 import { useSyncExternalStore } from "react";
 import { porId } from "../conteudo";
-import { SINTESE, type Som } from "./sintese";
+import { comFrequencia, SINTESE, type Som } from "./sintese";
 
 /* Um único tocador para o app inteiro: iniciar um som para o anterior. */
 
 let ctx: AudioContext | undefined;
 let ganho: GainNode;
+let contato: GainNode;
 let fonte: AudioBufferSourceNode | null = null;
 let pedido = 0;
 let volume = 1;
@@ -27,6 +28,8 @@ function contexto() {
     ganho = ctx.createGain();
     ganho.gain.value = volume;
     ganho.connect(ctx.destination);
+    contato = ctx.createGain();
+    contato.connect(ganho);
   }
   if (ctx.state !== "running") void ctx.resume();
   return ctx;
@@ -34,6 +37,9 @@ function contexto() {
 
 export const tempo = () => ctx?.currentTime ?? 0;
 export function ajustaVolume(v: number) { volume = v; if (ctx) ganho.gain.value = v; }
+
+/** Quanto do som chega ao estetoscópio: muda com o ponto e com a distância dele. */
+export function ajustaContato(v: number) { if (ctx) contato.gain.setTargetAtTime(v, ctx.currentTime, 0.04); }
 
 export function para() {
   pedido++;
@@ -43,9 +49,9 @@ export function para() {
 }
 
 /** Prepara uma versão do som: gravação licenciada, quando existe, ou síntese. */
-export async function prepara(id: string): Promise<Som> {
+export async function prepara(id: string, fc?: number): Promise<Som> {
   const g = porId[id].gravacoes;
-  if (!g.length) return SINTESE[id]();
+  if (!g.length) return fc ? comFrequencia(id, fc) : SINTESE[id]();
   const r = await fetch(`audio/${g[Math.floor(Math.random() * g.length)].arquivo}`);
   if (!r.ok) throw new Error("áudio indisponível");
   const b = await contexto().decodeAudioData(await r.arrayBuffer());
@@ -53,7 +59,7 @@ export async function prepara(id: string): Promise<Som> {
   return { dados, sr: b.sampleRate, janela: Math.min(porId[id].categoria === "cardiaco" ? 4 : 8, b.duration), eventos: [] };
 }
 
-export async function toca(chave: string, som: Som | Promise<Som>) {
+export async function toca(chave: string, som: Som | Promise<Som>, intensidade = 1) {
   para();
   const meu = pedido;
   try {
@@ -65,7 +71,9 @@ export async function toca(chave: string, som: Som | Promise<Som>) {
     fonte = c.createBufferSource();
     fonte.buffer = buf;
     fonte.loop = true;
-    fonte.connect(ganho);
+    fonte.connect(contato);
+    contato.gain.cancelScheduledValues(c.currentTime);
+    contato.gain.setValueAtTime(intensidade, c.currentTime);
     fonte.start();
     muda({ chave, som: s, erro: null, inicio: c.currentTime });
   } catch {

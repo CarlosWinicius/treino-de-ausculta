@@ -2,7 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import type { Som } from "../audio/sintese";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId, type Achado } from "../conteudo";
+import { marcaOuvido } from "../nucleo/extras";
 import { BotaoSom, Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
+import { Nivel } from "../pecas/Dominio";
 import { Ficha } from "../pecas/Ficha";
 
 export function Biblioteca({ item }: { item?: string }) {
@@ -10,22 +12,28 @@ export function Biblioteca({ item }: { item?: string }) {
   return a ? <Detalhe key={a.id} achado={a} /> : <Lista />;
 }
 
+const simples = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
 function Lista() {
   const { chave } = useTocador();
+  const [busca, setBusca] = useState("");
+  const alvo = simples(busca.trim()), achados = ACHADOS.filter((a) => simples(`${a.nome} ${a.causas} ${a.onde}`).includes(alvo));
   return (
     <section>
       <h1>Biblioteca de sons</h1>
-      <p className="lide">{ACHADOS.length} achados, já com o nome. Abra um deles para ver onde auscultar e por que soa assim.</p>
+      <p className="lide">{ACHADOS.length} achados com nome, local, causas e a explicação de cada som.</p>
+      <label className="busca">Buscar por achado, causa ou local<input type="search" value={busca} onChange={(e) => setBusca(e.target.value)} placeholder="Ex.: febre reumática" /></label>
       <ErroSom />
+      {!achados.length && <p>Nenhum achado com “{busca}”. Tente uma palavra só, como “ápice” ou “asma”.</p>}
       <div className="colunas">
-        {(["cardiaco", "pulmonar"] as const).map((c) => (
+        {(["cardiaco", "pulmonar"] as const).filter((c) => achados.some((a) => a.categoria === c)).map((c) => (
           <div key={c} data-cat={c}>
-            <h2>{c === "cardiaco" ? "Cardíacos" : "Pulmonares"}</h2>
+            <h2>{c === "cardiaco" ? "Coração" : "Pulmão"}</h2>
             <ul className="acervo">
-              {ACHADOS.filter((a) => a.categoria === c).map((a) => {
+              {achados.filter((a) => a.categoria === c).map((a) => {
                 const k = `lista:${a.id}`;
-                return <li key={a.id}><a href={`#/biblioteca/${a.id}`}>{a.nome}</a>
-                  <BotaoSom tocando={chave === k} aoTocar={() => (chave === k ? para() : void toca(k, prepara(a.id)))}>{a.nome}</BotaoSom></li>;
+                return <li key={a.id}><a href={`#/biblioteca/${a.id}`}>{a.nome}</a><Nivel id={a.id} />
+                  <BotaoSom tocando={chave === k} aoTocar={() => { if (chave === k) para(); else { marcaOuvido(a.id); void toca(k, prepara(a.id)); } }}>{a.nome}</BotaoSom></li>;
               })}
             </ul>
           </div>
@@ -50,7 +58,7 @@ function Detalhe({ achado }: { achado: Achado }) {
     <article>
       <a className="voltar" href="#/biblioteca">Todos os sons</a>
       <div className="cabeca-ficha">
-        <Diafragma tocando={chave === minha} aoTocar={() => { if (chave === minha) para(); else if (som) void toca(minha, som); }} rotulo={achado.nome} categoria={achado.categoria} />
+        <Diafragma tocando={chave === minha} aoTocar={() => { if (chave === minha) para(); else if (som) { marcaOuvido(achado.id); void toca(minha, som); } }} rotulo={achado.nome} categoria={achado.categoria} />
         <div><h1 ref={titulo} tabIndex={-1}>{achado.nome}</h1><Volume /><ErroSom /></div>
       </div>
       {som && <Ficha achado={achado} som={som} chave={minha} />}

@@ -11,15 +11,15 @@ export default defineConfig({
       registerType: "autoUpdate",
       workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2,mp3}"] },
       manifest: {
-        name: "Treino de ausculta",
+        name: "Ausculta",
         short_name: "Ausculta",
         description: "Treino de ausculta cardíaca e pulmonar",
         lang: "pt-BR",
         display: "standalone",
         start_url: "./",
         scope: "./",
-        background_color: "#1b1d20",
-        theme_color: "#1b1d20",
+        background_color: "#3d1024",
+        theme_color: "#3d1024",
         icons: [
           { src: "icone-192.png", sizes: "192x192", type: "image/png" },
           { src: "icone-512.png", sizes: "512x512", type: "image/png" },

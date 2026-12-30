@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import type { Som } from "../audio/sintese";
-import { para, prepara, toca, tomGrave, useTocador } from "../audio/tocador";
+import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId, type Categoria } from "../conteudo";
+import { trilhaPorId, type Trilha } from "../conteudo/trilhas";
 import { montaPergunta, type Passo, type Pergunta } from "../nucleo/perguntas";
 import { conclui, montaSessao, progresso, registra, useProgresso, vencidos } from "../nucleo/progresso";
 import { Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
@@ -12,38 +13,41 @@ const FILTROS: [Filtro, string][] = [["misto", "Todos"], ["cardiaco", "Cardíaco
 const PASSOS = ["Identificar", "Onde auscultar", "Aprofundar"];
 const idPorNome = new Map(ACHADOS.map((a) => [a.nome, a.id]));
 
-export function Treinar() {
+export function Treinar({ trilha: item }: { trilha?: string }) {
+  const trilha = item ? trilhaPorId[item] : undefined;
   const [sessao, setSessao] = useState<{ n: number; ids: string[]; completo: boolean } | null>(null);
   const [cat, setCat] = useState<Filtro>("misto");
   const [completo, setCompleto] = useState(true);
-  const inicia = () => setSessao((s) => ({ n: (s?.n ?? 0) + 1, ids: montaSessao(progresso(), cat, Date.now()), completo }));
+  const inicia = () => setSessao((s) => ({ n: (s?.n ?? 0) + 1, ids: montaSessao(progresso(), cat, Date.now(), 10, Math.random, trilha?.sons), completo }));
   if (sessao) return <Sessao key={sessao.n} {...sessao} aoSair={() => { para(); setSessao(null); }} aoRepetir={inicia} />;
-  return <Inicio {...{ cat, setCat, completo, setCompleto, inicia }} />;
+  return <Inicio {...{ cat, setCat, completo, setCompleto, inicia, trilha }} />;
 }
 
-function Inicio({ cat, setCat, completo, setCompleto, inicia }: {
-  cat: Filtro; setCat: (c: Filtro) => void; completo: boolean; setCompleto: (b: boolean) => void; inicia: () => void;
+function Inicio({ cat, setCat, completo, setCompleto, inicia, trilha }: {
+  cat: Filtro; setCat: (c: Filtro) => void; completo: boolean; setCompleto: (b: boolean) => void; inicia: () => void; trilha?: Trilha;
 }) {
   const p = useProgresso(), aRever = vencidos(p, Date.now()), novos = ACHADOS.length - Object.keys(p.cartoes).length;
-  const { chave } = useTocador();
   return (
     <section className="inicio">
-      <h1>Ouça e diga qual é o achado</h1>
-      <p className="lide">{Object.keys(p.cartoes).length
+      <h1>{trilha ? `Treinar: ${trilha.nome}` : "Ouça e diga qual é o achado"}</h1>
+      <p className="lide">{trilha ? `Só os ${trilha.sons.length} sons desta trilha, em ordem sorteada.` : Object.keys(p.cartoes).length
         ? `Hoje: ${aRever} ${aRever === 1 ? "som" : "sons"} para rever e ${novos} ${novos === 1 ? "novo" : "novos"}. O que você erra volta antes.`
         : "São 10 sons por sessão. O que você erra volta antes, e o que você acerta volta dias depois."}</p>
-      <fieldset><legend>Sons</legend><div className="escolhas">
+      {!trilha && <fieldset><legend>Sons</legend><div className="escolhas">
         {FILTROS.map(([k, n]) => <button key={k} aria-pressed={cat === k} onClick={() => setCat(k)}>{n}</button>)}
-      </div></fieldset>
+      </div></fieldset>}
       <fieldset><legend>Perguntas por som</legend><div className="escolhas">
         <button aria-pressed={completo} onClick={() => setCompleto(true)}>Três: achado, local e raciocínio</button>
         <button aria-pressed={!completo} onClick={() => setCompleto(false)}>Uma: só o achado</button>
       </div></fieldset>
       <button className="principal" onClick={inicia}>Começar a sessão</button>
-      <div className="fone">
-        <p><strong>Use fones de ouvido.</strong> B3, B4 e o ruflar mitral são graves e quase somem no alto-falante do celular. O teste toca pulsos graves: se você não os ouvir bem, troque de fone.</p>
-        <button className="secundario" onClick={() => (chave === "fone" ? para() : toca("fone", tomGrave()))}>{chave === "fone" ? "Parar teste" : "Testar o fone"}</button>
-      </div>
+      <p className="nota">Use fones de ouvido: os sons graves quase somem no alto-falante. <a href="#/ajustes">Testar o fone</a></p>
+      {!trilha && <>
+        <h2>Outros jeitos de treinar</h2>
+        <ul className="linhas">
+          <li><a href="#/comparar"><strong>Comparar sons parecidos</strong><span>Dois sons lado a lado e um teste às cegas.</span></a></li>
+          <li><a href="#/simulado"><strong>Simulado com tempo</strong><span>Prova de 10 ou 20 sons, com relatório no fim.</span></a></li>
+        </ul></>}
     </section>
   );
 }

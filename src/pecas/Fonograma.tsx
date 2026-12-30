@@ -5,7 +5,7 @@ import { tempo, useTocador } from "../audio/tocador";
 const L = 720, A = 210, TOPO = 40, BASE = 158;
 
 /** Forma de onda com as marcações do som e um cursor que acompanha o áudio. */
-export function Fonograma({ som, chave, categoria }: { som: Som; chave: string; categoria: string }) {
+export function Fonograma({ som, chave, categoria, cego }: { som: Som; chave: string; categoria: string; cego?: boolean }) {
   const { chave: tocando, inicio } = useTocador();
   const cursor = useRef<SVGLineElement>(null);
   const x = (t: number) => (t / som.janela) * L;
@@ -40,17 +40,17 @@ export function Fonograma({ som, chave, categoria }: { som: Som; chave: string; 
     return eventos.map(({ px, larg }) => { let l = fim.findIndex((f) => px > f + 4); if (l < 0) l = 1; fim[l] = px + larg; return l; });
   };
   const largura = (t: string) => t.length * 7.4;
-  const pontos = som.eventos.filter((e) => e.ate === undefined && e.t >= 0 && e.t < som.janela).sort((a, b) => a.t - b.t);
-  const trechos = som.eventos.filter((e) => e.ate !== undefined).sort((a, b) => a.t - b.t);
+  const pontos = cego ? [] : som.eventos.filter((e) => e.ate === undefined && e.t >= 0 && e.t < som.janela).sort((a, b) => a.t - b.t);
+  const trechos = cego ? [] : som.eventos.filter((e) => e.ate !== undefined).sort((a, b) => a.t - b.t);
   const px = pontos.map((e) => Math.min(Math.max(x(e.t) - largura(e.rotulo) / 2, 0), L - largura(e.rotulo)));
   const lp = linhas(pontos.map((e, i) => ({ px: px[i], larg: largura(e.rotulo) })));
   const tx = trechos.map((e) => Math.min(x(e.t) + 6, L - largura(e.rotulo)));
   const lt = linhas(trechos.map((e, i) => ({ px: tx[i], larg: Math.max(largura(e.rotulo), x(e.ate!) - x(e.t) - 8) })));
 
   return (
-    <figure className="fonograma" data-cat={categoria}>
-      <div className="rola" tabIndex={0} role="group" aria-label="Forma de onda do som">
-        <svg viewBox={`0 0 ${L} ${A}`} role="img" aria-label={`Forma de onda com: ${som.eventos.map((e) => e.rotulo).filter((r, i, l) => l.indexOf(r) === i).join(", ")}`}>
+    <figure className="fonograma" data-cat={categoria} data-cego={cego || undefined}>
+      <div className="rola" tabIndex={cego ? undefined : 0} role="group" aria-label="Forma de onda do som">
+        <svg viewBox={cego ? `0 ${TOPO - 10} ${L} ${BASE - TOPO + 20}` : `0 0 ${L} ${A}`} preserveAspectRatio={cego ? "none" : undefined} role="img" aria-label={cego ? "Forma de onda do som" : `Forma de onda com: ${som.eventos.map((e) => e.rotulo).filter((r, i, l) => l.indexOf(r) === i).join(", ")}`}>
           {pontos.map((e, i) => <line key={i} className="guia" x1={x(e.t)} x2={x(e.t)} y1={lp[i] * 15 + 16} y2={BASE} />)}
           <path className="onda-traco" d={onda} />
           {pontos.map((e, i) => <text key={i} x={px[i]} y={lp[i] * 15 + 12}>{e.rotulo}</text>)}
@@ -63,7 +63,7 @@ export function Fonograma({ som, chave, categoria }: { som: Som; chave: string; 
           <line ref={cursor} className="cursor" y1={TOPO - 6} y2={BASE + 4} visibility="hidden" />
         </svg>
       </div>
-      <figcaption>Primeiros {som.janela.toFixed(1).replace(".", ",")} segundos.</figcaption>
+      {!cego && <figcaption>Primeiros {som.janela.toFixed(1).replace(".", ",")} segundos.</figcaption>}
     </figure>
   );
 }

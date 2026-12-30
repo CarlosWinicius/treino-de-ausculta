@@ -1,4 +1,4 @@
-# Treino de ausculta
+# Ausculta
 
 Treino de ausculta cardíaca e pulmonar para estudantes. Funciona no navegador, no celular e sem internet.
 
@@ -10,6 +10,7 @@ Treino de ausculta cardíaca e pulmonar para estudantes. Funciona no navegador, 
 Cada envio para `main` publica a nova versão no GitHub Pages.
 
 - Textos e perguntas: `src/conteudo/achados/`, um arquivo por achado. Veja [CONTEUDO.md](CONTEUDO.md).
+- Trilhas e casos clínicos: `src/conteudo/trilhas.ts` e `src/conteudo/casos.ts`
 - Sons sintetizados: `src/audio/sintese.ts`
-- Sorteio das perguntas e revisão espaçada: `src/nucleo/`
+- Perguntas, revisão espaçada, simulado e cópia do progresso: `src/nucleo/`
 - Telas: `src/telas/`

@@ -99,10 +99,17 @@ const P2 = (c: Tela, t: number, a = 1) => c.bate(t, [85, 140, 210], 0.015, 0.45 
 const B3 = (c: Tela, t: number, a = 1) => c.bate(t, [38, 62, 95], 0.04, 0.62 * a);
 const B4 = (c: Tela, t: number, a = 1) => c.bate(t, [36, 58, 90], 0.035, 0.55 * a);
 
+let ritmoFixo: number | null = null;
+/** Gera o som com frequência cardíaca definida: nos casos, ela é a do paciente. */
+export function comFrequencia(id: string, fc: number): Som {
+  ritmoFixo = 60 / fc;
+  try { return SINTESE[id](); } finally { ritmoFixo = null; }
+}
+
 interface Ciclo { c: Tela; b: Batimento; k: number; marca: (t: number, r: string) => void }
 
 function coracao(rrBase: number, porBatimento: (x: Ciclo) => void, depois?: (c: Tela, rr: number, s: number) => void) {
-  const rr = rrBase * entre(0.9, 1.15), s = 0.32 * Math.sqrt(rr / 0.86);
+  const rr = ritmoFixo ?? rrBase * entre(0.9, 1.15), s = 0.32 * Math.sqrt(rr / 0.86);
   const c = new Tela(rr * 8);
   for (let k = 0; k < 8; k++) {
     const b = { t: k * rr, rr, s };

@@ -20,17 +20,25 @@ const Posterior = () => (
   </g>
 );
 
+/** Silhueta do tórax, sem marcações. */
+export const Corpo = ({ vista }: { vista: "anterior" | "posterior" }) => (
+  <>
+    <path className="pele" d="M128 0L128 48Q90 58 45 72Q28 80 30 112L44 345L256 345L270 112Q272 80 255 72Q210 58 172 48L172 0" />
+    {vista === "anterior" ? <Anterior /> : <Posterior />}
+    <text className="lado" x="8" y="104">{vista === "anterior" ? "D" : "E"}</text>
+    <text className="lado" x="280" y="104">{vista === "anterior" ? "E" : "D"}</text>
+  </>
+);
+
 export function Torax({ achado }: { achado: Achado }) {
-  const { vista, marcas } = achado.torax, ant = vista === "anterior";
+  const { vista, marcas } = achado.torax;
   const texto = (x: number, y: number, t: string, ancora: "start" | "middle" = "middle") =>
     t && <text className="marca-texto" x={x} y={y} textAnchor={ancora}>{t}</text>;
   return (
     <figure className="torax" data-cat={achado.categoria}>
       <svg viewBox="0 0 300 345" role="img" aria-label={`Tórax, vista ${vista}, com o local de ausculta marcado`}>
-        <path className="pele" d="M128 0L128 48Q90 58 45 72Q28 80 30 112L44 345L256 345L270 112Q272 80 255 72Q210 58 172 48L172 0" />
-        {ant ? <Anterior /> : <Posterior />}
+        <Corpo vista={vista} />
         {achado.categoria === "cardiaco" && Object.values(FOCOS).map(([x, y]) => <circle key={`${x}${y}`} className="foco" cx={x} cy={y} r="3" />)}
-        <text className="lado" x="8" y="104">{ant ? "D" : "E"}</text><text className="lado" x="280" y="104">{ant ? "E" : "D"}</text>
         {marcas.map((m, i) => {
           const n = m as unknown as [string, number, number, number, number, string];
           if (m[0] === "x") return <g key={i}><path className="marca-x" d={`M${n[1] - 8} ${n[2] - 8}l16 16m0-16l-16 16`} />{texto(n[1] + 11, n[2] - 8, String(m[3] ?? ""), "start")}</g>;

@@ -1,7 +1,7 @@
 {
   "name": "treino-de-ausculta",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -10,8 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^6.0.2",
-    "@fontsource-variable/plus-jakarta-sans": "^6.0.2",
+    "@fontsource-variable/mona-sans": "^6.0.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

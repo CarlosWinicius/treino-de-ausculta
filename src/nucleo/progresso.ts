@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { ACHADOS, type Categoria } from "../conteudo";
+import { ACHADOS, porId, type Categoria } from "../conteudo";
 import { embaralha, type Passo, type Sorteio } from "./perguntas";
 
 export interface Resposta { em: number; achado: string; passo: Passo; certa: boolean; marcou: string }
@@ -27,8 +27,8 @@ export function agenda(c: Cartao | undefined, acertou: boolean, agora: number): 
 }
 
 /** Sessão: primeiro o que venceu, depois sons novos, depois o que vence antes. */
-export function montaSessao(p: Progresso, cat: Categoria | "misto", agora: number, tamanho = 10, r: Sorteio = Math.random): string[] {
-  const ids = embaralha(ACHADOS.filter((a) => cat === "misto" || a.categoria === cat).map((a) => a.id), r);
+export function montaSessao(p: Progresso, cat: Categoria | "misto", agora: number, tamanho = 10, r: Sorteio = Math.random, so?: string[]): string[] {
+  const ids = embaralha(so ?? ACHADOS.filter((a) => cat === "misto" || a.categoria === cat).map((a) => a.id), r);
   const grupo = (id: string) => { const c = p.cartoes[id]; return !c ? 1 : c.vence <= agora ? 0 : 2; };
   const vence = (id: string) => p.cartoes[id]?.vence ?? 0;
   const escolhidos = ids
@@ -69,10 +69,17 @@ export function porDia(p: Progresso, agora: number, dias = 14) {
 }
 
 /* ---------- armazenamento no navegador ---------- */
+function valida(p: any): Progresso | null {
+  if (p?.versao !== 1 || !Array.isArray(p.respostas) || typeof p.cartoes !== "object" || !p.cartoes) return null;
+  return {
+    versao: 1,
+    respostas: p.respostas.filter((r: Resposta) => r && r.achado in porId && Number.isFinite(r.em)),
+    cartoes: Object.fromEntries(Object.entries(p.cartoes as Record<string, Cartao>).filter(([id, c]) => id in porId && Number.isFinite(c?.caixa) && Number.isFinite(c?.vence))),
+  };
+}
 function le(): Progresso {
   try {
-    const p = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
-    if (p?.versao === 1 && Array.isArray(p.respostas) && p.cartoes) return p;
+    return valida(JSON.parse(localStorage.getItem(CHAVE) ?? "null")) ?? vazio();
   } catch { /* dado ausente ou ilegível: começa do zero */ }
   return vazio();
 }
@@ -95,4 +102,5 @@ export const conclui = (id: string, acertou: boolean, agora: number) => {
   const p = progresso();
   grava({ ...p, cartoes: { ...p.cartoes, [id]: agenda(p.cartoes[id], acertou, agora) } });
 };
+export const restaura = (x: unknown) => { const p = valida(x); if (p) grava(p); return !!p; };
 export const zera = () => grava(vazio());

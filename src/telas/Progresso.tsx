@@ -1,23 +1,25 @@
-import { useState } from "react";
 import { ACHADOS, porId } from "../conteudo";
-import { acertoPorAchado, confusoes, porDia, useProgresso, zera } from "../nucleo/progresso";
+import { Dominio } from "../pecas/Dominio";
+import { sequencia } from "../nucleo/extras";
+import { acertoPorAchado, confusoes, porDia, useProgresso } from "../nucleo/progresso";
 
 const data = (t: number) => new Date(t).toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
 
 export function Progresso() {
   const p = useProgresso(), agora = Date.now();
-  const [confirma, setConfirma] = useState(false);
   if (!p.respostas.length) return (
     <section className="inicio"><h1>Seu progresso aparece aqui</h1>
       <p className="lide">Depois da primeira sessão, você vê os sons que domina e os que costuma trocar.</p>
       <a className="principal" href="#/treinar">Começar a treinar</a></section>
   );
   const dias = porDia(p, agora), max = Math.max(...dias.map((d) => d.total), 1), trocas = confusoes(p).slice(0, 6);
+  const seguidos = sequencia(p, agora);
   const certas = p.respostas.filter((r) => r.certa).length;
   return (
     <section>
       <h1>Seu progresso</h1>
-      <p className="lide">{certas} respostas certas em {p.respostas.length}, ou {Math.round((100 * certas) / p.respostas.length)}%.</p>
+      <p className="lide">{certas} respostas certas em {p.respostas.length}, ou {Math.round((100 * certas) / p.respostas.length)}%.{seguidos > 1 && ` Você treinou ${seguidos} dias seguidos.`}</p>
+      <div className="areas">{(["cardiaco", "pulmonar"] as const).map((c) => <div key={c} data-cat={c}><Dominio nome={c === "cardiaco" ? "Sons cardíacos" : "Sons pulmonares"} sons={ACHADOS.filter((a) => a.categoria === c).map((a) => a.id)} /></div>)}</div>
       <h2>Respostas nos últimos 14 dias</h2>
       <ul className="dias">
         {dias.map((d) => {
@@ -41,12 +43,7 @@ export function Progresso() {
           return <tr key={a.id}><td><a href={`#/biblioteca/${a.id}`}>{a.nome}</a></td><td className="num">{x.total ? `${x.certas} de ${x.total}` : "Ainda não"}</td><td className="num">{!c ? "" : c.vence <= agora ? "Hoje" : data(c.vence)}</td></tr>;
         })}
       </tbody></table>
-      <div className="zerar">
-        {!confirma ? <button className="secundario" onClick={() => setConfirma(true)}>Apagar meu progresso</button> : <>
-          <p>Isto apaga todas as respostas e revisões deste aparelho. Não dá para desfazer.</p>
-          <div className="linha-botoes"><button className="perigo" onClick={() => { zera(); setConfirma(false); }}>Apagar tudo</button><button className="secundario" onClick={() => setConfirma(false)}>Manter</button></div></>}
-      </div>
-      <p className="nota">Seu progresso fica só neste aparelho.</p>
+      <p className="nota">Seu progresso fica só neste aparelho. Em <a href="#/ajustes">Ajustes</a> você baixa uma cópia ou apaga tudo.</p>
     </section>
   );
 }

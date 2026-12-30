@@ -24,3 +24,9 @@ Os textos da maioria dos achados vieram do protótipo. Estes trechos são novos 
 - Fisiologia: `dfis`, `eao`, `pca`, `atp`, `fa`, `mvd`, `gra`
 - Última pergunta: `civ`, `pvm`, `iao`, `eao`, `pca`, `atp`, `fa`, `mvd`, `atpl`
 - Pergunta de local: `dfis`, `eao`, `pca`, `atp`, `fa`, `mvd`, `gra`, `pvm`
+
+Os 14 casos clínicos de `src/conteudo/casos.ts` são novos e fictícios, e nenhum foi revisado. Em cada um, confira:
+
+- história, sinais vitais e exame;
+- em quais pontos o som aparece e com que intensidade;
+- diagnóstico, alternativas erradas e explicação.

@@ -6,7 +6,8 @@ import { trilhaPorId, type Trilha } from "../conteudo/trilhas";
 import { solto, trilhaSolta } from "../nucleo/acesso";
 import { montaPergunta, type Passo, type Pergunta } from "../nucleo/perguntas";
 import { conclui, montaSessao, progresso, registra, useProgresso, vencidos } from "../nucleo/progresso";
-import { Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
+import { mostraTitulo, useCalma, useGuardado } from "../nucleo/rota";
+import { BotaoSom, Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
 import { Ficha } from "../pecas/Ficha";
 import { Trancado } from "../pecas/Trancado";
 
@@ -17,12 +18,12 @@ const idPorNome = new Map(ACHADOS.map((a) => [a.nome, a.id]));
 
 export function Treinar({ trilha: item }: { trilha?: string }) {
   const trilha = item ? trilhaPorId[item] : undefined;
-  const [sessao, setSessao] = useState<{ n: number; ids: string[]; completo: boolean } | null>(null);
+  const [sessao, setSessao] = useGuardado<{ n: number; ids: string[]; completo: boolean } | null>("sessao", null);
   const [cat, setCat] = useState<Filtro>("misto");
   const [completo, setCompleto] = useState(true);
-  const inicia = () => setSessao((s) => ({ n: (s?.n ?? 0) + 1, ids: montaSessao(progresso(), cat, Date.now(), 10, Math.random, trilha?.sons), completo }));
+  const inicia = () => { scrollTo(0, 0); setSessao((s) => ({ n: (s?.n ?? 0) + 1, ids: montaSessao(progresso(), cat, Date.now(), 10, Math.random, trilha?.sons), completo })); };
   if (trilha && !trilhaSolta(trilha.id)) return <Trancado titulo={trilha.nome} volta="trilhas" />;
-  if (sessao) return <Sessao key={sessao.n} {...sessao} aoSair={() => { para(); setSessao(null); }} aoRepetir={inicia} />;
+  if (sessao) return <Sessao key={sessao.n} nome={`s${sessao.n}`} {...sessao} aoSair={() => { para(); setSessao(null); scrollTo(0, 0); }} aoRepetir={inicia} />;
   return <Inicio {...{ cat, setCat, completo, setCompleto, inicia, trilha }} />;
 }
 
@@ -57,14 +58,14 @@ function Inicio({ cat, setCat, completo, setCompleto, inicia, trilha }: {
 
 interface Questao { id: string; som: Som; pergunta: Pergunta; marcou: string | null; acertos: boolean[] }
 
-function Sessao({ ids, completo, aoSair, aoRepetir }: { ids: string[]; completo: boolean; aoSair: () => void; aoRepetir: () => void }) {
-  const [fila, setFila] = useState(ids);
-  const [i, setI] = useState(0);
-  const [q, setQ] = useState<Questao | null>(null);
+function Sessao({ nome, ids, completo, aoSair, aoRepetir }: { nome: string; ids: string[]; completo: boolean; aoSair: () => void; aoRepetir: () => void }) {
+  const [fila, setFila] = useGuardado(`${nome}fila`, ids);
+  const [i, setI] = useGuardado(`${nome}i`, 0);
+  const [q, setQ] = useGuardado<Questao | null>(`${nome}q`, null);
   const [falha, setFalha] = useState(false);
-  const [feitos, setFeitos] = useState<{ id: string; ok: boolean }[]>([]);
+  const [feitos, setFeitos] = useGuardado<{ id: string; ok: boolean }[]>(`${nome}feitos`, []);
   const { chave } = useTocador();
-  const titulo = useRef<HTMLHeadingElement>(null), avancar = useRef<HTMLButtonElement>(null);
+  const titulo = useRef<HTMLHeadingElement>(null), avancar = useRef<HTMLButtonElement>(null), lista = useRef<HTMLUListElement>(null);
   const minha = `treino:${i}`, fim = i >= fila.length;
 
   const carrega = (n: number, tocar: boolean) => {
@@ -77,12 +78,12 @@ function Sessao({ ids, completo, aoSair, aoRepetir }: { ids: string[]; completo:
   };
   // A sessão começa por um toque em "Começar", então o navegador permite tocar já.
   const iniciou = useRef(false);
-  useEffect(() => { if (!iniciou.current) { iniciou.current = true; carrega(0, true); } });
+  useEffect(() => { if (!iniciou.current) { iniciou.current = true; if (!q && !fim) carrega(i, true); } });
 
-  const passo = q?.pergunta.passo ?? 0, ultimo = passo === (completo ? 2 : 0), respondeu = q?.marcou != null;
+  const passo = q?.pergunta.passo ?? 0, ultimo = passo === (completo ? 2 : 0), respondeu = q?.marcou != null, calma = useCalma(`${i}.${passo}.${respondeu}.${!q}`);
 
   const responde = (op: string) => {
-    if (!q || q.marcou !== null) return;
+    if (!q || q.marcou !== null || !calma()) return;
     const certa = op === q.pergunta.certa, acertos = [...q.acertos, certa], agora = Date.now();
     registra({ em: agora, achado: q.id, passo: q.pergunta.passo, certa, marcou: passo === 0 ? idPorNome.get(op)! : op });
     setQ({ ...q, marcou: op, acertos });
@@ -97,14 +98,17 @@ function Sessao({ ids, completo, aoSair, aoRepetir }: { ids: string[]; completo:
     }
   };
   const segue = () => {
-    if (!q || !respondeu) return;
-    if (!ultimo) { setQ({ ...q, marcou: null, pergunta: montaPergunta(q.id, (passo + 1) as Passo) }); titulo.current?.focus(); return; }
+    if (!q || !respondeu || !calma()) return;
+    if (!ultimo) { setQ({ ...q, marcou: null, pergunta: montaPergunta(q.id, (passo + 1) as Passo) }); return; }
     const n = i + 1;
     setI(n); scrollTo({ top: 0 });
     if (n < fila.length) carrega(n, true); else para();
   };
   const alterna = () => { if (q) { if (chave === minha) para(); else void toca(minha, q.som); } };
 
+  const passoVisto = useRef(passo);
+  useEffect(() => { if (passo && passo !== passoVisto.current) mostraTitulo(titulo.current); passoVisto.current = passo; }, [passo]);
+  useEffect(() => { if (respondeu) lista.current?.querySelector('[data-estado="certa"]')?.scrollIntoView({ block: "nearest" }); }, [respondeu]);
   useEffect(() => { if (respondeu) avancar.current?.focus({ preventScroll: true }); }, [respondeu, passo]);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
@@ -141,7 +145,7 @@ function Sessao({ ids, completo, aoSair, aoRepetir }: { ids: string[]; completo:
             ))}</ol>}
             {passo > 0 && <p className="achado-atual">{a.nome}</p>}
             <h1 ref={titulo} tabIndex={-1} className="enunciado">{q.pergunta.enunciado}</h1>
-            <ul className="opcoes">
+            <ul className="opcoes" ref={lista}>
               {q.pergunta.opcoes.map((op, k) => {
                 const estado = !respondeu ? undefined : op === q.pergunta.certa ? "certa" : op === q.marcou ? "errada" : "outra";
                 return <li key={op}><button data-estado={estado} disabled={respondeu} onClick={() => responde(op)}>
@@ -166,6 +170,7 @@ function Sessao({ ids, completo, aoSair, aoRepetir }: { ids: string[]; completo:
 }
 
 function Resumo({ feitos, aoSair, aoRepetir }: { feitos: { id: string; ok: boolean }[]; aoSair: () => void; aoRepetir: () => void }) {
+  const { chave } = useTocador();
   const primeiros = feitos.filter((f, i) => feitos.findIndex((x) => x.id === f.id) === i);
   const erros = primeiros.filter((f) => !f.ok), certos = primeiros.length - erros.length;
   return (
@@ -173,7 +178,12 @@ function Resumo({ feitos, aoSair, aoRepetir }: { feitos: { id: string; ok: boole
       <h1>Você acertou {certos} de {primeiros.length} sons de primeira</h1>
       {erros.length ? <>
         <p className="lide">Estes voltam na próxima sessão. Vale ouvir de novo agora:</p>
-        <ul className="lista-links">{erros.map((f) => <li key={f.id}><a href={`#/biblioteca/${f.id}`}>{porId[f.id].nome}</a></li>)}</ul>
+        <ErroSom />
+        <ul className="acervo rever">{erros.map((f) => {
+          const k = `resumo:${f.id}`;
+          return <li key={f.id} data-cat={porId[f.id].categoria}><a href={`#/biblioteca/${f.id}`}>{porId[f.id].nome}</a>
+            <BotaoSom tocando={chave === k} aoTocar={() => (chave === k ? para() : void toca(k, prepara(f.id)))}>{porId[f.id].nome}</BotaoSom></li>;
+        })}</ul>
       </> : <p className="lide">Sessão sem erros. Estes sons voltam daqui a alguns dias.</p>}
       <div className="linha-botoes"><button className="principal" onClick={aoRepetir}>Fazer outra sessão</button><button className="secundario" onClick={aoSair}>Voltar ao início</button></div>
     </section>

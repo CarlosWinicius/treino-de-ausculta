@@ -5,8 +5,8 @@ create function t.eh(certo boolean, nome text) returns void language plpgsql as 
 create function t.como(papel text, quem uuid default null) returns void language plpgsql as $$ begin perform set_config('request.jwt.claims', json_build_object('sub', quem)::text, false); execute format('set role %I', papel); end $$;
 create function t.nega(sql text, nome text) returns void language plpgsql as $$ begin begin execute sql; exception when insufficient_privilege then raise notice 'ok: %', nome; return; end; raise exception 'FALHOU: %', nome; end $$;
 create function t.aviso(id text, tipo text, checkout text, quando timestamptz default now(), pagamento text default null) returns text language sql as
-$$ select public.aplica_aviso(jsonb_build_object('id', id, 'tipo', tipo, 'checkout', checkout, 'externa', 'subs_' || checkout, 'pagamento', pagamento, 'centavos', 4900, 'quando', quando)) $$;
-create function t.pedido(checkout text, mail text, fund boolean default false) returns void language sql as $$ insert into public.assinaturas (checkout, email, origem, fundador) values (checkout, mail, 'pagamento', fund) $$;
+$$ select public.aplica_aviso(jsonb_build_object('id', id, 'tipo', tipo, 'checkout', checkout, 'externa', 'subs_' || checkout, 'pagamento', pagamento, 'centavos', 2500, 'quando', quando)) $$;
+create function t.pedido(checkout text, mail text) returns void language sql as $$ insert into public.assinaturas (checkout, email, origem) values (checkout, mail, 'pagamento') $$;
 
 insert into auth.users values ('00000000-0000-0000-0000-00000000000a', 'Ana@exemplo.com', now()), ('00000000-0000-0000-0000-00000000000b', 'bia@exemplo.com', now()), ('00000000-0000-0000-0000-00000000000c', 'ana2@exemplo.com', null);
 insert into public.conteudo values ('fa', 'achado', '{}') on conflict do nothing;
@@ -36,15 +36,14 @@ select t.nega($$select public.da_cortesia('ana@exemplo.com', 12)$$, 'conta não 
 reset role;
 
 -- compra
-select t.pedido('C1', 'ana@exemplo.com', true);
+select t.pedido('C1', 'ana@exemplo.com');
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select t.eh(not public.tem_acesso(), 'abrir a página de pagamento não dá acesso'); reset role;
 select t.eh(t.aviso('e1', 'pago', 'C1', now(), 'P1') = 'pago', 'compra aprovada');
 select t.eh(t.aviso('e1', 'pago', 'C1', now(), 'P1') = 'repetido', 'aviso repetido não conta duas vezes');
 select t.eh(t.aviso('e0', 'pago', 'de-outro-produto', now(), 'P0') = 'desconhecido', 'venda de outro produto não dá acesso');
-select t.eh(public.vagas_fundador() = 99, 'uma vaga de fundador usada');
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a');
 select t.eh((select count(*) > 0 from public.conteudo), 'assinante lê o conteúdo');
-select t.eh((select renova and fundador and ate > now() + interval '1 year' from public.minha_assinatura()), 'assinatura ativa, fundadora e com folga');
+select t.eh((select renova and ate > now() + interval '1 year' from public.minha_assinatura()), 'assinatura ativa e com folga');
 insert into public.progresso (dados) values ('{"a":1}');
 select t.nega($$insert into public.conteudo values ('x', 'achado', '{}')$$, 'assinante não altera o conteúdo');
 select t.nega($$insert into public.progresso values ('00000000-0000-0000-0000-00000000000b', '{}')$$, 'assinante não grava no progresso de outro');
@@ -64,7 +63,6 @@ select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select t
 select t.aviso('d4', 'disputa_ganha', 'C1', now() + interval '4 minutes');
 select t.eh(t.aviso('e3', 'devolvido', 'C1', now() + interval '5 minutes') = 'devolvido', 'reembolso');
 select t.aviso('e4', 'pago', 'C1', now(), 'P1b');
-select t.eh(public.vagas_fundador() = 100, 'reembolso devolve a vaga');
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a');
 select t.eh((select count(*) = 0 from public.conteudo), 'reembolso corta o acesso, mesmo com aviso atrasado depois');
 reset role;
@@ -79,10 +77,6 @@ select public.da_cortesia('ana2@exemplo.com', 1);
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000c'); select t.eh(not public.tem_acesso(), 'e-mail não confirmado não recebe acesso'); reset role;
 update auth.users set email_confirmed_at = now() where email = 'ana2@exemplo.com';
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000c'); select t.eh((select origem = 'cortesia' and not renova from public.minha_assinatura()), 'cortesia libera sem renovação'); reset role;
-
--- limite de fundadores
-select t.pedido('F' || i, 'f' || i || '@exemplo.com', true), t.aviso('f' || i, 'pago', 'F' || i, now(), 'PF' || i) from generate_series(1, 100) i;
-select t.eh(public.vagas_fundador() = 0, 'as vagas de fundador acabam em 100');
 
 -- apagar conta
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select public.apagar_minha_conta(); reset role;

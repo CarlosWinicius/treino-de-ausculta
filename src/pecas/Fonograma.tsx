@@ -8,6 +8,7 @@ const L = 720, A = 210, TOPO = 40, BASE = 158;
 export function Fonograma({ som, chave, categoria, cego }: { som: Som; chave: string; categoria: string; cego?: boolean }) {
   const { chave: tocando, inicio } = useTocador();
   const cursor = useRef<SVGLineElement>(null);
+  const rola = useRef<HTMLDivElement>(null), mexeu = useRef(false);
   const x = (t: number) => (t / som.janela) * L;
 
   const onda = useMemo(() => {
@@ -24,10 +25,17 @@ export function Fonograma({ som, chave, categoria, cego }: { som: Som; chave: st
   useEffect(() => {
     if (tocando !== chave) { cursor.current?.setAttribute("visibility", "hidden"); return; }
     let q = 0;
+    mexeu.current = false;
     const passo = () => {
       const t = (tempo() - inicio) % (som.dados.length / som.sr), px = (t % som.janela) / som.janela * L;
       const c = cursor.current;
       if (c) { c.setAttribute("visibility", "visible"); c.setAttribute("x1", `${px}`); c.setAttribute("x2", `${px}`); }
+      // No celular a onda não cabe na tela: ela acompanha o cursor, a menos que a pessoa role.
+      const r = rola.current;
+      if (r && !mexeu.current && r.scrollWidth > r.clientWidth + 4) {
+        const p = px / L * r.scrollWidth;
+        if (p > r.scrollLeft + r.clientWidth * 0.85 || p < r.scrollLeft) r.scrollLeft = p - r.clientWidth * 0.15;
+      }
       q = requestAnimationFrame(passo);
     };
     passo();
@@ -49,7 +57,7 @@ export function Fonograma({ som, chave, categoria, cego }: { som: Som; chave: st
 
   return (
     <figure className="fonograma" data-cat={categoria} data-cego={cego || undefined}>
-      <div className="rola" tabIndex={cego ? undefined : 0} role="group" aria-label="Forma de onda do som">
+      <div className="rola" ref={rola} onPointerDown={() => { mexeu.current = true; }} tabIndex={cego ? undefined : 0} role="group" aria-label="Forma de onda do som">
         <svg viewBox={cego ? `0 ${TOPO - 10} ${L} ${BASE - TOPO + 20}` : `0 0 ${L} ${A}`} preserveAspectRatio={cego ? "none" : undefined} role="img" aria-label={cego ? "Forma de onda do som" : `Forma de onda com: ${som.eventos.map((e) => e.rotulo).filter((r, i, l) => l.indexOf(r) === i).join(", ")}`}>
           {pontos.map((e, i) => <line key={i} className="guia" x1={x(e.t)} x2={x(e.t)} y1={lp[i] * 15 + 16} y2={BASE} />)}
           <path className="onda-traco" d={onda} />

@@ -49,7 +49,7 @@ it("o progresso apagado não volta de outro aparelho", () => {
 const evento = (event: string, data: object, resto = {}) => ({ id: "log_1", event, apiVersion: 2, devMode: true, data, ...resto });
 const paga = evento("subscription.completed", {
   subscription: { id: "subs_1", status: "ACTIVE" }, customer: { name: "Ana", email: "ana@exemplo.com", taxId: "529.***" },
-  checkout: { id: "bill_1", status: "PAID", updatedAt: "2027-01-02T10:00:00.000Z" }, payment: { id: "card_1", paidAmount: 4900, updatedAt: "2027-01-02T10:00:01.000Z" },
+  checkout: { id: "bill_1", status: "PAID", updatedAt: "2027-01-02T10:00:00.000Z" }, payment: { id: "card_1", paidAmount: 2500, updatedAt: "2027-01-02T10:00:01.000Z" },
 });
 async function manda(corpo: unknown, { segredo = "s3gredo", assinatura = "", teste = true } = {}) {
   const aplica = vi.fn(async (_: Aviso) => "pago"), t = typeof corpo === "string" ? corpo : JSON.stringify(corpo);
@@ -59,7 +59,7 @@ async function manda(corpo: unknown, { segredo = "s3gredo", assinatura = "", tes
 it("o aviso de pagamento só passa com segredo, assinatura e ambiente certos, e sem dados pessoais", async () => {
   const ok = await manda(paga);
   expect(ok.status).toBe(200);
-  expect(ok.aplica).toHaveBeenCalledWith({ id: "log_1", tipo: "pago", checkout: "bill_1", externa: "subs_1", pagamento: "card_1", centavos: 4900, quando: "2027-01-02T10:00:01.000Z" });
+  expect(ok.aplica).toHaveBeenCalledWith({ id: "log_1", tipo: "pago", checkout: "bill_1", externa: "subs_1", pagamento: "card_1", centavos: 2500, quando: "2027-01-02T10:00:01.000Z" });
   for (const [r, s] of [[await manda(paga, { segredo: "outro" }), 401], [await manda(paga, { assinatura: "AAAA" }), 401], [await manda("{"), 400], [await manda(paga, { teste: false }), 200]] as const) { expect(r.status).toBe(s); expect(r.aplica).not.toHaveBeenCalled(); }
 });
 it("traduz cancelamento, reembolso e as fases da disputa", () => {
@@ -71,15 +71,15 @@ it("traduz cancelamento, reembolso e as fases da disputa", () => {
 });
 
 function servicos(m: Partial<Servicos> = {}) {
-  return { quem: vi.fn(async (t: string) => (t === "bom" ? "ana@exemplo.com" : null)), valida: vi.fn(async () => null), vagas: vi.fn(async () => 3), abre: vi.fn(async () => ({ id: "bill_9", url: "https://pagar.test" })), guarda: vi.fn(async () => {}), cancela: vi.fn(async () => {}), marcaCancelada: vi.fn(async () => {}), ...m };
+  return { quem: vi.fn(async (t: string) => (t === "bom" ? "ana@exemplo.com" : null)), valida: vi.fn(async () => null), abre: vi.fn(async () => ({ id: "bill_9", url: "https://pagar.test" })), guarda: vi.fn(async () => {}), cancela: vi.fn(async () => {}), marcaCancelada: vi.fn(async () => {}), ...m };
 }
 const pede = async (s: Servicos, corpo: object, token = "bom") => { const r = await atende(new Request("https://x.test", { method: "POST", headers: { authorization: `Bearer ${token}` }, body: JSON.stringify(corpo) }), s); return [r.status, await r.json()]; };
-it("abre o pagamento só com login, no preço mostrado, e sem assinatura em dobro", async () => {
+it("abre o pagamento só com login e sem assinatura em dobro", async () => {
   const s = servicos();
-  expect(await pede(s, { acao: "assinar", plano: "fundador" })).toEqual([200, { url: "https://pagar.test" }]);
-  expect(s.guarda).toHaveBeenCalledWith({ checkout: "bill_9", email: "ana@exemplo.com", fundador: true });
+  expect(await pede(s, { acao: "assinar" })).toEqual([200, { url: "https://pagar.test" }]);
+  expect(s.guarda).toHaveBeenCalledWith({ checkout: "bill_9", email: "ana@exemplo.com" });
   const ativa = { id: "a1", externa: "subs_1", renova: true };
-  for (const [x, corpo, token, status] of [[servicos(), { acao: "assinar", plano: "fundador" }, "ruim", 401], [servicos({ vagas: async () => 0 }), { acao: "assinar", plano: "fundador" }, "bom", 409], [servicos({ valida: async () => ativa }), { acao: "assinar", plano: "fundador" }, "bom", 409]] as const) {
+  for (const [x, corpo, token, status] of [[servicos(), { acao: "assinar" }, "ruim", 401], [servicos({ valida: async () => ativa }), { acao: "assinar" }, "bom", 409]] as const) {
     expect((await pede(x, corpo, token))[0]).toBe(status); expect(x.abre).not.toHaveBeenCalled();
   }
   const c = servicos({ valida: async () => ativa });

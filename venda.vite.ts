@@ -18,7 +18,7 @@ export function resumo(tipo: "achados" | "casos", x: Record<string, any>) {
 /** O que falta para poder cobrar. Vazio quando está tudo pronto. */
 export function pendencias(v: Venda, revisoes: (string | null)[]) {
   const f: string[] = [];
-  if (!v.precos.fundador || !v.precos.normal) f.push("os dois preços");
+  if (!v.preco) f.push("o preço");
   if (!v.vendedor.nome || !v.vendedor.cnpj || !v.vendedor.whatsapp) f.push("os dados de quem vende");
   if (!v.servidor.url || !v.servidor.chave) f.push("o endereço e a chave pública do servidor");
   if (!v.contato) f.push("o e-mail de contato");

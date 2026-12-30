@@ -1,13 +1,12 @@
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { ACHADOS } from "../conteudo";
 import { CASOS } from "../conteudo/casos";
 import { TRILHAS } from "../conteudo/trilhas";
-import { entraNaLista, naLista, saiDaLista, useConta, vagasFundador, vaiPagar } from "../servidor/conta";
+import { entraNaLista, naLista, saiDaLista, useConta, vaiPagar } from "../servidor/conta";
 import { TEM_SERVIDOR, VENDA } from "../venda";
 
 const ERROS: Record<string, string> = {
   "ja-assina": "Você já tem uma assinatura ativa. Veja em Sua conta.",
-  "preco-mudou": "As vagas de fundador mudaram agora há pouco. Confira o preço acima antes de continuar.",
   login: "Seu login venceu. Entre de novo em Sua conta.",
 };
 
@@ -26,7 +25,7 @@ export function Planos() {
       <h1>{assinatura ? "Você assina o Ausculta" : "O que a assinatura libera"}</h1>
       <p className="lide">{assinatura ? <>Validade, renovação e cancelamento ficam em <a href="#/conta">Sua conta</a>.</>
         : VENDA.aberta ? "A amostra é grátis e não pede conta. Quem assina estuda com o acervo inteiro."
-        : "A assinatura ainda não abriu e o app está todo liberado. Quando ela abrir, a amostra continua grátis e sem conta."}</p>
+        : `A assinatura ainda não abriu e o app está todo liberado. Quando ela abrir, vai custar R$ ${VENDA.preco} por ano, e a amostra continua grátis e sem conta.`}</p>
       <table className="planos"><thead><tr><th>Recurso</th><th>Grátis</th><th>Assinante</th></tr></thead>
         <tbody>{LINHAS.map(([r, g, a]) => <tr key={r}><td>{r}</td><td>{g}</td><td>{a}</td></tr>)}</tbody></table>
       {!assinatura && VENDA.aberta && <Compra />}
@@ -37,25 +36,19 @@ export function Planos() {
 }
 
 function Compra() {
-  const { email } = useConta(), [vagas, setVagas] = useState<number | null | undefined>(undefined);
+  const { email } = useConta();
   const [indo, setIndo] = useState(false), [erro, setErro] = useState("");
-  const conta = () => vagasFundador().then(setVagas, () => setVagas(null));
-  useEffect(() => { void conta(); }, []);
   const paga = async () => {
     setIndo(true); setErro("");
-    try { await vaiPagar(plano); } catch (e) {
-      const m = (e as Error).message;
-      setErro(ERROS[m] ?? "A página de pagamento não abriu. Confira a conexão e tente de novo."); setIndo(false);
-      if (m === "preco-mudou") void conta();
+    try { await vaiPagar(); } catch (e) {
+      setErro(ERROS[(e as Error).message] ?? "A página de pagamento não abriu. Confira a conexão e tente de novo."); setIndo(false);
     }
   };
-  const fundador = !!vagas, plano = fundador ? "fundador" : "normal";
   return (
-    <div className="compra" aria-busy={vagas === undefined}>
-      <h2>{fundador ? "Preço de fundador" : "Assinatura anual"}</h2>
-      <p className="preco">{vagas === undefined ? "…" : `R$ ${VENDA.precos[plano]}`} <small>por ano</small></p>
-      {fundador && <p>Para os {VENDA.vagasFundador} primeiros assinantes. {vagas === 1 ? "Resta 1 vaga" : `Restam ${vagas} vagas`}. O preço se mantém enquanto você renovar; depois delas, a assinatura custa R$ {VENDA.precos.normal}.</p>}
-      {email ? <button className="principal" disabled={indo || vagas === undefined} onClick={() => void paga()}>{indo ? "Abrindo o pagamento" : "Assinar por um ano"}</button>
+    <div className="compra">
+      <h2>Assinatura anual</h2>
+      <p className="preco">R$ {VENDA.preco} <small>por ano</small></p>
+      {email ? <button className="principal" disabled={indo} onClick={() => void paga()}>{indo ? "Abrindo o pagamento" : "Assinar por um ano"}</button>
         : <a className="principal" href="#/conta">Entrar para assinar</a>}
       {erro && <p role="alert" className="erro">{erro}</p>}
       <p className="nota">O pagamento é feito na página da AbacatePay. A assinatura renova todo ano até você cancelar, o que se faz em Sua conta, e você pode pedir o dinheiro de volta em até 7 dias. Veja os <a href="#/termos">termos de uso</a>.</p>

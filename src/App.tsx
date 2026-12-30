@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
 import { useCompleto } from "./nucleo/acesso";
 import { para } from "./audio/tocador";
+import { limpaRota, rolaRota, trocaRota } from "./nucleo/rota";
 import { Icone, type NomeIcone } from "./pecas/Icone";
 import { Marca } from "./pecas/Marca";
 import { Ajustes } from "./telas/Ajustes";
@@ -37,19 +38,21 @@ function daUrl(): { tela: Tela; item?: string } {
 function useRota() {
   const [rota, setRota] = useState(daUrl);
   useEffect(() => {
-    const f = () => { para(); scrollTo(0, 0); setRota(daUrl()); };
+    const f = () => { para(); trocaRota(); setRota(daUrl()); };
     addEventListener("hashchange", f);
     return () => removeEventListener("hashchange", f);
   }, []);
+  useLayoutEffect(rolaRota, [rota]);
   useEffect(() => { document.title = rota.tela === "inicio" ? "Ausculta: treino de sons cardíacos e pulmonares" : `${NOMES[rota.tela]} | Ausculta`; }, [rota]);
   return rota;
 }
 
 export function App() {
-  const { tela, item } = useRota();
+  const { tela, item } = useRota(), [vez, setVez] = useState(0);
+  const denovo = (e: MouseEvent, k: NoMenu) => { if (location.hash === `#/${k}`) { e.preventDefault(); para(); limpaRota(); setVez((n) => n + 1); scrollTo(0, 0); } };
   const inteiro = useCompleto();
   const elo = (k: NoMenu) => (
-    <a key={k} href={`#/${k}`} aria-current={tela === k ? "page" : undefined}><Icone nome={k} /><span>{TELAS[k]}</span></a>
+    <a key={k} href={`#/${k}`} onClick={(e) => denovo(e, k)} aria-current={tela === k ? "page" : undefined}><Icone nome={k} /><span>{TELAS[k]}</span></a>
   );
   return (
     <div className="app">
@@ -59,7 +62,7 @@ export function App() {
         <nav className="nav-principal" aria-label="Principal">{PRINCIPAIS.map(elo)}</nav>
         <nav className="nav-outras" aria-label="Outras seções">{OUTRAS.map(elo)}</nav>
       </header>
-      <main id="conteudo" key={String(inteiro)} tabIndex={-1}>
+      <main id="conteudo" key={`${inteiro}${vez}`} tabIndex={-1}>
         {tela === "inicio" && <Inicio />}
         {tela === "treinar" && <Treinar key={item} trilha={item} />}
         {tela === "trilhas" && <Trilhas item={item} />}

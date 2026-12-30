@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useGuardado, voltaPara } from "../nucleo/rota";
 import type { Som } from "../audio/sintese";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId, type Achado } from "../conteudo";
@@ -18,7 +19,7 @@ const simples = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300
 
 function Lista() {
   const { chave } = useTocador();
-  const [busca, setBusca] = useState("");
+  const [busca, setBusca] = useGuardado("busca", "");
   const alvo = simples(busca.trim()), achados = ACHADOS.filter((a) => simples(`${a.nome} ${a.causas} ${a.onde}`).includes(alvo));
   return (
     <section>
@@ -54,12 +55,12 @@ function Detalhe({ achado }: { achado: Achado }) {
   useEffect(() => {
     let vale = true;
     prepara(achado.id).then((s) => { if (vale) setSom(s); }, () => {});
-    scrollTo(0, 0); titulo.current?.focus();
+    titulo.current?.focus({ preventScroll: true });
     return () => { vale = false; para(); };
   }, [achado.id]);
   return (
     <article>
-      <a className="voltar" href="#/biblioteca">Todos os sons</a>
+      <a className="voltar" href="#/biblioteca" onClick={voltaPara}>Todos os sons</a>
       <div className="cabeca-ficha">
         <Diafragma tocando={chave === minha} aoTocar={() => { if (chave === minha) para(); else if (som) { marcaOuvido(achado.id); void toca(minha, som); } }} rotulo={achado.nome} categoria={achado.categoria} />
         <div><h1 ref={titulo} tabIndex={-1}>{achado.nome}</h1><Volume /><ErroSom /></div>

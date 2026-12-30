@@ -5,6 +5,7 @@ import { completo, solto } from "../nucleo/acesso";
 import { acertos, extras, montaProva, mudaExtras, useExtras, type ItemProva, type Prova } from "../nucleo/extras";
 import { montaPergunta } from "../nucleo/perguntas";
 import { registra } from "../nucleo/progresso";
+import { useCalma, useGuardado } from "../nucleo/rota";
 import { BotaoSom, Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
 
 type Filtro = Categoria | "misto";
@@ -17,7 +18,7 @@ export function Simulado() {
   const tamanhos = completo() ? [10, 20] : [5];
   const [tam, setTam] = useState(tamanhos[0]);
   const [ids, setIds] = useState<string[] | null>(null);
-  const [prova, setProva] = useState<Prova | null>(null);
+  const [prova, setProva] = useGuardado<Prova | null>("prova", null);
   const { provas } = useExtras();
   if (prova) return <Relatorio prova={prova} aoSair={() => { para(); setProva(null); }} />;
   if (ids) return <EmProva ids={ids} aoSair={() => { para(); setIds(null); }} aoFim={(itens, segundos) => {
@@ -53,10 +54,10 @@ function EmProva({ ids, aoFim, aoSair }: { ids: string[]; aoFim: (i: ItemProva[]
   const [opcoes] = useState(() => ids.map((id) => montaPergunta(id, 0).opcoes));
   const [resta, setResta] = useState(POR_SOM);
   const itens = useRef<ItemProva[]>([]), comeco = useRef(Date.now()), prazo = useRef(0), titulo = useRef<HTMLHeadingElement>(null);
-  const { chave } = useTocador(), minha = `prova:${i}`, a = porId[ids[i]];
+  const { chave } = useTocador(), minha = `prova:${i}`, a = porId[ids[i]], calma = useCalma(i);
 
   const responde = (marcou: string | null) => {
-    if (itens.current.length !== i) return;
+    if (itens.current.length !== i || (marcou && !calma())) return;
     const id = ids[i];
     itens.current.push({ id, marcou });
     if (marcou) registra({ em: Date.now(), achado: id, passo: 0, certa: marcou === id, marcou });
@@ -67,9 +68,16 @@ function EmProva({ ids, aoFim, aoSair }: { ids: string[]; aoFim: (i: ItemProva[]
   useEffect(() => {
     prazo.current = Date.now() + POR_SOM * 1000; setResta(POR_SOM);
     void toca(`prova:${i}`, prepara(ids[i]));
-    titulo.current?.focus({ preventScroll: true });
-    const t = setInterval(() => { const s = Math.ceil((prazo.current - Date.now()) / 1000); if (s <= 0) { clearInterval(t); porTempo.current(null); } else setResta(s); }, 250);
-    return () => clearInterval(t);
+    titulo.current?.focus({ preventScroll: true }); scrollTo(0, 0);
+    const t = setInterval(() => { if (document.hidden) return; const s = Math.ceil((prazo.current - Date.now()) / 1000); if (s <= 0) { clearInterval(t); porTempo.current(null); } else setResta(s); }, 250);
+    // Uma ligação ou a tela apagada não gastam o tempo da prova.
+    let saiu = document.hidden ? Date.now() : 0;
+    const f = () => {
+      if (document.hidden) saiu = Date.now();
+      else if (saiu) { prazo.current += Date.now() - saiu; comeco.current += Date.now() - saiu; saiu = 0; void toca(`prova:${i}`, prepara(ids[i])); }
+    };
+    document.addEventListener("visibilitychange", f);
+    return () => { clearInterval(t); document.removeEventListener("visibilitychange", f); };
   }, [i, ids]);
   const porNome = (n: string) => ACHADOS.find((x) => x.nome === n)!.id;
   useEffect(() => {
@@ -93,7 +101,7 @@ function EmProva({ ids, aoFim, aoSair }: { ids: string[]; aoFim: (i: ItemProva[]
         <div className="lado-pergunta">
           <h1 ref={titulo} tabIndex={-1} className="enunciado">Qual achado você está ouvindo?</h1>
           <ul className="opcoes">{opcoes[i].map((op, k) => <li key={`${i}${op}`}><button onClick={() => responde(porNome(op))}><kbd>{k + 1}</kbd><span>{op}</span></button></li>)}</ul>
-          <button className="discreto" onClick={() => responde(null)}>Pular este som</button>
+          <button className="discreto" onClick={() => { if (calma()) responde(null); }}>Pular este som</button>
         </div>
       </div>
     </>

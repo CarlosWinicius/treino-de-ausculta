@@ -4,15 +4,19 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { abreGuardado } from "./nucleo/acesso";
+import { iniciaRota } from "./nucleo/rota";
 import { iniciaConta } from "./servidor/conta";
 
+iniciaRota();
 abreGuardado();
 iniciaConta();
 
 createRoot(document.getElementById("app")!).render(<StrictMode><App /></StrictMode>);
 
-/* Quem já visitou abre a versão guardada. Se uma nova chega logo na abertura, troca na hora;
-   depois disso espera a próxima visita, para não interromper um treino. */
+/* Quem já visitou abre a versão guardada. Se uma nova chega logo na abertura, antes de qualquer toque,
+   troca na hora; senão espera a próxima visita, para não interromper um treino. */
 if (navigator.serviceWorker?.controller) {
-  navigator.serviceWorker.addEventListener("controllerchange", () => { if (performance.now() < 8000) location.reload(); }, { once: true });
+  let mexeu = false;
+  for (const e of ["pointerdown", "keydown"]) addEventListener(e, () => { mexeu = true; }, { once: true, capture: true });
+  navigator.serviceWorker.addEventListener("controllerchange", () => { if (performance.now() < 8000 && !mexeu) location.reload(); }, { once: true });
 }

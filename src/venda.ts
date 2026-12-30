@@ -1,10 +1,9 @@
 import json from "./venda.json";
 
-/** Tudo o que muda para abrir a assinatura fica em venda.json. Preços em reais por ano. */
+/** Tudo o que muda para abrir a assinatura fica em venda.json. Preço em reais por ano. */
 export interface Venda {
   aberta: boolean;
-  precos: { fundador: number | null; normal: number | null };
-  vagasFundador: number;
+  preco: number | null;
   /** Endereço e chave pública do projeto no Supabase. Nunca pôr aqui a chave secreta. */
   servidor: { url: string | null; chave: string | null };
   /** E-mail que responde pelos dados pessoais. Sem ele o site não coleta nenhum. */

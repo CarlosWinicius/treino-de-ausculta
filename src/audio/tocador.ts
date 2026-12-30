@@ -7,7 +7,7 @@ import { comFrequencia, SINTESE, type Som } from "./sintese";
 let ctx: AudioContext | undefined;
 let ganho: GainNode;
 let contato: GainNode;
-let fonte: AudioBufferSourceNode | null = null;
+let fonte: { no: AudioBufferSourceNode; borda: GainNode } | null = null;
 let pedido = 0;
 let volume = 1;
 
@@ -27,7 +27,10 @@ function contexto() {
     ctx = new AudioContext();
     ganho = ctx.createGain();
     ganho.gain.value = volume;
-    ganho.connect(ctx.destination);
+    // Acima do volume normal, segura os picos em vez de distorcer.
+    const teto = ctx.createDynamicsCompressor();
+    teto.threshold.value = -2; teto.knee.value = 0; teto.ratio.value = 20; teto.attack.value = 0.001; teto.release.value = 0.08;
+    ganho.connect(teto).connect(ctx.destination);
     contato = ctx.createGain();
     contato.connect(ganho);
   }
@@ -43,10 +46,18 @@ export function ajustaContato(v: number) { if (ctx) contato.gain.setTargetAtTime
 
 export function para() {
   pedido++;
-  try { fonte?.stop(); } catch { /* já parado */ }
+  if (fonte && ctx) {
+    // Descida rápida: cortar a onda no meio faz um estalo.
+    const { no, borda } = fonte, t = ctx.currentTime;
+    borda.gain.setTargetAtTime(0, t, 0.006);
+    no.stop(t + 0.04);
+  }
   fonte = null;
-  if (estado.chave) muda({ chave: null });
+  if (estado.chave || estado.erro) muda({ chave: null, erro: null });
 }
+
+// Sem isto o som continua em repetição com a tela apagada ou em outro aplicativo.
+if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.hidden) para(); });
 
 /** Prepara uma versão do som: gravação licenciada, quando existe, ou síntese. */
 export async function prepara(id: string, fc?: number): Promise<Som> {
@@ -68,13 +79,16 @@ export async function toca(chave: string, som: Som | Promise<Som>, intensidade =
     if (meu !== pedido) return;
     const buf = c.createBuffer(1, s.dados.length, s.sr);
     buf.copyToChannel(s.dados, 0);
-    fonte = c.createBufferSource();
-    fonte.buffer = buf;
-    fonte.loop = true;
-    fonte.connect(contato);
+    const no = c.createBufferSource(), borda = c.createGain();
+    no.buffer = buf;
+    no.loop = true;
+    no.connect(borda).connect(contato);
+    borda.gain.setValueAtTime(0, c.currentTime);
+    borda.gain.linearRampToValueAtTime(1, c.currentTime + 0.012);
     contato.gain.cancelScheduledValues(c.currentTime);
     contato.gain.setValueAtTime(intensidade, c.currentTime);
-    fonte.start();
+    no.start();
+    fonte = { no, borda };
     muda({ chave, som: s, erro: null, inicio: c.currentTime });
   } catch {
     if (meu === pedido) muda({ chave: null, erro: "Não foi possível tocar este som. Toque de novo." });

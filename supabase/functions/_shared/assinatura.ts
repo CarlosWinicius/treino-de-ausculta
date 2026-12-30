@@ -2,9 +2,8 @@
 export interface Servicos {
   quem: (token: string) => Promise<string | null>;
   valida: (email: string) => Promise<{ id: string; externa: string | null; renova: boolean } | null>;
-  vagas: () => Promise<number>;
-  abre: (fundador: boolean) => Promise<{ id: string; url: string }>;
-  guarda: (l: { checkout: string; email: string; fundador: boolean }) => Promise<void>;
+  abre: () => Promise<{ id: string; url: string }>;
+  guarda: (l: { checkout: string; email: string }) => Promise<void>;
   cancela: (externa: string) => Promise<void>;
   marcaCancelada: (id: string) => Promise<void>;
 }
@@ -17,15 +16,12 @@ export async function atende(pedido: Request, s: Servicos): Promise<Response> {
   try {
     const email = await s.quem((pedido.headers.get("authorization") ?? "").replace(/^Bearer /i, ""));
     if (!email) return responde(401, { erro: "login" });
-    const { acao, plano } = await pedido.json().catch(() => ({})) as { acao?: string; plano?: string };
+    const { acao } = await pedido.json().catch(() => ({})) as { acao?: string };
     const atual = await s.valida(email);
     if (acao === "assinar") {
       if (atual?.renova) return responde(409, { erro: "ja-assina" });
-      const fundador = (await s.vagas()) > 0;
-      // A pessoa paga o preço que viu. Se as vagas acabaram nesse meio-tempo, ela vê o novo antes.
-      if (plano !== (fundador ? "fundador" : "normal")) return responde(409, { erro: "preco-mudou" });
-      const c = await s.abre(fundador);
-      await s.guarda({ checkout: c.id, email, fundador });
+      const c = await s.abre();
+      await s.guarda({ checkout: c.id, email });
       return responde(200, { url: c.url });
     }
     if (acao === "cancelar") {

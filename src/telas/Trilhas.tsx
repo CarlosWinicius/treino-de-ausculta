@@ -2,6 +2,7 @@ import { ACHADOS, PARES, porId } from "../conteudo";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { PRIMEIROS, TRILHAS, trilhaPorId, type Trilha } from "../conteudo/trilhas";
 import { solto, trilhaSolta } from "../nucleo/acesso";
+import { voltaPara } from "../nucleo/rota";
 import { marcaOuvido, useExtras } from "../nucleo/extras";
 import { BotaoSom, ErroSom } from "../pecas/Diafragma";
 import { Dominio, Nivel } from "../pecas/Dominio";
@@ -36,7 +37,7 @@ function Uma({ t }: { t: Trilha }) {
   const ouvidos = t.sons.filter((id) => e.ouvidos.includes(id)).length;
   return (
     <article data-cat={t.categoria}>
-      <a className="voltar" href="#/trilhas">Todas as trilhas</a>
+      <a className="voltar" href="#/trilhas" onClick={voltaPara}>Todas as trilhas</a>
       <h1>{t.nome}</h1>
       <p className="lide">{t.objetivo}</p>
       <ol className="etapas">

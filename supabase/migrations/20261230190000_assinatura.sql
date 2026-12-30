@@ -16,7 +16,6 @@ create table public.assinaturas (
   externa text,
   email text not null check (email = lower(btrim(email))),
   origem text not null check (origem in ('pagamento', 'cortesia')),
-  fundador boolean not null default false,
   cancelada_em timestamptz,
   -- Reembolso anula o que foi pago até ali.
   devolvida_em timestamptz,
@@ -67,7 +66,7 @@ grant all on public.lista_espera, public.assinaturas, public.pagamentos, public.
 
 /* ---------- quem tem acesso ---------- */
 create view public.assinaturas_validas with (security_invoker = true) as
-  select a.id, a.email, a.externa, a.origem, a.fundador, max(p.vale_ate) as ate, a.cancelada_em is null and a.origem = 'pagamento' as renova
+  select a.id, a.email, a.externa, a.origem, max(p.vale_ate) as ate, a.cancelada_em is null and a.origem = 'pagamento' as renova
   from public.assinaturas a
   join public.pagamentos p on p.assinatura = a.id and p.pago_em > coalesce(a.devolvida_em, '-infinity')
   where not a.em_disputa
@@ -78,9 +77,9 @@ grant select on public.assinaturas_validas to service_role;
 
 -- O e-mail só vale depois de confirmado, senão bastaria digitar o de outra pessoa.
 create function public.minha_assinatura()
-returns table (ate timestamptz, renova boolean, fundador boolean, origem text)
+returns table (ate timestamptz, renova boolean, origem text)
 language sql stable security definer set search_path = '' as $$
-  select v.ate, v.renova, v.fundador, v.origem
+  select v.ate, v.renova, v.origem
   from auth.users u join public.assinaturas_validas v on v.email = lower(u.email)
   where u.id = auth.uid() and u.email_confirmed_at is not null
   order by v.ate desc limit 1
@@ -125,12 +124,6 @@ begin
 end $$;
 
 /* ---------- pagamentos ---------- */
-create function public.vagas_fundador() returns integer
-language sql stable security definer set search_path = '' as $$
-  select greatest(0, 100 - count(*))::integer from public.assinaturas a
-  where a.fundador and exists (select 1 from public.pagamentos p where p.assinatura = a.id and p.pago_em > coalesce(a.devolvida_em, '-infinity'))
-$$;
-
 -- Aviso do serviço de pagamento, já conferido e sem dados pessoais.
 -- Pode chegar repetido ou fora de ordem, por isso cada fato guarda a hora em que aconteceu.
 create function public.aplica_aviso(a jsonb) returns text
@@ -179,6 +172,6 @@ begin
 end $$;
 
 revoke all on all functions in schema public from public, anon, authenticated;
-grant execute on function public.entrar_na_lista(text, text, uuid), public.sair_da_lista(uuid), public.vagas_fundador() to anon, authenticated;
+grant execute on function public.entrar_na_lista(text, text, uuid), public.sair_da_lista(uuid) to anon, authenticated;
 grant execute on function public.minha_assinatura(), public.tem_acesso(), public.apagar_minha_conta() to authenticated;
 grant execute on function public.aplica_aviso(jsonb), public.da_cortesia(text, integer) to service_role;

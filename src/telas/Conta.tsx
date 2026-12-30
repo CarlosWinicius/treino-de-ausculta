@@ -65,9 +65,9 @@ function Dentro() {
       {situacao === "carregando" && !a && <p role="status">Conferindo a assinatura.</p>}
       {a && <>
         <h2>Assinatura ativa</h2>
-        <p>{a.origem === "cortesia" ? `Acesso de cortesia até ${dia(a.ate)}.` : a.renova ? `Renova todo ano. O acesso atual vai até ${dia(a.ate)}.` : `A renovação está cancelada. Você usa tudo até ${dia(a.ate)}.`}{a.fundador && a.renova && " Seu preço de fundador se mantém enquanto você renovar."}</p>
+        <p>{a.origem === "cortesia" ? `Acesso de cortesia até ${dia(a.ate)}.` : a.renova ? `Renova todo ano. O acesso atual vai até ${dia(a.ate)}.` : `A renovação está cancelada. Você usa tudo até ${dia(a.ate)}.`}</p>
         {a.renova && !cancela && <button className="secundario" onClick={() => setCancela(true)}>Cancelar a renovação</button>}
-        {a.renova && cancela && <><p>Você continua usando tudo até {dia(a.ate)} e não será cobrado de novo.{a.fundador && " O preço de fundador se perde."}</p>
+        {a.renova && cancela && <><p>Você continua usando tudo até {dia(a.ate)} e não será cobrado de novo.</p>
           <div className="linha-botoes"><button className="perigo" disabled={indo} onClick={() => void interrompe()}>Cancelar a renovação</button><button className="secundario" onClick={() => setCancela(false)}>Manter</button></div></>}
         {a.origem === "pagamento" && <p className="nota">Para pedir o dinheiro de volta, em até 7 dias da compra, escreva para <a href={`mailto:${VENDA.contato}`}>{VENDA.contato}</a>.</p>}
       </>}

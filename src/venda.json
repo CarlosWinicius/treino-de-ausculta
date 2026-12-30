@@ -1,7 +1,6 @@
 {
   "aberta": false,
-  "precos": { "fundador": null, "normal": null },
-  "vagasFundador": 100,
+  "preco": 25,
   "servidor": { "url": "https://wzdxeylvarrbphcauanf.supabase.co", "chave": "sb_publishable_9INuDMmoqqk3BHfEdh5qMg_2jEhjyeA" },
   "contato": null,
   "vendedor": { "nome": null, "cnpj": null, "whatsapp": null }

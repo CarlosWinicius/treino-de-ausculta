@@ -5,7 +5,7 @@ import { mescla } from "../nucleo/mescla";
 import { grava, ouveProgresso, progresso, valida } from "../nucleo/progresso";
 import { TEM_SERVIDOR, VENDA } from "../venda";
 
-export interface Assinatura { ate: number; renova: boolean; fundador: boolean; origem: "pagamento" | "cortesia" }
+export interface Assinatura { ate: number; renova: boolean; origem: "pagamento" | "cortesia" }
 export interface Conta { email: string | null; assinatura: Assinatura | null; situacao: "parada" | "carregando" | "pronta" | "sem-conexao" }
 
 let conta: Conta = { email: null, assinatura: null, situacao: "parada" };
@@ -62,7 +62,7 @@ export async function atualiza() {
     if (e0) throw e0;
     if (!session) { esquece(); return; }
     muda({ email: session.user.email ?? null });
-    const { data, error } = await c.rpc("minha_assinatura").maybeSingle<{ ate: string; renova: boolean; fundador: boolean; origem: Assinatura["origem"] }>();
+    const { data, error } = await c.rpc("minha_assinatura").maybeSingle<{ ate: string; renova: boolean; origem: Assinatura["origem"] }>();
     if (error) throw error;
     if (!data) { tranca(); muda({ assinatura: null, situacao: "pronta" }); return; }
     const ate = Date.parse(data.ate);
@@ -117,15 +117,8 @@ export function iniciaConta() {
   if (entrou) void atualiza(); else tranca();
 }
 
-/** Vagas com preço de fundador. O servidor conta; o site só mostra. */
-export async function vagasFundador() {
-  const { data, error } = await (await abre()).rpc("vagas_fundador");
-  if (error) throw error;
-  return data as number;
-}
-
 /* ---------- pagamento ---------- */
-async function pedeAssinatura(corpo: { acao: "assinar"; plano: "fundador" | "normal" } | { acao: "cancelar" }) {
+async function pedeAssinatura(corpo: { acao: "assinar" | "cancelar" }) {
   const { data, error } = await (await abre()).functions.invoke("assinatura", { body: corpo });
   if (error) {
     const motivo = await (error.context as Response | undefined)?.json?.().catch(() => null) as { erro?: string } | null;
@@ -133,8 +126,8 @@ async function pedeAssinatura(corpo: { acao: "assinar"; plano: "fundador" | "nor
   }
   return data as { url?: string };
 }
-export async function vaiPagar(plano: "fundador" | "normal") {
-  const { url } = await pedeAssinatura({ acao: "assinar", plano });
+export async function vaiPagar() {
+  const { url } = await pedeAssinatura({ acao: "assinar" });
   if (!url?.startsWith("https://")) throw new Error("servico");
   location.assign(url);
 }

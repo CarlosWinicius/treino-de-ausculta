@@ -14,3 +14,4 @@ Cada envio para `main` publica a nova versão no GitHub Pages.
 - Sons sintetizados: `src/audio/sintese.ts`
 - Perguntas, revisão espaçada, simulado e cópia do progresso: `src/nucleo/`
 - Telas: `src/telas/`
+- Logo em SVG: `marca/`

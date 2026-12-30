@@ -9,7 +9,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2,mp3}"] },
+      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2,mp3}"], globIgnores: ["og.png"] },
       manifest: {
         name: "Ausculta",
         short_name: "Ausculta",

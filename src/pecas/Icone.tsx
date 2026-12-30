@@ -1,5 +1,4 @@
 const T = {
-  marca: <><circle cx="12" cy="12" r="9.5" /><path d="M5.5 12h2.8l2-4 2.6 8 2-5.4 1 1.4h2.6" /></>,
   inicio: <path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z" />,
   treinar: <path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v7H5a1 1 0 0 1-1-1zM20 13h-3v7h2a1 1 0 0 0 1-1z" />,
   trilhas: <><circle cx="6" cy="5.5" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="M8.5 5.5H15a3.2 3.2 0 0 1 0 6.5H9a3.2 3.2 0 0 0 0 6.5h6.5" /></>,

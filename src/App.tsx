@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { para } from "./audio/tocador";
 import { Icone, type NomeIcone } from "./pecas/Icone";
+import { Marca } from "./pecas/Marca";
 import { Ajustes } from "./telas/Ajustes";
 import { Biblioteca } from "./telas/Biblioteca";
 import { Casos } from "./telas/Casos";
@@ -44,7 +45,7 @@ export function App() {
     <div className="app">
       <a className="pular" href="#conteudo" onClick={(e) => { e.preventDefault(); document.getElementById("conteudo")?.focus(); }}>Ir para o conteúdo</a>
       <header className="lateral">
-        <a className="marca" href="#/inicio"><Icone nome="marca" />Ausculta</a>
+        <a className="marca" href="#/inicio"><Marca /></a>
         <nav className="nav-principal" aria-label="Principal">{PRINCIPAIS.map(elo)}</nav>
         <nav className="nav-outras" aria-label="Outras seções">{OUTRAS.map(elo)}</nav>
       </header>

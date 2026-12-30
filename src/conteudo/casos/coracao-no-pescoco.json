@@ -1,0 +1,54 @@
+{
+  "id": "coracao-no-pescoco",
+  "ordem": 3,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Sente o coração bater no pescoço",
+  "paciente": "Homem, 47 anos",
+  "historia": "Percebe os batimentos no pescoço ao deitar. Há dois meses tem falta de ar aos esforços maiores.",
+  "sinais": {
+    "pa": "162 x 52",
+    "fc": 86,
+    "fr": 17,
+    "temp": "36,5",
+    "spo2": "97"
+  },
+  "exame": "Pulso amplo, que sobe e desce depressa.",
+  "achado": "iao",
+  "sons": {
+    "AA": [
+      "iao",
+      1
+    ],
+    "A": [
+      "iao",
+      0.7
+    ],
+    "P": [
+      "iao",
+      0.5
+    ],
+    "T": [
+      "iao",
+      0.5
+    ],
+    "M": [
+      "iao",
+      0.3
+    ]
+  },
+  "decisivos": [
+    "AA"
+  ],
+  "diagnostico": {
+    "certa": "Insuficiência aórtica",
+    "erradas": [
+      "Estenose mitral",
+      "Estenose aórtica",
+      "Comunicação interventricular"
+    ]
+  },
+  "porque": "O sopro é agudo, começa junto com B2 e vai sumindo, melhor no foco aórtico acessório. A diferença grande entre as pressões sistólica e diastólica completa o quadro.",
+  "revisadoPor": null
+}

@@ -1,0 +1,58 @@
+{
+  "id": "chiado-noite",
+  "ordem": 10,
+  "categoria": "pulmonar",
+  "vista": "posterior",
+  "mapa": "dorso",
+  "queixa": "Chiado no peito durante a noite",
+  "paciente": "Mulher, 22 anos",
+  "historia": "Tosse seca e chiado desde a madrugada, depois de limpar um armário com mofo. Já teve episódios parecidos na infância.",
+  "sinais": {
+    "pa": "120 x 76",
+    "fc": 104,
+    "fr": 26,
+    "temp": "36,6",
+    "spo2": "94"
+  },
+  "achado": "sib",
+  "sons": {
+    "apiceE": [
+      "sib",
+      1
+    ],
+    "apiceD": [
+      "sib",
+      1
+    ],
+    "meioE": [
+      "sib",
+      1
+    ],
+    "meioD": [
+      "sib",
+      1
+    ],
+    "baseE": [
+      "sib",
+      1
+    ],
+    "baseD": [
+      "sib",
+      1
+    ]
+  },
+  "decisivos": [
+    "baseE",
+    "baseD"
+  ],
+  "diagnostico": {
+    "certa": "Crise de asma",
+    "erradas": [
+      "Pneumonia lobar",
+      "Pneumotórax",
+      "Derrame pleural"
+    ]
+  },
+  "porque": "Há sibilos dos dois lados, em todas as regiões, principalmente na expiração. O gatilho e os episódios anteriores apontam para obstrução reversível das vias aéreas.",
+  "revisadoPor": null
+}

@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
+import { useCompleto } from "./nucleo/acesso";
 import { para } from "./audio/tocador";
 import { Icone, type NomeIcone } from "./pecas/Icone";
 import { Marca } from "./pecas/Marca";
 import { Ajustes } from "./telas/Ajustes";
 import { Biblioteca } from "./telas/Biblioteca";
 import { Casos } from "./telas/Casos";
+import { Conta } from "./telas/Conta";
 import { Comparar } from "./telas/Comparar";
 import { Inicio } from "./telas/Inicio";
+import { Planos } from "./telas/Planos";
+import { Privacidade } from "./telas/Privacidade";
 import { Progresso } from "./telas/Progresso";
 import { Simulado } from "./telas/Simulado";
 import { Treinar } from "./telas/Treinar";
@@ -14,15 +18,18 @@ import { Trilhas } from "./telas/Trilhas";
 
 const TELAS = {
   inicio: "Início", treinar: "Treinar", trilhas: "Trilhas", casos: "Casos", biblioteca: "Biblioteca",
-  comparar: "Comparar", simulado: "Simulado", progresso: "Progresso", ajustes: "Ajustes",
+  comparar: "Comparar", simulado: "Simulado", progresso: "Progresso", ajustes: "Ajustes", planos: "Assinatura",
 } satisfies Partial<Record<NomeIcone, string>>;
-type Tela = keyof typeof TELAS;
-const PRINCIPAIS: Tela[] = ["inicio", "treinar", "trilhas", "casos", "biblioteca"];
-const OUTRAS: Tela[] = ["comparar", "simulado", "progresso", "ajustes"];
+const SEM_MENU = { conta: "Sua conta", privacidade: "Privacidade" };
+type NoMenu = keyof typeof TELAS;
+type Tela = NoMenu | keyof typeof SEM_MENU;
+const NOMES: Record<Tela, string> = { ...TELAS, ...SEM_MENU };
+const PRINCIPAIS: NoMenu[] = ["inicio", "treinar", "trilhas", "casos", "biblioteca"];
+const OUTRAS: NoMenu[] = ["comparar", "simulado", "progresso", "planos", "ajustes"];
 
 function daUrl(): { tela: Tela; item?: string } {
   const [t, item] = location.hash.replace(/^#\/?/, "").split("/");
-  return { tela: t in TELAS ? (t as Tela) : "inicio", item };
+  return { tela: t in NOMES ? (t as Tela) : "inicio", item };
 }
 
 function useRota() {
@@ -32,13 +39,14 @@ function useRota() {
     addEventListener("hashchange", f);
     return () => removeEventListener("hashchange", f);
   }, []);
-  useEffect(() => { document.title = rota.tela === "inicio" ? "Ausculta: treino de sons cardíacos e pulmonares" : `${TELAS[rota.tela]} | Ausculta`; }, [rota]);
+  useEffect(() => { document.title = rota.tela === "inicio" ? "Ausculta: treino de sons cardíacos e pulmonares" : `${NOMES[rota.tela]} | Ausculta`; }, [rota]);
   return rota;
 }
 
 export function App() {
   const { tela, item } = useRota();
-  const elo = (k: Tela) => (
+  const inteiro = useCompleto();
+  const elo = (k: NoMenu) => (
     <a key={k} href={`#/${k}`} aria-current={tela === k ? "page" : undefined}><Icone nome={k} /><span>{TELAS[k]}</span></a>
   );
   return (
@@ -49,7 +57,7 @@ export function App() {
         <nav className="nav-principal" aria-label="Principal">{PRINCIPAIS.map(elo)}</nav>
         <nav className="nav-outras" aria-label="Outras seções">{OUTRAS.map(elo)}</nav>
       </header>
-      <main id="conteudo" tabIndex={-1}>
+      <main id="conteudo" key={String(inteiro)} tabIndex={-1}>
         {tela === "inicio" && <Inicio />}
         {tela === "treinar" && <Treinar key={item} trilha={item} />}
         {tela === "trilhas" && <Trilhas item={item} />}
@@ -59,8 +67,11 @@ export function App() {
         {tela === "simulado" && <Simulado />}
         {tela === "progresso" && <Progresso />}
         {tela === "ajustes" && <Ajustes />}
+        {tela === "planos" && <Planos />}
+        {tela === "conta" && <Conta />}
+        {tela === "privacidade" && <Privacidade />}
         <footer className="rodape">
-          <p>Os sons são sintetizados por computador e o conteúdo ainda não passou por revisão clínica. Material de estudo: não serve para diagnóstico.</p>
+          <p>Os sons são sintetizados por computador e o conteúdo ainda não passou por revisão clínica. Material de estudo: não serve para diagnóstico. <a href="#/privacidade">Privacidade</a></p>
         </footer>
       </main>
     </div>

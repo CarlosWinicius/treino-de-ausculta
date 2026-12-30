@@ -8,6 +8,8 @@ const T = {
   simulado: <><circle cx="12" cy="13.500" r="7.500" /><path d="M12 9.500v4l2.500 1.800M9.500 2.500h5" /></>,
   progresso: <path d="M4 20h16M6.500 16v-4M12 16V5M17.500 16V9" />,
   ajustes: <><path d="M4 7h8M17 7h3M4 17h3M12 17h8" /><circle cx="14.500" cy="7" r="2.500" /><circle cx="9.500" cy="17" r="2.500" /></>,
+  planos: <><rect x="3" y="5.500" width="18" height="13" rx="2" /><path d="M3 10h18M7 15h4" /></>,
+  cadeado: <><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8.500 11V8a3.500 3.500 0 0 1 7 0v3" /></>,
   certo: <path d="M5 12.500l4.500 4.500L19 7.500" />,
 };
 export type NomeIcone = keyof typeof T;

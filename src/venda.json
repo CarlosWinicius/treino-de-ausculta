@@ -1,0 +1,18 @@
+{
+  "aberta": false,
+  "precos": {
+    "fundador": null,
+    "normal": null
+  },
+  "vagasFundador": 100,
+  "checkout": {
+    "fundador": null,
+    "normal": null
+  },
+  "cancelamento": null,
+  "servidor": {
+    "url": null,
+    "chave": null
+  },
+  "contato": null
+}

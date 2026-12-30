@@ -2,14 +2,16 @@ import { useEffect, useRef, useState } from "react";
 import type { Som } from "../audio/sintese";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId, type Achado } from "../conteudo";
+import { solto } from "../nucleo/acesso";
 import { marcaOuvido } from "../nucleo/extras";
 import { BotaoSom, Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
 import { Nivel } from "../pecas/Dominio";
 import { Ficha } from "../pecas/Ficha";
+import { Tranca, Trancado } from "../pecas/Trancado";
 
 export function Biblioteca({ item }: { item?: string }) {
   const a = item ? porId[item] : undefined;
-  return a ? <Detalhe key={a.id} achado={a} /> : <Lista />;
+  return a ? (solto(a.id) ? <Detalhe key={a.id} achado={a} /> : <Trancado titulo={a.nome} volta="biblioteca" />) : <Lista />;
 }
 
 const simples = (t: string) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -32,6 +34,7 @@ function Lista() {
             <ul className="acervo">
               {achados.filter((a) => a.categoria === c).map((a) => {
                 const k = `lista:${a.id}`;
+                if (!solto(a.id)) return <li key={a.id}><a href={`#/biblioteca/${a.id}`}>{a.nome}</a><Tranca /></li>;
                 return <li key={a.id}><a href={`#/biblioteca/${a.id}`}>{a.nome}</a><Nivel id={a.id} />
                   <BotaoSom tocando={chave === k} aoTocar={() => { if (chave === k) para(); else { marcaOuvido(a.id); void toca(k, prepara(a.id)); } }}>{a.nome}</BotaoSom></li>;
               })}

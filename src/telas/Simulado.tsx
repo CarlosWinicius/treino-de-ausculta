@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId, type Categoria } from "../conteudo";
+import { completo, solto } from "../nucleo/acesso";
 import { acertos, extras, montaProva, mudaExtras, useExtras, type ItemProva, type Prova } from "../nucleo/extras";
 import { montaPergunta } from "../nucleo/perguntas";
 import { registra } from "../nucleo/progresso";
@@ -13,7 +14,8 @@ const relogio = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60
 
 export function Simulado() {
   const [filtro, setFiltro] = useState<Filtro>("misto");
-  const [tam, setTam] = useState(10);
+  const tamanhos = completo() ? [10, 20] : [5];
+  const [tam, setTam] = useState(tamanhos[0]);
   const [ids, setIds] = useState<string[] | null>(null);
   const [prova, setProva] = useState<Prova | null>(null);
   const { provas } = useExtras();
@@ -24,18 +26,19 @@ export function Simulado() {
     mudaExtras({ provas: [...extras().provas, p].slice(-50) });
     setIds(null); setProva(p); scrollTo(0, 0);
   }} />;
-  const max = ACHADOS.filter((a) => filtro === "misto" || a.categoria === filtro).length;
+  const max = ACHADOS.filter((a) => solto(a.id) && (filtro === "misto" || a.categoria === filtro)).length;
   return (
     <section className="inicio">
       <h1>Simulado</h1>
       <p className="lide">Cada som toca por até {POR_SOM} segundos. A correção só aparece no fim, com tudo o que você errou.</p>
       <fieldset><legend>Sons</legend><div className="escolhas">
-        {(Object.keys(NOMES) as Filtro[]).map((k) => <button key={k} aria-pressed={filtro === k} onClick={() => { setFiltro(k); if (k !== "misto") setTam(10); }}>{NOMES[k]}</button>)}
+        {(Object.keys(NOMES) as Filtro[]).map((k) => <button key={k} aria-pressed={filtro === k} onClick={() => { setFiltro(k); if (k !== "misto") setTam(tamanhos[0]); }}>{NOMES[k]}</button>)}
       </div></fieldset>
       <fieldset><legend>Tamanho</legend><div className="escolhas">
-        {[10, 20].filter((n) => n <= max).map((n) => <button key={n} aria-pressed={tam === n} onClick={() => setTam(n)}>{n} sons, até {Math.ceil((n * POR_SOM) / 60)} minutos</button>)}
+        {tamanhos.filter((n) => n <= max).map((n) => <button key={n} aria-pressed={tam === n} onClick={() => setTam(n)}>{n} sons, até {Math.ceil((n * POR_SOM) / 60)} minutos</button>)}
       </div></fieldset>
       <button className="principal" onClick={() => setIds(montaProva(filtro, tam))}>Começar o simulado</button>
+      {!completo() && <p className="nota">Este é o simulado curto, com os sons grátis. <a href="#/planos">Quem assina</a> faz provas de 10 e 20 sons com o acervo inteiro.</p>}
       {provas.length > 0 && <>
         <h2>Simulados anteriores</h2>
         <ul className="linhas">{[...provas].reverse().slice(0, 10).map((p) => (
@@ -100,7 +103,7 @@ function EmProva({ ids, aoFim, aoSair }: { ids: string[]; aoFim: (i: ItemProva[]
 function Relatorio({ prova, aoSair }: { prova: Prova; aoSair: () => void }) {
   const { chave } = useTocador(), certos = acertos(prova), n = prova.itens.length, erros = prova.itens.filter((i) => i.id !== i.marcou);
   const area = (c: Categoria) => { const l = prova.itens.filter((i) => porId[i.id].categoria === c); return { c, total: l.length, certos: l.filter((i) => i.id === i.marcou).length }; };
-  const som = (id: string) => { const k = `relatorio:${id}`; return <BotaoSom tocando={chave === k} aoTocar={() => (chave === k ? para() : void toca(k, prepara(id)))}>{porId[id].nome}</BotaoSom>; };
+  const som = (id: string) => { const k = `relatorio:${id}`; return solto(id) && <BotaoSom tocando={chave === k} aoTocar={() => (chave === k ? para() : void toca(k, prepara(id)))}>{porId[id].nome}</BotaoSom>; };
   return (
     <section>
       <h1>Você acertou {certos} de {n}, ou {Math.round((100 * certos) / n)}%</h1>

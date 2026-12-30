@@ -1,0 +1,53 @@
+{
+  "id": "tosse-latido",
+  "ordem": 14,
+  "categoria": "pulmonar",
+  "vista": "anterior",
+  "mapa": "frente",
+  "queixa": "Tosse que parece um latido",
+  "paciente": "Menino, 2 anos",
+  "historia": "Resfriado há dois dias. Nesta noite começou com tosse rouca, voz abafada e um ruído alto ao puxar o ar.",
+  "sinais": {
+    "fc": 136,
+    "fr": 38,
+    "temp": "38,0",
+    "spo2": "95"
+  },
+  "exame": "Agitado, com tiragem leve. A avaliação foi feita no colo da mãe.",
+  "achado": "est",
+  "sons": {
+    "traqueia": [
+      "est",
+      1
+    ],
+    "apiceD": [
+      "est",
+      0.4
+    ],
+    "apiceE": [
+      "est",
+      0.4
+    ],
+    "baseD": [
+      "est",
+      0.18
+    ],
+    "baseE": [
+      "est",
+      0.18
+    ]
+  },
+  "decisivos": [
+    "traqueia"
+  ],
+  "diagnostico": {
+    "certa": "Laringotraqueobronquite (crupe)",
+    "erradas": [
+      "Bronquiolite",
+      "Crise de asma",
+      "Pneumonia com consolidação"
+    ]
+  },
+  "porque": "O ruído é intenso, na inspiração, e mais forte no pescoço que no tórax: a obstrução está na via aérea alta. A idade, o resfriado e a tosse de latido são típicos de crupe.",
+  "revisadoPor": null
+}

@@ -1,14 +1,19 @@
 import { useState } from "react";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { PARES, porId } from "../conteudo";
+import { solto } from "../nucleo/acesso";
 import { Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
+import { Trancado } from "../pecas/Trancado";
 
 export const curto = (id: string) => porId[id].nome.replace(/^Sopro d[ao] /, "").replace(/ \(.*\)/, "").replace(/: galope.*/, "").replace(/^./, (c) => c.toUpperCase());
 
 export const noMeio = (id: string) => curto(id).replace(/^[A-Z](?!\d)/, (c) => c.toLowerCase());
 
+const parSolto = (p: { a: string; b: string }) => solto(p.a) && solto(p.b);
+
 export function Comparar({ item }: { item?: string }) {
-  const n = item && PARES[+item] ? +item : 0;
+  const n = item && PARES[+item] ? +item : PARES.findIndex(parSolto);
+  if (!parSolto(PARES[n])) return <Trancado titulo={`${curto(PARES[n].a)} e ${noMeio(PARES[n].b)}`} volta="comparar" />;
   return (
     <section>
       <h1>Compare sons parecidos</h1>
@@ -17,7 +22,7 @@ export function Comparar({ item }: { item?: string }) {
         <select value={n} onChange={(e) => { location.hash = `#/comparar/${e.target.value}`; }}>
           {(["cardiaco", "pulmonar"] as const).map((c) => (
             <optgroup key={c} label={c === "cardiaco" ? "Cardíacos" : "Pulmonares"}>
-              {PARES.map((p, i) => porId[p.a].categoria === c && <option key={i} value={i}>{curto(p.a)} e {noMeio(p.b)}</option>)}
+              {PARES.map((p, i) => porId[p.a].categoria === c && parSolto(p) && <option key={i} value={i}>{curto(p.a)} e {noMeio(p.b)}</option>)}
             </optgroup>
           ))}
         </select>

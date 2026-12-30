@@ -1,0 +1,46 @@
+{
+  "id": "exame-admissional",
+  "ordem": 8,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Sopro percebido em exame admissional",
+  "paciente": "Mulher, 29 anos",
+  "historia": "Não tem queixas, só cansa um pouco mais que as amigas na corrida. Nunca fez avaliação do coração.",
+  "sinais": {
+    "pa": "112 x 70",
+    "fc": 72,
+    "fr": 14,
+    "temp": "36,5",
+    "spo2": "98"
+  },
+  "exame": "O intervalo em B2 não muda entre a inspiração e a expiração.",
+  "achado": "dfix",
+  "sons": {
+    "P": [
+      "dfix",
+      1
+    ],
+    "AA": [
+      "dfix",
+      0.6
+    ],
+    "A": [
+      "dfix",
+      0.35
+    ]
+  },
+  "decisivos": [
+    "P"
+  ],
+  "diagnostico": {
+    "certa": "Comunicação interatrial",
+    "erradas": [
+      "Exame normal para a idade",
+      "Estenose aórtica",
+      "Prolapso da valva mitral"
+    ]
+  },
+  "porque": "No foco pulmonar, B2 é desdobrada e o intervalo não varia com a respiração. O sopro leve vem do fluxo aumentado pela valva pulmonar, e não da própria comunicação.",
+  "revisadoPor": null
+}

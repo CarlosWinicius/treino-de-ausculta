@@ -1,0 +1,47 @@
+{
+  "id": "dor-subita",
+  "ordem": 12,
+  "categoria": "pulmonar",
+  "vista": "posterior",
+  "mapa": "dorso",
+  "queixa": "Dor súbita no peito durante o jogo",
+  "paciente": "Homem, 21 anos, alto e magro",
+  "historia": "Sentiu uma pontada do lado direito no meio de uma partida de basquete e ficou com falta de ar. Fuma.",
+  "sinais": {
+    "pa": "126 x 80",
+    "fc": 108,
+    "fr": 28,
+    "temp": "36,5",
+    "spo2": "93"
+  },
+  "exame": "Hemitórax direito muito ressonante à percussão.",
+  "achado": "mvd",
+  "sons": {
+    "apiceD": [
+      "mvd",
+      1
+    ],
+    "meioD": [
+      "mvd",
+      1
+    ],
+    "baseD": [
+      "mvd",
+      1
+    ]
+  },
+  "decisivos": [
+    "apiceD",
+    "apiceE"
+  ],
+  "diagnostico": {
+    "certa": "Pneumotórax",
+    "erradas": [
+      "Derrame pleural",
+      "Pneumonia com consolidação",
+      "Crise de asma"
+    ]
+  },
+  "porque": "O murmúrio está reduzido em todo o lado direito e normal no esquerdo. O som sozinho não separa ar de líquido: quem decide é a percussão, ressonante no pneumotórax e maciça no derrame.",
+  "revisadoPor": null
+}

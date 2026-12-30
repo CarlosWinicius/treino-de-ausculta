@@ -3,16 +3,18 @@ import type { Som } from "../audio/sintese";
 import { ajustaContato, para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId } from "../conteudo";
 import { CASOS, casoPorId, PONTOS, type Caso } from "../conteudo/casos";
+import { casoSolto } from "../nucleo/acesso";
 import { mudaExtras, extras, useExtras } from "../nucleo/extras";
 import { embaralha, montaPergunta } from "../nucleo/perguntas";
 import { registra } from "../nucleo/progresso";
 import { ErroSom, Volume } from "../pecas/Diafragma";
 import { Icone } from "../pecas/Icone";
+import { Tranca, Trancado } from "../pecas/Trancado";
 import { Corpo } from "../pecas/Torax";
 
 export function Casos({ item }: { item?: string }) {
   const c = item ? casoPorId[item] : undefined;
-  return c ? <Atendimento key={c.id} caso={c} /> : <Lista />;
+  return c ? (casoSolto(c.id) ? <Atendimento key={c.id} caso={c} /> : <Trancado titulo={c.queixa} volta="casos" />) : <Lista />;
 }
 
 function Lista() {
@@ -30,7 +32,7 @@ function Lista() {
             <ul className="linhas">{CASOS.filter((c) => c.categoria === k).map((c) => {
               const r = casos[c.id];
               return <li key={c.id}><a href={`#/casos/${c.id}`}><strong>{c.queixa}</strong><span>{c.paciente}</span></a>
-                <em data-ok={r ? r.achado && r.diagnostico : undefined}>{!r ? "Atender" : r.achado && r.diagnostico ? "Resolvido" : "Rever"}</em></li>;
+                {!casoSolto(c.id) ? <Tranca /> : <em data-ok={r ? r.achado && r.diagnostico : undefined}>{!r ? "Atender" : r.achado && r.diagnostico ? "Resolvido" : "Rever"}</em>}</li>;
             })}</ul>
           </div>
         ))}
@@ -59,7 +61,7 @@ function Atendimento({ caso }: { caso: Caso }) {
     mudaExtras({ casos: { ...extras().casos, [caso.id]: { em, achado: okAchado, diagnostico: op === caso.diagnostico.certa } } });
     registra({ em, achado: caso.achado, passo: 0, certa: okAchado, marcou: ACHADOS.find((a) => a.nome === marcou.achado)!.id });
   };
-  const faltou = caso.decisivos.filter((d) => !ouvidos.includes(d)), proximo = CASOS.find((c) => c.id !== caso.id && !extras().casos[c.id]);
+  const faltou = caso.decisivos.filter((d) => !ouvidos.includes(d)), proximo = CASOS.find((c) => c.id !== caso.id && casoSolto(c.id) && !extras().casos[c.id]);
 
   return (
     <article className="caso" data-cat={caso.categoria}>

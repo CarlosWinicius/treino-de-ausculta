@@ -1,0 +1,62 @@
+{
+  "id": "coracao-disparado",
+  "ordem": 6,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Coração disparado desde ontem",
+  "paciente": "Mulher, 71 anos",
+  "historia": "O coração bate “fora de compasso” desde ontem à noite. Tem pressão alta há vinte anos.",
+  "sinais": {
+    "pa": "138 x 86",
+    "fc": 88,
+    "fr": 18,
+    "temp": "36,5",
+    "spo2": "96"
+  },
+  "exame": "Pulso radial irregular, com menos batimentos do que na ausculta.",
+  "achado": "fa",
+  "sons": {
+    "A": [
+      "fa",
+      1
+    ],
+    "P": [
+      "fa",
+      1
+    ],
+    "AA": [
+      "fa",
+      1
+    ],
+    "T": [
+      "fa",
+      1
+    ],
+    "M": [
+      "fa",
+      1
+    ],
+    "axila": [
+      "fa",
+      1
+    ],
+    "carotida": [
+      "fa",
+      1
+    ]
+  },
+  "decisivos": [
+    "M"
+  ],
+  "diagnostico": {
+    "certa": "Fibrilação atrial",
+    "erradas": [
+      "Arritmia sinusal respiratória",
+      "Pericardite aguda",
+      "Estenose aórtica"
+    ]
+  },
+  "porque": "O ritmo não segue nenhum padrão e a força de B1 muda a cada batimento. Batimentos ouvidos que não chegam ao pulso reforçam a hipótese. O eletrocardiograma confirma.",
+  "revisadoPor": null
+}

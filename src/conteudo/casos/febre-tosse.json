@@ -1,0 +1,43 @@
+{
+  "id": "febre-tosse",
+  "ordem": 11,
+  "categoria": "pulmonar",
+  "vista": "posterior",
+  "mapa": "dorso",
+  "queixa": "Febre e tosse com catarro há três dias",
+  "paciente": "Homem, 41 anos",
+  "historia": "Começou com calafrio. Tem dor do lado direito ao respirar fundo e catarro amarelado.",
+  "sinais": {
+    "pa": "124 x 78",
+    "fc": 102,
+    "fr": 26,
+    "temp": "39,1",
+    "spo2": "92"
+  },
+  "exame": "Base direita maciça à percussão, com frêmito aumentado.",
+  "achado": "tub",
+  "sons": {
+    "baseD": [
+      "tub",
+      1
+    ],
+    "meioD": [
+      "tub",
+      0.35
+    ]
+  },
+  "decisivos": [
+    "baseD",
+    "baseE"
+  ],
+  "diagnostico": {
+    "certa": "Pneumonia com consolidação",
+    "erradas": [
+      "Derrame pleural",
+      "Pneumotórax",
+      "Crise de asma"
+    ]
+  },
+  "porque": "Na base direita, a expiração é longa e alta, como na traqueia: o pulmão consolidado conduz bem o som. O frêmito aumentado afasta derrame, que o reduziria.",
+  "revisadoPor": null
+}

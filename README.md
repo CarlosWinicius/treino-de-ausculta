@@ -10,7 +10,8 @@ Treino de ausculta cardíaca e pulmonar para estudantes. Funciona no navegador, 
 Cada envio para `main` publica a nova versão no GitHub Pages.
 
 - Textos e perguntas: `src/conteudo/achados/`, um arquivo por achado. Veja [CONTEUDO.md](CONTEUDO.md).
-- Trilhas e casos clínicos: `src/conteudo/trilhas.ts` e `src/conteudo/casos.ts`
+- Trilhas: `src/conteudo/trilhas.ts`. Casos clínicos: `src/conteudo/casos/`, um arquivo por caso
+- Assinatura: veja [ASSINATURA.md](ASSINATURA.md)
 - Sons sintetizados: `src/audio/sintese.ts`
 - Perguntas, revisão espaçada, simulado e cópia do progresso: `src/nucleo/`
 - Telas: `src/telas/`

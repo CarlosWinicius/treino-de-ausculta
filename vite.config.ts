@@ -1,15 +1,17 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
+import { vendaVite } from "./venda.vite.ts";
 
 export default defineConfig({
   // Caminhos relativos: funciona em usuario.github.io/projeto/ e em domínio próprio.
   base: "./",
   plugins: [
+    vendaVite(),
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2,mp3}"], globIgnores: ["og.png"] },
+      workbox: { globPatterns: ["**/*.{js,css,html,svg,png,woff2,mp3}"], globIgnores: ["og.png", "assets/cliente-*.js"] },
       manifest: {
         name: "Ausculta",
         short_name: "Ausculta",

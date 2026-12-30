@@ -1,0 +1,5 @@
+project_id = "ausculta"
+
+# A Hotmart não manda login do Supabase: quem confere o aviso é a própria função, pelo hottok.
+[functions.hotmart]
+verify_jwt = false

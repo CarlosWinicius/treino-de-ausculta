@@ -3,22 +3,25 @@ import type { Som } from "../audio/sintese";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId } from "../conteudo";
 import { CASOS } from "../conteudo/casos";
-import { TRILHAS } from "../conteudo/trilhas";
+import { PRIMEIROS, TRILHAS } from "../conteudo/trilhas";
+import { casoSolto, completo, solto, trilhaSolta } from "../nucleo/acesso";
 import { mudaExtras, nivel, sequencia, somDoDia, sonsHoje, useExtras } from "../nucleo/extras";
 import { montaPergunta } from "../nucleo/perguntas";
 import { inicioDoDia, registra, useProgresso, vencidos } from "../nucleo/progresso";
 import { Diafragma, ErroSom } from "../pecas/Diafragma";
 import { Dominio } from "../pecas/Dominio";
 import { Fonograma } from "../pecas/Fonograma";
+import { VENDA } from "../venda";
 
 const plural = (n: number, um: string, varios: string) => `${n} ${n === 1 ? um : varios}`;
 
 export function Inicio() {
   const p = useProgresso(), e = useExtras(), agora = Date.now();
-  const comecou = p.respostas.length > 0, rever = vencidos(p, agora), novos = ACHADOS.length - Object.keys(p.cartoes).length;
+  const comecou = p.respostas.length > 0, rever = vencidos(p, agora), sons = ACHADOS.filter((a) => solto(a.id)), novos = sons.filter((a) => !p.cartoes[a.id]).length;
   const hoje = sonsHoje(p, agora), seguidos = sequencia(p, agora);
-  const trilha = TRILHAS.find((t) => t.sons.some((id) => nivel(p, id) !== "firme")) ?? TRILHAS[0];
-  const caso = CASOS.find((c) => !e.casos[c.id]) ?? CASOS[0];
+  const trilhas = [PRIMEIROS, ...TRILHAS].filter((t) => trilhaSolta(t.id));
+  const trilha = trilhas.find((t) => t.sons.some((id) => nivel(p, id) !== "firme")) ?? trilhas[0];
+  const caso = CASOS.find((c) => casoSolto(c.id) && !e.casos[c.id]) ?? CASOS.find((c) => casoSolto(c.id))!;
   return (
     <>
       <SomDoDia />
@@ -36,11 +39,12 @@ export function Inicio() {
         </section>
         <section>
           <h2>Seu domínio</h2>
-          <div data-cat="cardiaco"><Dominio nome="Sons cardíacos" sons={ACHADOS.filter((a) => a.categoria === "cardiaco").map((a) => a.id)} /></div>
-          <div data-cat="pulmonar"><Dominio nome="Sons pulmonares" sons={ACHADOS.filter((a) => a.categoria === "pulmonar").map((a) => a.id)} /></div>
+          <div data-cat="cardiaco"><Dominio nome="Sons cardíacos" sons={sons.filter((a) => a.categoria === "cardiaco").map((a) => a.id)} /></div>
+          <div data-cat="pulmonar"><Dominio nome="Sons pulmonares" sons={sons.filter((a) => a.categoria === "pulmonar").map((a) => a.id)} /></div>
           <p className="nota">Um som fica firme depois de duas revisões certas em dias diferentes. <a href="#/progresso">Ver progresso</a></p>
         </section>
       </div>
+      <Aviso />
       <h2>Continue estudando</h2>
       <ul className="linhas">
         <li data-cat={trilha.categoria}><a href={`#/trilhas/${trilha.id}`}><strong>{trilha.nome}</strong><span>{trilha.objetivo}</span></a><em>Trilha</em></li>
@@ -49,6 +53,11 @@ export function Inicio() {
       </ul>
     </>
   );
+}
+
+function Aviso() {
+  if (!VENDA.aberta) return <p className="aviso">Por enquanto o Ausculta está todo aberto. Quando a assinatura abrir, 10 sons e 2 casos continuam grátis. <a href="#/planos">Ver o que muda</a></p>;
+  return completo() ? null : <p className="aviso">Você está na amostra grátis, com 10 sons e 2 casos. <a href="#/planos">Ver a assinatura</a></p>;
 }
 
 function SomDoDia() {

@@ -1,0 +1,33 @@
+{
+  "id": "atestado-esporte",
+  "ordem": 9,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Avaliação para jogar no time da faculdade",
+  "paciente": "Homem, 19 anos",
+  "historia": "Não tem queixas, não usa remédios e não há morte súbita na família.",
+  "sinais": {
+    "pa": "116 x 72",
+    "fc": 64,
+    "fr": 13,
+    "temp": "36,4",
+    "spo2": "99"
+  },
+  "achado": "nl",
+  "sons": {},
+  "decisivos": [
+    "A",
+    "M"
+  ],
+  "diagnostico": {
+    "certa": "Ausculta normal",
+    "erradas": [
+      "Prolapso da valva mitral",
+      "Comunicação interatrial",
+      "Insuficiência aórtica"
+    ]
+  },
+  "porque": "Há só B1 e B2, regulares, com silêncio na sístole e na diástole em todos os focos. Reconhecer o normal evita exames desnecessários.",
+  "revisadoPor": null
+}

@@ -1,5 +1,6 @@
 import { ACHADOS, porId } from "../conteudo";
 import { Dominio } from "../pecas/Dominio";
+import { solto } from "../nucleo/acesso";
 import { sequencia } from "../nucleo/extras";
 import { acertoPorAchado, confusoes, porDia, useProgresso } from "../nucleo/progresso";
 
@@ -19,7 +20,7 @@ export function Progresso() {
     <section>
       <h1>Seu progresso</h1>
       <p className="lide">{certas} respostas certas em {p.respostas.length}, ou {Math.round((100 * certas) / p.respostas.length)}%.{seguidos > 1 && ` Você treinou ${seguidos} dias seguidos.`}</p>
-      <div className="areas">{(["cardiaco", "pulmonar"] as const).map((c) => <div key={c} data-cat={c}><Dominio nome={c === "cardiaco" ? "Sons cardíacos" : "Sons pulmonares"} sons={ACHADOS.filter((a) => a.categoria === c).map((a) => a.id)} /></div>)}</div>
+      <div className="areas">{(["cardiaco", "pulmonar"] as const).map((c) => <div key={c} data-cat={c}><Dominio nome={c === "cardiaco" ? "Sons cardíacos" : "Sons pulmonares"} sons={ACHADOS.filter((a) => solto(a.id) && a.categoria === c).map((a) => a.id)} /></div>)}</div>
       <h2>Respostas nos últimos 14 dias</h2>
       <ul className="dias">
         {dias.map((d) => {
@@ -38,12 +39,12 @@ export function Progresso() {
         </tbody></table></>}
       <h2>Por achado</h2>
       <table><thead><tr><th>Achado</th><th className="num">Identificou</th><th className="num">Próxima revisão</th></tr></thead><tbody>
-        {ACHADOS.map((a) => {
+        {ACHADOS.filter((a) => solto(a.id) || p.cartoes[a.id]).map((a) => {
           const x = acertoPorAchado(p, a.id), c = p.cartoes[a.id];
           return <tr key={a.id}><td><a href={`#/biblioteca/${a.id}`}>{a.nome}</a></td><td className="num">{x.total ? `${x.certas} de ${x.total}` : "Ainda não"}</td><td className="num">{!c ? "" : c.vence <= agora ? "Hoje" : data(c.vence)}</td></tr>;
         })}
       </tbody></table>
-      <p className="nota">Seu progresso fica só neste aparelho. Em <a href="#/ajustes">Ajustes</a> você baixa uma cópia ou apaga tudo.</p>
+      <p className="nota">Em <a href="#/ajustes">Ajustes</a> você baixa uma cópia do progresso ou apaga tudo.</p>
     </section>
   );
 }

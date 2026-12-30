@@ -3,6 +3,11 @@ import "./estilo.css";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { abreGuardado } from "./nucleo/acesso";
+import { iniciaConta } from "./servidor/conta";
+
+abreGuardado();
+iniciaConta();
 
 createRoot(document.getElementById("app")!).render(<StrictMode><App /></StrictMode>);
 

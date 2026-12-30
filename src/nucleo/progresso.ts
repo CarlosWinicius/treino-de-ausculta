@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { ACHADOS, porId, type Categoria } from "../conteudo";
+import { solto } from "./acesso";
 import { embaralha, type Passo, type Sorteio } from "./perguntas";
 
 export interface Resposta { em: number; achado: string; passo: Passo; certa: boolean; marcou: string }
@@ -28,7 +29,7 @@ export function agenda(c: Cartao | undefined, acertou: boolean, agora: number): 
 
 /** Sessão: primeiro o que venceu, depois sons novos, depois o que vence antes. */
 export function montaSessao(p: Progresso, cat: Categoria | "misto", agora: number, tamanho = 10, r: Sorteio = Math.random, so?: string[]): string[] {
-  const ids = embaralha(so ?? ACHADOS.filter((a) => cat === "misto" || a.categoria === cat).map((a) => a.id), r);
+  const ids = embaralha((so ?? ACHADOS.filter((a) => cat === "misto" || a.categoria === cat).map((a) => a.id)).filter(solto), r);
   const grupo = (id: string) => { const c = p.cartoes[id]; return !c ? 1 : c.vence <= agora ? 0 : 2; };
   const vence = (id: string) => p.cartoes[id]?.vence ?? 0;
   const escolhidos = ids
@@ -38,7 +39,7 @@ export function montaSessao(p: Progresso, cat: Categoria | "misto", agora: numbe
 }
 
 export const vencidos = (p: Progresso, agora: number) =>
-  Object.values(p.cartoes).filter((c) => c.vence <= agora).length;
+  Object.entries(p.cartoes).filter(([id, c]) => solto(id) && c.vence <= agora).length;
 
 export function confusoes(p: Progresso) {
   const m = new Map<string, { achado: string; marcou: string; vezes: number }>();
@@ -69,7 +70,7 @@ export function porDia(p: Progresso, agora: number, dias = 14) {
 }
 
 /* ---------- armazenamento no navegador ---------- */
-function valida(p: any): Progresso | null {
+export function valida(p: any): Progresso | null {
   if (p?.versao !== 1 || !Array.isArray(p.respostas) || typeof p.cartoes !== "object" || !p.cartoes) return null;
   return {
     versao: 1,
@@ -86,11 +87,12 @@ function le(): Progresso {
 let atual: Progresso | undefined;
 const ouvintes = new Set<() => void>();
 export const progresso = () => (atual ??= le());
-function grava(p: Progresso) {
+export function grava(p: Progresso) {
   atual = p;
   try { localStorage.setItem(CHAVE, JSON.stringify(p)); } catch { /* sem espaço ou modo privado */ }
   ouvintes.forEach((f) => f());
 }
+export const ouveProgresso = (f: () => void) => { ouvintes.add(f); };
 export const useProgresso = () =>
   useSyncExternalStore((f) => { ouvintes.add(f); return () => ouvintes.delete(f); }, progresso);
 

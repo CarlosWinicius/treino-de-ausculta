@@ -55,9 +55,9 @@ main > * { max-width: 64rem; }
 @media (max-width: 56rem) {
   .app { display: block; padding-bottom: calc(4rem + env(safe-area-inset-bottom)); }
   .lateral { height: auto; flex-direction: row; align-items: center; justify-content: space-between; gap: .5rem; padding: calc(.35rem + env(safe-area-inset-top)) .5rem .35rem; z-index: 3; overflow: visible; }
-  .marca { padding: .6rem .5rem; } .logo { width: 7.25rem; }
+  .marca { padding: .6rem .5rem; } .logo { width: clamp(5.5rem, 30vw, 7.25rem); }
   .nav-outras { padding: 0; border: 0; grid-auto-flow: column; }
-  .nav-outras a { width: 2.75rem; padding: 0 !important; justify-content: center; }
+  .nav-outras a { width: clamp(2rem, 10.8vw, 2.75rem); padding: 0 !important; justify-content: center; }
   .nav-outras a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lateral .nav-principal { position: fixed; inset: auto 0 0; z-index: 4; gap: 0; grid-template-columns: repeat(5, 1fr); background: var(--barra); padding: .25rem .25rem calc(.25rem + env(safe-area-inset-bottom)); }
   .nav-principal a { flex-direction: column; justify-content: center; gap: .15rem; min-height: 3.4rem; padding: 0; font-size: .75rem; line-height: 1.2; }
@@ -197,6 +197,18 @@ table { width: 100%; max-width: 50rem; border-collapse: collapse; font-size: .95
 th, td { text-align: left; padding: .65rem .75rem .65rem 0; border-bottom: 1px solid var(--linha); vertical-align: top; }
 th { font-weight: 600; color: var(--tinta2); font-size: .875rem; } .num { text-align: right; padding-right: 0; } th.num:not(:last-child), td.num:not(:last-child) { padding-right: 1rem; }
 .nota { margin-top: 1rem; font-size: .875rem; color: var(--tinta2); }
+
+.linha-botoes + p:not([role="status"]:empty), table + p { margin-top: 1.1rem; }
+.tranca { display: inline-flex; align-items: center; gap: .35rem; font-size: .85rem; font-weight: 600; color: var(--tinta2); white-space: nowrap; } .tranca .icone { width: 1rem; height: 1rem; }
+.acervo li:has(.tranca) { grid-template-columns: 1fr auto; } h3 .tranca { margin-left: .75rem; }
+.primeira { max-width: 46rem; margin-bottom: 1rem; }
+.aviso { margin: 1.75rem 0 0; padding: .9rem 1.1rem; max-width: none; border-radius: 8px; background: var(--leve); }
+.planos td:not(:first-child), .planos th:not(:first-child) { width: 32%; } .planos td:last-child { font-weight: 650; }
+.preco { margin: 0 0 .8rem; font-size: clamp(2.4rem, 2rem + 2vw, 3.4rem); font-weight: 750; font-stretch: 112%; line-height: 1.1; letter-spacing: -.02em; } .preco small { font-size: 1.1rem; font-weight: 500; letter-spacing: 0; color: var(--tinta2); }
+.compra { margin: 2rem 0; padding: clamp(1.25rem, 3vw, 2rem); border-radius: 12px; background: var(--cartao); border: 1px solid var(--linha); } .compra > :last-child { margin-bottom: 0; } .compra h2:first-child { margin-top: 0; }
+.formulario { display: grid; gap: 1rem; max-width: 26rem; } .formulario > label:not(.aceite) { display: grid; gap: .35rem; font-weight: 600; } .formulario .principal { justify-self: start; }
+.formulario input:not([type="checkbox"]) { min-height: 3rem; padding: 0 .9rem; border: 1px solid var(--linha); border-radius: 8px; background: var(--fundo); font-weight: 400; }
+.aceite { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; } .aceite input { width: 1.25rem; height: 1.25rem; margin: .15rem 0 0; accent-color: var(--destaque); }
 
 .som-do-dia h1 { font-size: clamp(2rem, 1.5rem + 2.4vw, 3.4rem); letter-spacing: -.03em; }
 .tira { --d: clamp(5.5rem, 13vw, 8.5rem); display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 3vw, 2rem); margin: 1.25rem 0; }

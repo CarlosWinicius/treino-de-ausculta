@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from "react";
 import { ACHADOS, porId, type Categoria } from "../conteudo";
 import { CASOS } from "../conteudo/casos";
+import { solto, sonsDoDia } from "./acesso";
 import { inicioDoDia, progresso, restaura, type Progresso } from "./progresso";
 import { embaralha, type Sorteio } from "./perguntas";
 
@@ -13,11 +14,13 @@ export interface Extras {
   casos: Record<string, { em: number; achado: boolean; diagnostico: boolean }>;
   provas: Prova[];
   somDoDia: { dia: number; marcou: string } | null;
+  /** Quando a pessoa apagou o progresso, para outro aparelho não trazê-lo de volta. */
+  zeradoEm: number;
 }
 
 const CHAVE = "ausculta-extras";
 export const METAS = [5, 10, 20, 30];
-export const extrasVazios = (): Extras => ({ versao: 1, meta: 10, ouvidos: [], casos: {}, provas: [], somDoDia: null });
+export const extrasVazios = (): Extras => ({ versao: 1, meta: 10, ouvidos: [], casos: {}, provas: [], somDoDia: null, zeradoEm: 0 });
 
 const objeto = (x: unknown): x is Record<string, unknown> => typeof x === "object" && x !== null && !Array.isArray(x);
 
@@ -34,6 +37,7 @@ export function leExtras(x: unknown): Extras {
     casos: Object.fromEntries(CASOS.filter((c) => objeto(casos[c.id])).map((c) => [c.id, casos[c.id]])),
     provas: Array.isArray(x.provas) ? (x.provas as Prova[]).filter((p) => objeto(p) && Number.isFinite(p.em) && Array.isArray(p.itens) && p.itens.length > 0 && p.itens.every((i) => objeto(i) && (i.id as string) in porId)) : [],
     somDoDia: objeto(dia) && Number.isFinite(dia.dia) && (dia.marcou as string) in porId ? dia : null,
+    zeradoEm: Number.isFinite(x.zeradoEm) ? (x.zeradoEm as number) : 0,
   };
 }
 
@@ -70,12 +74,12 @@ export function sorteioFixo(semente: number): Sorteio {
 }
 /** O mesmo som para todos no mesmo dia, sem repetir até acabar o acervo. */
 export function somDoDia(agora: number) {
-  const d = new Date(agora), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000), t = ACHADOS.length;
-  return { id: embaralha(ACHADOS.map((a) => a.id), sorteioFixo(Math.floor(n / t) + 7))[n % t], sorteio: sorteioFixo(n) };
+  const d = new Date(agora), n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86_400_000), ids = sonsDoDia(), t = ids.length;
+  return { id: embaralha(ids, sorteioFixo(Math.floor(n / t) + 7))[n % t], sorteio: sorteioFixo(n) };
 }
 
 export function montaProva(filtro: Categoria | "misto", tamanho: number, r: Sorteio = Math.random) {
-  const ids = ACHADOS.filter((a) => filtro === "misto" || a.categoria === filtro).map((a) => a.id);
+  const ids = ACHADOS.filter((a) => solto(a.id) && (filtro === "misto" || a.categoria === filtro)).map((a) => a.id);
   return embaralha(ids, r).slice(0, tamanho);
 }
 export const acertos = (p: Prova) => p.itens.filter((i) => i.id === i.marcou).length;

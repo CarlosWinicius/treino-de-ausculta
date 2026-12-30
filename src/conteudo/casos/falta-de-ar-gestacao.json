@@ -1,0 +1,42 @@
+{
+  "id": "falta-de-ar-gestacao",
+  "ordem": 4,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Falta de ar na gestação",
+  "paciente": "Mulher, 32 anos, 24 semanas",
+  "historia": "Passou a acordar à noite com falta de ar. Quando criança, tomou penicilina por anos depois de uma doença com dor nas juntas.",
+  "sinais": {
+    "pa": "106 x 68",
+    "fc": 92,
+    "fr": 22,
+    "temp": "36,6",
+    "spo2": "94"
+  },
+  "exame": "Ausculta do ápice feita com a campânula, em decúbito lateral esquerdo.",
+  "achado": "em",
+  "sons": {
+    "M": [
+      "em",
+      1
+    ],
+    "T": [
+      "em",
+      0.25
+    ]
+  },
+  "decisivos": [
+    "M"
+  ],
+  "diagnostico": {
+    "certa": "Estenose mitral reumática",
+    "erradas": [
+      "Insuficiência mitral",
+      "Comunicação interatrial",
+      "Insuficiência aórtica"
+    ]
+  },
+  "porque": "No ápice há B1 forte, estalido e ruflar grave depois de B2. A história sugere febre reumática, e o aumento de volume e frequência da gestação costuma revelar a estenose.",
+  "revisadoPor": null
+}

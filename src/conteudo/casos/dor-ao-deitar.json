@@ -1,0 +1,54 @@
+{
+  "id": "dor-ao-deitar",
+  "ordem": 7,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Dor no peito que piora ao deitar",
+  "paciente": "Homem, 27 anos",
+  "historia": "Teve um resfriado há dez dias. A dor começou ontem, piora ao deitar e ao respirar fundo e melhora quando se inclina para a frente.",
+  "sinais": {
+    "pa": "118 x 74",
+    "fc": 90,
+    "fr": 18,
+    "temp": "37,8",
+    "spo2": "98"
+  },
+  "exame": "Ausculta feita com o paciente sentado e inclinado para a frente.",
+  "achado": "atp",
+  "sons": {
+    "T": [
+      "atp",
+      1
+    ],
+    "AA": [
+      "atp",
+      0.75
+    ],
+    "M": [
+      "atp",
+      0.55
+    ],
+    "P": [
+      "atp",
+      0.35
+    ],
+    "A": [
+      "atp",
+      0.3
+    ]
+  },
+  "decisivos": [
+    "T"
+  ],
+  "diagnostico": {
+    "certa": "Pericardite aguda",
+    "erradas": [
+      "Insuficiência aórtica",
+      "Persistência do canal arterial",
+      "Estenose mitral"
+    ]
+  },
+  "porque": "O som é áspero, próximo do ouvido, e tem três componentes por batimento na borda esternal esquerda baixa. A dor que muda com a posição, depois de uma virose, completa o quadro.",
+  "revisadoPor": null
+}

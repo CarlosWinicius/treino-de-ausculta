@@ -1,0 +1,59 @@
+{
+  "id": "desmaio-ladeira",
+  "ordem": 1,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Desmaio ao subir uma ladeira",
+  "paciente": "Homem, 74 anos",
+  "historia": "Desmaiou enquanto subia uma ladeira. Há seis meses sente aperto no peito aos esforços, que melhora com repouso.",
+  "sinais": {
+    "pa": "108 x 84",
+    "fc": 74,
+    "fr": 16,
+    "temp": "36,4",
+    "spo2": "96"
+  },
+  "exame": "Pulso carotídeo fraco e de subida lenta.",
+  "achado": "eao",
+  "sons": {
+    "A": [
+      "eao",
+      1
+    ],
+    "carotida": [
+      "eao",
+      0.7
+    ],
+    "P": [
+      "eao",
+      0.55
+    ],
+    "AA": [
+      "eao",
+      0.65
+    ],
+    "T": [
+      "eao",
+      0.4
+    ],
+    "M": [
+      "eao",
+      0.35
+    ]
+  },
+  "decisivos": [
+    "A",
+    "carotida"
+  ],
+  "diagnostico": {
+    "certa": "Estenose aórtica",
+    "erradas": [
+      "Insuficiência mitral",
+      "Insuficiência aórtica",
+      "Comunicação interatrial"
+    ]
+  },
+  "porque": "O sopro cresce e diminui, é mais forte no foco aórtico e irradia para as carótidas. Síncope e angina aos esforços, com pulso fraco e tardio, sugerem estenose importante.",
+  "revisadoPor": null
+}

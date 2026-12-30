@@ -1,0 +1,42 @@
+{
+  "id": "dorme-sentado",
+  "ordem": 5,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Só consegue dormir sentado",
+  "paciente": "Homem, 62 anos",
+  "historia": "Teve infarto há dois anos. Há três semanas as pernas incham e ele dorme com quatro travesseiros.",
+  "sinais": {
+    "pa": "102 x 70",
+    "fc": 98,
+    "fr": 24,
+    "temp": "36,3",
+    "spo2": "92"
+  },
+  "exame": "Turgência jugular e edema nas pernas.",
+  "achado": "b3",
+  "sons": {
+    "M": [
+      "b3",
+      1
+    ],
+    "T": [
+      "b3",
+      0.55
+    ]
+  },
+  "decisivos": [
+    "M"
+  ],
+  "diagnostico": {
+    "certa": "Insuficiência cardíaca com disfunção sistólica",
+    "erradas": [
+      "Pericardite aguda",
+      "Estenose aórtica",
+      "Comunicação interatrial"
+    ]
+  },
+  "porque": "Logo depois de B2 há uma terceira bulha, grave, no ápice. Depois de um infarto, com ortopneia, jugular túrgida e edema, ela indica ventrículo dilatado e sobrecarregado.",
+  "revisadoPor": null
+}

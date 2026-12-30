@@ -3,10 +3,12 @@ import type { Som } from "../audio/sintese";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId, type Categoria } from "../conteudo";
 import { trilhaPorId, type Trilha } from "../conteudo/trilhas";
+import { solto, trilhaSolta } from "../nucleo/acesso";
 import { montaPergunta, type Passo, type Pergunta } from "../nucleo/perguntas";
 import { conclui, montaSessao, progresso, registra, useProgresso, vencidos } from "../nucleo/progresso";
 import { Diafragma, ErroSom, Volume } from "../pecas/Diafragma";
 import { Ficha } from "../pecas/Ficha";
+import { Trancado } from "../pecas/Trancado";
 
 type Filtro = Categoria | "misto";
 const FILTROS: [Filtro, string][] = [["misto", "Todos"], ["cardiaco", "Cardíacos"], ["pulmonar", "Pulmonares"]];
@@ -19,6 +21,7 @@ export function Treinar({ trilha: item }: { trilha?: string }) {
   const [cat, setCat] = useState<Filtro>("misto");
   const [completo, setCompleto] = useState(true);
   const inicia = () => setSessao((s) => ({ n: (s?.n ?? 0) + 1, ids: montaSessao(progresso(), cat, Date.now(), 10, Math.random, trilha?.sons), completo }));
+  if (trilha && !trilhaSolta(trilha.id)) return <Trancado titulo={trilha.nome} volta="trilhas" />;
   if (sessao) return <Sessao key={sessao.n} {...sessao} aoSair={() => { para(); setSessao(null); }} aoRepetir={inicia} />;
   return <Inicio {...{ cat, setCat, completo, setCompleto, inicia, trilha }} />;
 }
@@ -26,7 +29,7 @@ export function Treinar({ trilha: item }: { trilha?: string }) {
 function Inicio({ cat, setCat, completo, setCompleto, inicia, trilha }: {
   cat: Filtro; setCat: (c: Filtro) => void; completo: boolean; setCompleto: (b: boolean) => void; inicia: () => void; trilha?: Trilha;
 }) {
-  const p = useProgresso(), aRever = vencidos(p, Date.now()), novos = ACHADOS.length - Object.keys(p.cartoes).length;
+  const p = useProgresso(), aRever = vencidos(p, Date.now()), novos = ACHADOS.filter((a) => solto(a.id) && !p.cartoes[a.id]).length;
   return (
     <section className="inicio">
       <h1>{trilha ? `Treinar: ${trilha.nome}` : "Ouça e diga qual é o achado"}</h1>

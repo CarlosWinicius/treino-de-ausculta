@@ -1,0 +1,47 @@
+{
+  "id": "cansaco-progressivo",
+  "ordem": 2,
+  "categoria": "cardiaco",
+  "vista": "anterior",
+  "mapa": "coracao",
+  "queixa": "Cansaço que piora há quatro meses",
+  "paciente": "Mulher, 58 anos",
+  "historia": "Cansa para arrumar a casa, o que antes não acontecia. Notou palpitações nas últimas semanas. Nunca teve febre reumática.",
+  "sinais": {
+    "pa": "122 x 76",
+    "fc": 82,
+    "fr": 18,
+    "temp": "36,6",
+    "spo2": "96"
+  },
+  "exame": "Ictus desviado para a esquerda.",
+  "achado": "im",
+  "sons": {
+    "M": [
+      "im",
+      1
+    ],
+    "axila": [
+      "im",
+      0.75
+    ],
+    "T": [
+      "im",
+      0.45
+    ]
+  },
+  "decisivos": [
+    "M",
+    "axila"
+  ],
+  "diagnostico": {
+    "certa": "Insuficiência mitral",
+    "erradas": [
+      "Estenose aórtica",
+      "Estenose mitral",
+      "Pericardite aguda"
+    ]
+  },
+  "porque": "O sopro ocupa a sístole inteira com a mesma intensidade, é mais forte no ápice e segue para a axila. O ictus desviado indica ventrículo esquerdo dilatado pelo volume que volta.",
+  "revisadoPor": null
+}

@@ -1,0 +1,51 @@
+{
+  "id": "acorda-sem-ar",
+  "ordem": 13,
+  "categoria": "pulmonar",
+  "vista": "posterior",
+  "mapa": "dorso",
+  "queixa": "Acorda de madrugada sem ar",
+  "paciente": "Mulher, 78 anos",
+  "historia": "Tem pressão alta e parou os remédios há um mês. Há quatro noites acorda sem ar e precisa sentar na cama.",
+  "sinais": {
+    "pa": "178 x 98",
+    "fc": 96,
+    "fr": 26,
+    "temp": "36,4",
+    "spo2": "91"
+  },
+  "exame": "Edema discreto nos tornozelos.",
+  "achado": "ef",
+  "sons": {
+    "baseE": [
+      "ef",
+      1
+    ],
+    "baseD": [
+      "ef",
+      1
+    ],
+    "meioE": [
+      "ef",
+      0.5
+    ],
+    "meioD": [
+      "ef",
+      0.5
+    ]
+  },
+  "decisivos": [
+    "baseE",
+    "baseD"
+  ],
+  "diagnostico": {
+    "certa": "Congestão pulmonar por insuficiência cardíaca",
+    "erradas": [
+      "Crise de asma",
+      "Pneumotórax",
+      "Pneumonia lobar"
+    ]
+  },
+  "porque": "Os estertores são curtos, agudos, do fim da inspiração, e aparecem nas duas bases. Com pressão muito alta e falta de ar ao deitar, a causa mais provável é o líquido da congestão.",
+  "revisadoPor": null
+}

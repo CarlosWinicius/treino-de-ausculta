@@ -8,31 +8,36 @@ create table public.lista_espera (
   consentiu_em timestamptz not null default now()
 );
 
+-- Nasce quando a pessoa abre a página de pagamento, e só dá acesso depois do pagamento.
 create table public.assinaturas (
   id uuid primary key default gen_random_uuid(),
-  codigo text not null unique,
+  -- Código da página de pagamento e, depois de paga, o da assinatura no serviço de pagamento.
+  checkout text not null unique,
+  externa text,
   email text not null check (email = lower(btrim(email))),
-  origem text not null check (origem in ('hotmart', 'cortesia')),
+  origem text not null check (origem in ('pagamento', 'cortesia')),
   fundador boolean not null default false,
   cancelada_em timestamptz,
+  -- Reembolso anula o que foi pago até ali.
+  devolvida_em timestamptz,
+  em_disputa boolean not null default false,
+  disputa_em timestamptz,
   criada_em timestamptz not null default now()
 );
 create index on public.assinaturas (email);
 
--- O acesso vem dos pagamentos: vale o maior prazo entre os que não foram devolvidos.
 create table public.pagamentos (
-  transacao text primary key,
+  id text primary key,
   assinatura uuid not null references public.assinaturas (id) on delete cascade,
-  situacao text not null check (situacao in ('pago', 'devolvido', 'contestado')),
   centavos integer,
-  aprovado_em timestamptz,
-  vale_ate timestamptz
+  pago_em timestamptz not null,
+  vale_ate timestamptz not null
 );
 create index on public.pagamentos (assinatura);
 
-create table public.avisos_hotmart (
+create table public.avisos_pagamento (
   id text primary key,
-  evento text not null,
+  tipo text not null,
   resultado text not null,
   recebido_em timestamptz not null default now()
 );
@@ -52,27 +57,33 @@ create table public.progresso (
 alter table public.lista_espera enable row level security;
 alter table public.assinaturas enable row level security;
 alter table public.pagamentos enable row level security;
-alter table public.avisos_hotmart enable row level security;
+alter table public.avisos_pagamento enable row level security;
 alter table public.conteudo enable row level security;
 alter table public.progresso enable row level security;
-revoke all on public.lista_espera, public.assinaturas, public.pagamentos, public.avisos_hotmart, public.conteudo, public.progresso from anon, authenticated;
+revoke all on public.lista_espera, public.assinaturas, public.pagamentos, public.avisos_pagamento, public.conteudo, public.progresso from anon, authenticated;
 grant select on public.conteudo to authenticated;
 grant select, insert, update, delete on public.progresso to authenticated;
-grant all on public.lista_espera, public.assinaturas, public.pagamentos, public.avisos_hotmart, public.conteudo, public.progresso to service_role;
+grant all on public.lista_espera, public.assinaturas, public.pagamentos, public.avisos_pagamento, public.conteudo, public.progresso to service_role;
 
 /* ---------- quem tem acesso ---------- */
+create view public.assinaturas_validas with (security_invoker = true) as
+  select a.id, a.email, a.externa, a.origem, a.fundador, max(p.vale_ate) as ate, a.cancelada_em is null and a.origem = 'pagamento' as renova
+  from public.assinaturas a
+  join public.pagamentos p on p.assinatura = a.id and p.pago_em > coalesce(a.devolvida_em, '-infinity')
+  where not a.em_disputa
+  group by a.id
+  having max(p.vale_ate) > now();
+revoke all on public.assinaturas_validas from anon, authenticated;
+grant select on public.assinaturas_validas to service_role;
+
 -- O e-mail só vale depois de confirmado, senão bastaria digitar o de outra pessoa.
 create function public.minha_assinatura()
 returns table (ate timestamptz, renova boolean, fundador boolean, origem text)
 language sql stable security definer set search_path = '' as $$
-  select max(p.vale_ate), a.cancelada_em is null and a.origem = 'hotmart', a.fundador, a.origem
-  from auth.users u
-  join public.assinaturas a on a.email = lower(u.email)
-  join public.pagamentos p on p.assinatura = a.id and p.situacao = 'pago'
+  select v.ate, v.renova, v.fundador, v.origem
+  from auth.users u join public.assinaturas_validas v on v.email = lower(u.email)
   where u.id = auth.uid() and u.email_confirmed_at is not null
-  group by a.id
-  having max(p.vale_ate) > now()
-  order by 1 desc limit 1
+  order by v.ate desc limit 1
 $$;
 
 create function public.tem_acesso() returns boolean
@@ -117,55 +128,43 @@ end $$;
 create function public.vagas_fundador() returns integer
 language sql stable security definer set search_path = '' as $$
   select greatest(0, 100 - count(*))::integer from public.assinaturas a
-  where a.fundador and exists (select 1 from public.pagamentos p where p.assinatura = a.id and p.situacao = 'pago')
+  where a.fundador and exists (select 1 from public.pagamentos p where p.assinatura = a.id and p.pago_em > coalesce(a.devolvida_em, '-infinity'))
 $$;
 
--- Recebe um aviso da Hotmart já conferido e sem dados pessoais além do e-mail.
--- Pode chegar repetido ou fora de ordem: uma devolução nunca é desfeita por um aviso atrasado.
-create function public.aplica_aviso_hotmart(a jsonb) returns text
+-- Aviso do serviço de pagamento, já conferido e sem dados pessoais.
+-- Pode chegar repetido ou fora de ordem, por isso cada fato guarda a hora em que aconteceu.
+create function public.aplica_aviso(a jsonb) returns text
 language plpgsql security definer set search_path = '' as $$
 declare
-  v_evento text := a ->> 'evento';
-  v_codigo text := coalesce(a ->> 'assinante', a ->> 'transacao');
-  v_email text := lower(btrim(a ->> 'email'));
-  v_quando timestamptz := (a ->> 'aprovado_em')::timestamptz;
-  v_situacao text;
-  v_assinatura uuid;
-  v_resultado text := 'ignorado';
+  v_tipo text := a ->> 'tipo';
+  v_quando timestamptz := (a ->> 'quando')::timestamptz;
+  v_id uuid;
 begin
-  perform pg_advisory_xact_lock(hashtext('ausculta-hotmart'));
-  if exists (select 1 from public.avisos_hotmart where id = a ->> 'id') then return 'repetido'; end if;
+  if a ->> 'id' is null or v_tipo is null then raise exception 'aviso incompleto'; end if;
+  perform pg_advisory_xact_lock(hashtext('ausculta-pagamento'));
+  if exists (select 1 from public.avisos_pagamento where id = a ->> 'id') then return 'repetido'; end if;
+  select id into v_id from public.assinaturas where checkout = a ->> 'checkout' or (a ->> 'checkout' is null and externa = a ->> 'externa');
 
-  v_situacao := case v_evento
-    when 'PURCHASE_APPROVED' then 'pago' when 'PURCHASE_COMPLETE' then 'pago'
-    when 'PURCHASE_REFUNDED' then 'devolvido' when 'PURCHASE_CHARGEBACK' then 'contestado' end;
-
-  if v_situacao is not null then
-    if v_codigo is null or v_email is null or a ->> 'transacao' is null then raise exception 'aviso incompleto'; end if;
-    if v_situacao = 'pago' and v_quando is null then raise exception 'pagamento sem data'; end if;
-    insert into public.assinaturas (codigo, email, origem, fundador)
-      values (v_codigo, v_email, 'hotmart', v_situacao = 'pago' and public.vagas_fundador() > 0)
-      on conflict (codigo) do nothing;
-    select id into v_assinatura from public.assinaturas where codigo = v_codigo;
-    insert into public.pagamentos (transacao, assinatura, situacao, centavos, aprovado_em, vale_ate)
-      values (a ->> 'transacao', v_assinatura, v_situacao, (a ->> 'centavos')::integer, v_quando,
-        -- Três dias de folga para a renovação ser processada.
-        coalesce((a ->> 'proxima_cobranca')::timestamptz, v_quando + interval '1 year') + interval '3 days')
-      on conflict (transacao) do update set situacao = excluded.situacao
-        where public.pagamentos.situacao = 'pago' and excluded.situacao <> 'pago';
-    if v_situacao = 'pago' then
-      update public.assinaturas set cancelada_em = null where id = v_assinatura and cancelada_em < v_quando;
-    end if;
-    v_resultado := v_situacao;
-  elsif v_evento = 'SUBSCRIPTION_CANCELLATION' then
+  if v_id is null then v_tipo := 'desconhecido'; -- A mesma conta pode vender outras coisas.
+  elsif v_quando is null then raise exception 'aviso sem data';
+  elsif v_tipo = 'pago' then
+    update public.assinaturas set externa = coalesce(a ->> 'externa', externa) where id = v_id;
+    -- Um ano, com três dias de folga para a renovação ser processada.
+    insert into public.pagamentos (id, assinatura, centavos, pago_em, vale_ate)
+      values (a ->> 'pagamento', v_id, (a ->> 'centavos')::integer, v_quando, v_quando + interval '1 year 3 days')
+      on conflict (id) do nothing;
+  elsif v_tipo = 'cancelado' then
     -- Cancelar interrompe a renovação. O período já pago continua valendo.
-    update public.assinaturas set cancelada_em = coalesce((a ->> 'cancelado_em')::timestamptz, now()) where codigo = v_codigo;
-    if not found then raise exception 'assinatura ainda não registrada'; end if;
-    v_resultado := 'cancelado';
+    update public.assinaturas set cancelada_em = v_quando where id = v_id and cancelada_em is null;
+  elsif v_tipo = 'devolvido' then
+    update public.assinaturas set devolvida_em = greatest(devolvida_em, v_quando), cancelada_em = coalesce(cancelada_em, v_quando) where id = v_id;
+  elsif v_tipo in ('disputa', 'disputa_ganha') then
+    update public.assinaturas set em_disputa = v_tipo = 'disputa', disputa_em = v_quando where id = v_id and (disputa_em is null or disputa_em < v_quando);
+  else v_tipo := 'ignorado';
   end if;
 
-  insert into public.avisos_hotmart (id, evento, resultado) values (a ->> 'id', v_evento, v_resultado);
-  return v_resultado;
+  insert into public.avisos_pagamento (id, tipo, resultado) values (a ->> 'id', a ->> 'tipo', v_tipo);
+  return v_tipo;
 end $$;
 
 -- Acesso de cortesia, para testes e grupos de ligas.
@@ -174,12 +173,12 @@ language plpgsql security definer set search_path = '' as $$
 declare v_id uuid; v_codigo text := 'cortesia:' || gen_random_uuid();
 begin
   if p_meses not between 1 and 24 then raise exception 'meses fora do limite'; end if;
-  insert into public.assinaturas (codigo, email, origem) values (v_codigo, lower(btrim(p_email)), 'cortesia') returning id into v_id;
-  insert into public.pagamentos (transacao, assinatura, situacao, centavos, aprovado_em, vale_ate)
-    values (v_codigo, v_id, 'pago', 0, now(), now() + make_interval(months => p_meses));
+  insert into public.assinaturas (checkout, email, origem) values (v_codigo, lower(btrim(p_email)), 'cortesia') returning id into v_id;
+  insert into public.pagamentos (id, assinatura, centavos, pago_em, vale_ate)
+    values (v_codigo, v_id, 0, now(), now() + make_interval(months => p_meses));
 end $$;
 
 revoke all on all functions in schema public from public, anon, authenticated;
 grant execute on function public.entrar_na_lista(text, text, uuid), public.sair_da_lista(uuid), public.vagas_fundador() to anon, authenticated;
 grant execute on function public.minha_assinatura(), public.tem_acesso(), public.apagar_minha_conta() to authenticated;
-grant execute on function public.aplica_aviso_hotmart(jsonb), public.da_cortesia(text, integer) to service_role;
+grant execute on function public.aplica_aviso(jsonb), public.da_cortesia(text, integer) to service_role;

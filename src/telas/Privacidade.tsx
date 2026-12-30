@@ -17,7 +17,7 @@ export function Privacidade() {
             <tr><td>Progresso de estudo de quem assina</td><td>Continuar em outro aparelho</td><td>Até você apagar o progresso ou a conta</td></tr>
             <tr><td>Compra: e-mail, código, valor e datas</td><td>Conferir a assinatura e atender pedidos de reembolso</td><td>Pelo prazo que a lei exige para registros de venda</td></tr></>}
         </tbody></table>
-        <p>Esses dados ficam no Supabase, que presta o serviço de banco de dados.{VENDA.aberta && " Quem recebe o pagamento é a Hotmart: o Ausculta não vê o número do seu cartão."} Não vendemos nem cedemos seus dados para publicidade.</p>
+        <p>Esses dados ficam no Supabase, que presta o serviço de banco de dados.{VENDA.aberta && " O pagamento é processado pela AbacatePay, que pede nome, CPF e endereço: o Ausculta não vê o número do seu cartão."} Não vendemos nem cedemos seus dados para publicidade.</p>
         <h2>Seus direitos</h2>
         <p>Você pode pedir para ver, corrigir ou apagar seus dados e retirar o consentimento quando quiser. Escreva para <a href={`mailto:${VENDA.contato}`}>{VENDA.contato}</a>.{VENDA.aberta && <> Para apagar a conta na hora, use <a href="#/conta">Sua conta</a>.</>}</p></>}
     </section>

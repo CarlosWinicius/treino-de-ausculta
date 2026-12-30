@@ -5,7 +5,7 @@ import { mescla } from "../nucleo/mescla";
 import { grava, ouveProgresso, progresso, valida } from "../nucleo/progresso";
 import { TEM_SERVIDOR, VENDA } from "../venda";
 
-export interface Assinatura { ate: number; renova: boolean; fundador: boolean; origem: "hotmart" | "cortesia" }
+export interface Assinatura { ate: number; renova: boolean; fundador: boolean; origem: "pagamento" | "cortesia" }
 export interface Conta { email: string | null; assinatura: Assinatura | null; situacao: "parada" | "carregando" | "pronta" | "sem-conexao" }
 
 let conta: Conta = { email: null, assinatura: null, situacao: "parada" };
@@ -111,6 +111,7 @@ export function iniciaConta() {
     pendente = true; clearTimeout(espera); espera = setTimeout(() => void enviaAgora(), 5000);
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") void enviaAgora(); });
+  addEventListener("online", () => { if (conta.situacao === "sem-conexao") void atualiza(); });
   let entrou = false;
   try { entrou = !!localStorage.getItem("ausculta-conta"); } catch { /* modo privado */ }
   if (entrou) void atualiza(); else tranca();
@@ -122,3 +123,19 @@ export async function vagasFundador() {
   if (error) throw error;
   return data as number;
 }
+
+/* ---------- pagamento ---------- */
+async function pedeAssinatura(corpo: { acao: "assinar"; plano: "fundador" | "normal" } | { acao: "cancelar" }) {
+  const { data, error } = await (await abre()).functions.invoke("assinatura", { body: corpo });
+  if (error) {
+    const motivo = await (error.context as Response | undefined)?.json?.().catch(() => null) as { erro?: string } | null;
+    throw new Error(motivo?.erro ?? "rede");
+  }
+  return data as { url?: string };
+}
+export async function vaiPagar(plano: "fundador" | "normal") {
+  const { url } = await pedeAssinatura({ acao: "assinar", plano });
+  if (!url?.startsWith("https://")) throw new Error("servico");
+  location.assign(url);
+}
+export async function cancelaRenovacao() { await pedeAssinatura({ acao: "cancelar" }); await atualiza(); }

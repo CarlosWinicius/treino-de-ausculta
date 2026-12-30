@@ -1,5 +1,7 @@
 project_id = "ausculta"
 
-# A Hotmart não manda login do Supabase: quem confere o aviso é a própria função, pelo hottok.
-[functions.hotmart]
+# Estas funções conferem quem chama por conta própria: a primeira pelo segredo do aviso, a segunda pelo login.
+[functions.abacatepay]
+verify_jwt = false
+[functions.assinatura]
 verify_jwt = false

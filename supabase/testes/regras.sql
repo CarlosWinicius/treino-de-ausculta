@@ -4,17 +4,18 @@ create schema t; grant usage on schema t to public;
 create function t.eh(certo boolean, nome text) returns void language plpgsql as $$ begin if certo is not true then raise exception 'FALHOU: %', nome; end if; raise notice 'ok: %', nome; end $$;
 create function t.como(papel text, quem uuid default null) returns void language plpgsql as $$ begin perform set_config('request.jwt.claims', json_build_object('sub', quem)::text, false); execute format('set role %I', papel); end $$;
 create function t.nega(sql text, nome text) returns void language plpgsql as $$ begin begin execute sql; exception when insufficient_privilege then raise notice 'ok: %', nome; return; end; raise exception 'FALHOU: %', nome; end $$;
-create function t.aviso(id text, evento text, trans text, assin text, mail text, aprov timestamptz, prox timestamptz default null) returns text language sql as
-$$ select public.aplica_aviso_hotmart(jsonb_build_object('id', id, 'evento', evento, 'transacao', trans, 'assinante', assin, 'email', mail, 'centavos', 4900, 'aprovado_em', aprov, 'proxima_cobranca', prox)) $$;
+create function t.aviso(id text, tipo text, checkout text, quando timestamptz default now(), pagamento text default null) returns text language sql as
+$$ select public.aplica_aviso(jsonb_build_object('id', id, 'tipo', tipo, 'checkout', checkout, 'externa', 'subs_' || checkout, 'pagamento', pagamento, 'centavos', 4900, 'quando', quando)) $$;
+create function t.pedido(checkout text, mail text, fund boolean default false) returns void language sql as $$ insert into public.assinaturas (checkout, email, origem, fundador) values (checkout, mail, 'pagamento', fund) $$;
 
 insert into auth.users values ('00000000-0000-0000-0000-00000000000a', 'Ana@exemplo.com', now()), ('00000000-0000-0000-0000-00000000000b', 'bia@exemplo.com', now()), ('00000000-0000-0000-0000-00000000000c', 'ana2@exemplo.com', null);
 insert into public.conteudo values ('fa', 'achado', '{}') on conflict do nothing;
 
 -- visitante
 select t.como('anon');
-select t.nega('select * from public.' || x, 'visitante não lê ' || x) from unnest(array['lista_espera','assinaturas','pagamentos','avisos_hotmart','conteudo','progresso']) x;
+select t.nega('select * from public.' || x, 'visitante não lê ' || x) from unnest(array['lista_espera','assinaturas','pagamentos','avisos_pagamento','assinaturas_validas','conteudo','progresso']) x;
 select t.nega($$insert into public.lista_espera values (gen_random_uuid(), 'x@x.com', 'Outro')$$, 'visitante não grava direto na lista');
-select t.nega($$select public.aplica_aviso_hotmart('{}')$$, 'visitante não aplica pagamento');
+select t.nega($$select public.aplica_aviso('{}')$$, 'visitante não aplica pagamento');
 select t.nega($$select public.da_cortesia('x@x.com', 12)$$, 'visitante não dá cortesia');
 select t.nega($$select public.apagar_minha_conta()$$, 'visitante não apaga conta');
 select public.entrar_na_lista(' Leo@Exemplo.com ', 'Medicina', '11111111-1111-1111-1111-111111111111');
@@ -30,13 +31,16 @@ select t.eh((select count(*) = 0 from public.lista_espera), 'sair da lista apaga
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a');
 select t.eh((select count(*) = 0 from public.conteudo), 'sem assinatura não há conteúdo pago');
 select t.nega($$insert into public.progresso (dados) values ('{}')$$, 'sem assinatura não guarda progresso');
-select t.nega($$insert into public.assinaturas (codigo, email, origem) values ('x', 'ana@exemplo.com', 'cortesia')$$, 'conta não cria assinatura');
+select t.nega($$insert into public.assinaturas (checkout, email, origem) values ('x', 'ana@exemplo.com', 'cortesia')$$, 'conta não cria assinatura');
 select t.nega($$select public.da_cortesia('ana@exemplo.com', 12)$$, 'conta não dá cortesia');
 reset role;
 
 -- compra
-select t.eh(t.aviso('e1', 'PURCHASE_APPROVED', 'T1', 'S1', 'ANA@exemplo.com', now(), now() + interval '1 year') = 'pago', 'compra aprovada');
-select t.eh(t.aviso('e1', 'PURCHASE_APPROVED', 'T1', 'S1', 'ana@exemplo.com', now()) = 'repetido', 'aviso repetido não conta duas vezes');
+select t.pedido('C1', 'ana@exemplo.com', true);
+select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select t.eh(not public.tem_acesso(), 'abrir a página de pagamento não dá acesso'); reset role;
+select t.eh(t.aviso('e1', 'pago', 'C1', now(), 'P1') = 'pago', 'compra aprovada');
+select t.eh(t.aviso('e1', 'pago', 'C1', now(), 'P1') = 'repetido', 'aviso repetido não conta duas vezes');
+select t.eh(t.aviso('e0', 'pago', 'de-outro-produto', now(), 'P0') = 'desconhecido', 'venda de outro produto não dá acesso');
 select t.eh(public.vagas_fundador() = 99, 'uma vaga de fundador usada');
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a');
 select t.eh((select count(*) > 0 from public.conteudo), 'assinante lê o conteúdo');
@@ -44,41 +48,41 @@ select t.eh((select renova and fundador and ate > now() + interval '1 year' from
 insert into public.progresso (dados) values ('{"a":1}');
 select t.nega($$insert into public.conteudo values ('x', 'achado', '{}')$$, 'assinante não altera o conteúdo');
 select t.nega($$insert into public.progresso values ('00000000-0000-0000-0000-00000000000b', '{}')$$, 'assinante não grava no progresso de outro');
+select t.nega($$select * from public.assinaturas_validas$$, 'assinante não vê a lista de assinantes');
 reset role;
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000b');
 select t.eh((select count(*) = 0 from public.conteudo) and (select count(*) = 0 from public.progresso), 'outra conta não vê conteúdo nem progresso alheio');
 reset role;
 
--- cancelamento e reembolso
-select t.eh(t.aviso('e2', 'SUBSCRIPTION_CANCELLATION', null, 'S1', 'ana@exemplo.com', null) = 'cancelado', 'cancelamento');
-select t.como('authenticated', '00000000-0000-0000-0000-00000000000a');
-select t.eh((select not renova from public.minha_assinatura()), 'quem cancela usa até o fim do período');
-reset role;
-select t.eh(t.aviso('e3', 'PURCHASE_REFUNDED', 'T1', 'S1', 'ana@exemplo.com', now()) = 'devolvido', 'reembolso');
-select t.aviso('e4', 'PURCHASE_COMPLETE', 'T1', 'S1', 'ana@exemplo.com', now());
+-- cancelamento, disputa e reembolso
+select t.eh(public.aplica_aviso(jsonb_build_object('id', 'e2', 'tipo', 'cancelado', 'checkout', null, 'externa', 'subs_C1', 'quando', now())) = 'cancelado', 'cancelamento sem os dados da compra também é reconhecido');
+select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select t.eh((select not renova from public.minha_assinatura()), 'quem cancela usa até o fim do período'); reset role;
+select t.aviso('d2', 'disputa_ganha', 'C1', now() + interval '2 minutes'), t.aviso('d1', 'disputa', 'C1', now() + interval '1 minute');
+select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select t.eh(public.tem_acesso(), 'aviso antigo de disputa não derruba uma disputa já ganha'); reset role;
+select t.aviso('d3', 'disputa', 'C1', now() + interval '3 minutes');
+select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select t.eh(not public.tem_acesso(), 'disputa aberta suspende'); reset role;
+select t.aviso('d4', 'disputa_ganha', 'C1', now() + interval '4 minutes');
+select t.eh(t.aviso('e3', 'devolvido', 'C1', now() + interval '5 minutes') = 'devolvido', 'reembolso');
+select t.aviso('e4', 'pago', 'C1', now(), 'P1b');
 select t.eh(public.vagas_fundador() = 100, 'reembolso devolve a vaga');
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a');
 select t.eh((select count(*) = 0 from public.conteudo), 'reembolso corta o acesso, mesmo com aviso atrasado depois');
 reset role;
-select t.aviso('e5', 'PURCHASE_CHARGEBACK', 'T2', 'S2', 'bia@exemplo.com', now()), t.aviso('e6', 'PURCHASE_APPROVED', 'T2', 'S2', 'bia@exemplo.com', now());
-select t.como('authenticated', '00000000-0000-0000-0000-00000000000b');
-select t.eh(not public.tem_acesso(), 'contestação que chega antes da aprovação também bloqueia');
-reset role;
 
 -- renovação, vencimento, cortesia, e-mail não confirmado
-select t.aviso('e7', 'PURCHASE_APPROVED', 'T3', 'S3', 'bia@exemplo.com', now() - interval '2 years', now() - interval '1 year');
+select t.pedido('C3', 'bia@exemplo.com'); select t.aviso('e7', 'pago', 'C3', now() - interval '13 months', 'P3');
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000b'); select t.eh(not public.tem_acesso(), 'período vencido não dá acesso'); reset role;
-select t.aviso('e8', 'PURCHASE_APPROVED', 'T4', 'S3', 'bia@exemplo.com', now());
+select t.aviso('e8', 'pago', 'C3', now(), 'P4');
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000b'); select t.eh(public.tem_acesso(), 'renovação volta a liberar'); reset role;
-select t.eh(t.aviso('e9', 'PURCHASE_DELAYED', 'T5', 'S3', 'bia@exemplo.com', null) = 'ignorado', 'evento sem efeito só fica registrado');
+select t.eh(t.aviso('e9', 'falhou', 'C3') = 'ignorado', 'evento sem efeito só fica registrado');
 select public.da_cortesia('ana2@exemplo.com', 1);
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000c'); select t.eh(not public.tem_acesso(), 'e-mail não confirmado não recebe acesso'); reset role;
 update auth.users set email_confirmed_at = now() where email = 'ana2@exemplo.com';
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000c'); select t.eh((select origem = 'cortesia' and not renova from public.minha_assinatura()), 'cortesia libera sem renovação'); reset role;
 
 -- limite de fundadores
-select count(t.aviso('f' || i, 'PURCHASE_APPROVED', 'F' || i, 'FS' || i, 'f' || i || '@exemplo.com', now())) from generate_series(1, 105) i;
-select t.eh(public.vagas_fundador() = 0 and (select count(*) = 101 from public.assinaturas where fundador), 'só 100 fundadores com pagamento válido');
+select t.pedido('F' || i, 'f' || i || '@exemplo.com', true), t.aviso('f' || i, 'pago', 'F' || i, now(), 'PF' || i) from generate_series(1, 100) i;
+select t.eh(public.vagas_fundador() = 0, 'as vagas de fundador acabam em 100');
 
 -- apagar conta
 select t.como('authenticated', '00000000-0000-0000-0000-00000000000a'); select public.apagar_minha_conta(); reset role;

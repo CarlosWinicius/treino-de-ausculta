@@ -13,14 +13,16 @@ import { Planos } from "./telas/Planos";
 import { Privacidade } from "./telas/Privacidade";
 import { Progresso } from "./telas/Progresso";
 import { Simulado } from "./telas/Simulado";
+import { Termos } from "./telas/Termos";
 import { Treinar } from "./telas/Treinar";
+import { VENDA } from "./venda";
 import { Trilhas } from "./telas/Trilhas";
 
 const TELAS = {
   inicio: "Início", treinar: "Treinar", trilhas: "Trilhas", casos: "Casos", biblioteca: "Biblioteca",
   comparar: "Comparar", simulado: "Simulado", progresso: "Progresso", ajustes: "Ajustes", planos: "Assinatura",
 } satisfies Partial<Record<NomeIcone, string>>;
-const SEM_MENU = { conta: "Sua conta", privacidade: "Privacidade" };
+const SEM_MENU = { conta: "Sua conta", privacidade: "Privacidade", termos: "Termos de uso" };
 type NoMenu = keyof typeof TELAS;
 type Tela = NoMenu | keyof typeof SEM_MENU;
 const NOMES: Record<Tela, string> = { ...TELAS, ...SEM_MENU };
@@ -70,8 +72,10 @@ export function App() {
         {tela === "planos" && <Planos />}
         {tela === "conta" && <Conta />}
         {tela === "privacidade" && <Privacidade />}
+        {tela === "termos" && <Termos />}
         <footer className="rodape">
-          <p>Os sons são sintetizados por computador e o conteúdo ainda não passou por revisão clínica. Material de estudo: não serve para diagnóstico. <a href="#/privacidade">Privacidade</a></p>
+          <p>Os sons são sintetizados por computador e o conteúdo ainda não passou por revisão clínica. Material de estudo: não serve para diagnóstico. <a href="#/privacidade">Privacidade</a>{VENDA.vendedor.cnpj && <> e <a href="#/termos">termos de uso</a></>}</p>
+          {VENDA.vendedor.cnpj && <p>{VENDA.vendedor.nome}, CNPJ {VENDA.vendedor.cnpj}. {VENDA.contato} e WhatsApp {VENDA.vendedor.whatsapp}</p>}
         </footer>
       </main>
     </div>

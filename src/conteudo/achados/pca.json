@@ -1,0 +1,60 @@
+{
+  "id": "pca",
+  "ordem": 12,
+  "categoria": "cardiaco",
+  "nome": "Sopro contínuo “em maquinaria” (PCA)",
+  "caracteristicas": "Sopro contínuo que atravessa B2 sem pausa, ocupando sístole e diástole, com pico de intensidade em torno de B2. Timbre rude, como uma máquina.",
+  "onde": "Região infraclavicular esquerda (2º espaço intercostal esquerdo).",
+  "causas": "Persistência do canal arterial. Também ocorre em fístulas arteriovenosas.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "o canal que liga a aorta à artéria pulmonar permanece aberto depois do nascimento, e o sangue passa da aorta para a pulmonar."
+    },
+    {
+      "titulo": "Por que é contínuo",
+      "texto": "a pressão na aorta é maior que na pulmonar tanto na sístole quanto na diástole. O fluxo não para, e o sopro atravessa B2."
+    },
+    {
+      "titulo": "Por que o pico é perto de B2",
+      "texto": "é quando a diferença de pressão entre os dois vasos fica maior."
+    },
+    {
+      "titulo": "O que muda com hipertensão pulmonar",
+      "texto": "as pressões se aproximam, e a parte diastólica do sopro diminui ou some."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        190,
+        96,
+        "infraclavicular"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Região infraclavicular esquerda",
+      "grupos": [
+        "infra",
+        "pulmfoco"
+      ]
+    },
+    "final": {
+      "enunciado": "Qual situação do nascimento aumenta o risco deste achado?",
+      "certa": "Prematuridade",
+      "erradas": [
+        "Nascimento pós-termo",
+        "Icterícia fisiológica",
+        "Fratura de clavícula no parto",
+        "Mãe com sangue Rh negativo"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

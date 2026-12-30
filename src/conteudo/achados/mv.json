@@ -1,0 +1,74 @@
+{
+  "id": "mv",
+  "ordem": 15,
+  "categoria": "pulmonar",
+  "nome": "Murmúrio vesicular normal",
+  "caracteristicas": "Ruído suave e grave, audível durante toda a inspiração e só no início da expiração. A inspiração é mais longa e intensa e não há pausa entre as fases.",
+  "onde": "Maior parte do tórax, sobre o parênquima pulmonar.",
+  "causas": "Achado normal.",
+  "fisiologia": [
+    {
+      "titulo": "Origem",
+      "texto": "o som nasce do fluxo turbulento nos brônquios lobares e segmentares, e não nos alvéolos (onde o ar quase não se move). Ele chega à parede torácica atravessando o pulmão cheio de ar."
+    },
+    {
+      "titulo": "Por que é suave e grave",
+      "texto": "o parênquima aerado funciona como um filtro que bloqueia as frequências altas. Só passa a parte grave do som, e o resultado é um murmúrio baixo."
+    },
+    {
+      "titulo": "Por que se ouve a inspiração inteira e só o começo da expiração",
+      "texto": "na inspiração, o ar corre em direção à periferia, para perto do estetoscópio, durante toda a fase. Na expiração, o fluxo se afasta para as vias centrais e perde velocidade, e o som some logo."
+    },
+    {
+      "titulo": "Quando diminui",
+      "texto": "tudo o que se interpõe ou reduz o fluxo atenua o som: ar (enfisema, pneumotórax), líquido (derrame), gordura ou pouca ventilação."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "c",
+        104,
+        165,
+        34,
+        72,
+        ""
+      ],
+      [
+        "c",
+        198,
+        165,
+        34,
+        72,
+        ""
+      ],
+      [
+        "t",
+        150,
+        300,
+        "todo o parênquima"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Maior parte do tórax, sobre o parênquima pulmonar normal",
+      "grupos": [
+        "par"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Achado normal",
+      "grupos": [
+        "normal"
+      ]
+    }
+  },
+  "naoOferecerCom": [
+    "mvd"
+  ],
+  "gravacoes": [],
+  "revisadoPor": null
+}

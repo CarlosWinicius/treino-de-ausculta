@@ -1,0 +1,59 @@
+{
+  "id": "pvm",
+  "ordem": 9,
+  "categoria": "cardiaco",
+  "nome": "Prolapso da valva mitral (clique + sopro telessistólico)",
+  "caracteristicas": "Clique mesossistólico (não ejetivo) seguido de sopro telessistólico que vai até B2. Ficar em pé ou fazer Valsalva antecipa o clique; agachar o atrasa.",
+  "onde": "Foco mitral (ápice).",
+  "causas": "Prolapso da valva mitral (degeneração mixomatosa).",
+  "fisiologia": [
+    {
+      "titulo": "Base",
+      "texto": "na degeneração mixomatosa, as cúspides ficam redundantes e as cordoalhas, alongadas."
+    },
+    {
+      "titulo": "Clique mesossistólico",
+      "texto": "à medida que o ventrículo se esvazia na sístole, as cúspides são empurradas para dentro do átrio. Quando a cordoalha atinge a tensão máxima, o movimento para de repente, e esse tensionamento súbito, como uma vela que estica, gera o clique. É 'não ejetivo' porque não depende da abertura de uma valva semilunar."
+    },
+    {
+      "titulo": "Sopro telessistólico",
+      "texto": "depois do clique, as cúspides perdem a coaptação e o sangue começa a refluir para o átrio. O sopro, portanto, só existe na segunda metade da sístole."
+    },
+    {
+      "titulo": "Manobras",
+      "texto": "com menos volume no ventrículo (ficar em pé, Valsalva), as cúspides prolapsam mais cedo, e clique e sopro se antecipam e ficam mais longos. Com mais volume (agachar), tudo se atrasa."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        206,
+        197,
+        "ápice"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Ápice (foco mitral), com o paciente deitado e depois em pé",
+      "grupos": [
+        "apex"
+      ]
+    },
+    "final": {
+      "enunciado": "Qual manobra faz o clique aparecer mais cedo na sístole?",
+      "certa": "Ficar em pé ou fazer Valsalva",
+      "erradas": [
+        "Agachar",
+        "Elevar as pernas",
+        "Apertar as mãos com força",
+        "Deitar depois de estar em pé"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

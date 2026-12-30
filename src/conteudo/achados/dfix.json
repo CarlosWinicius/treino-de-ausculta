@@ -1,0 +1,56 @@
+{
+  "id": "dfix",
+  "ordem": 3,
+  "categoria": "cardiaco",
+  "nome": "Desdobramento fixo de B2",
+  "caracteristicas": "A2 e P2 ficam separados tanto na inspiração quanto na expiração, sem variação respiratória. Pode haver um sopro sistólico ejetivo suave no foco pulmonar, por hiperfluxo.",
+  "onde": "Foco pulmonar (2º espaço intercostal esquerdo).",
+  "causas": "Comunicação interatrial (CIA). Desdobramento amplo mas ainda variável aparece no bloqueio de ramo direito.",
+  "fisiologia": [
+    {
+      "titulo": "Base",
+      "texto": "na CIA, o sangue passa do átrio esquerdo para o direito (shunt E→D), sobrecarregando de volume o ventrículo direito."
+    },
+    {
+      "titulo": "Por que B2 desdobra",
+      "texto": "o ventrículo direito precisa ejetar um volume maior, a ejeção pulmonar demora mais e a valva pulmonar fecha mais tarde. P2 se afasta de A2."
+    },
+    {
+      "titulo": "Por que fica fixo",
+      "texto": "normalmente, na inspiração, chega mais sangue ao coração direito e P2 atrasa mais. Na CIA, os dois átrios estão comunicados: quando aumenta o retorno venoso ao átrio direito, diminui na mesma medida o shunt vindo do esquerdo. O volume que chega ao ventrículo direito quase não muda com a respiração, e o intervalo A2–P2 fica constante."
+    },
+    {
+      "titulo": "Sopro associado",
+      "texto": "o defeito em si não soa, porque a diferença de pressão entre os átrios é pequena. O que se ouve é o hiperfluxo passando pela valva pulmonar normal: um sopro sistólico ejetivo suave no foco pulmonar."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        168,
+        130,
+        "2º EIC E"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Foco pulmonar (2º espaço intercostal esquerdo)",
+      "grupos": [
+        "pulmfoco"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Comunicação interatrial (CIA)",
+      "grupos": [
+        "cia"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

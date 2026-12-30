@@ -1,0 +1,56 @@
+{
+  "id": "est",
+  "ordem": 24,
+  "categoria": "pulmonar",
+  "nome": "Estridor",
+  "caracteristicas": "Som contínuo, agudo, intenso e predominantemente inspiratório, causado por obstrução da laringe ou da traqueia. Muitas vezes é audível sem estetoscópio. É sinal de alerta.",
+  "onde": "Região cervical (traqueia).",
+  "causas": "Laringotraqueobronquite (crupe), epiglotite, corpo estranho, edema de glote (anafilaxia), estenose traqueal, tumores.",
+  "fisiologia": [
+    {
+      "titulo": "Local",
+      "texto": "há obstrução na via aérea extratorácica, ou seja, laringe ou traqueia cervical."
+    },
+    {
+      "titulo": "Por que é inspiratório",
+      "texto": "na inspiração, a pressão dentro da traqueia extratorácica fica abaixo da pressão atmosférica ao redor do pescoço, e a via tende a colapsar. O estreitamento já existente piora, o ar acelera e o fluxo vira um jato turbulento agudo. Nas vias intratorácicas é o contrário, elas pioram na expiração, como no sibilo."
+    },
+    {
+      "titulo": "Por que é tão alto",
+      "texto": "o fluxo é muito rápido e a fonte está logo abaixo da pele do pescoço, sem nada para abafar. Por isso muitas vezes se ouve sem estetoscópio."
+    },
+    {
+      "titulo": "Estridor bifásico",
+      "texto": "quando aparece na inspiração e na expiração, sugere obstrução fixa e importante (estenose, tumor, corpo estranho grande)."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        150,
+        36,
+        "traqueia (pescoço)"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Região cervical, sobre a traqueia; muitas vezes audível sem estetoscópio",
+      "grupos": [
+        "cerv"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Obstrução de laringe ou traqueia: crupe, epiglotite, corpo estranho, edema de glote",
+      "grupos": [
+        "aw"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

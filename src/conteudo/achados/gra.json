@@ -1,0 +1,70 @@
+{
+  "id": "gra",
+  "ordem": 25,
+  "categoria": "pulmonar",
+  "nome": "Grasnido (squawk)",
+  "caracteristicas": "Som curto e musical, como um piado, no meio ou no final da inspiração, geralmente acompanhado de estertores finos.",
+  "onde": "Variável; mais comum nas bases.",
+  "causas": "Pneumonite de hipersensibilidade, bronquiolite, fibrose pulmonar, pneumonias.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "uma via aérea pequena que estava fechada se abre na inspiração, e suas paredes vibram por um instante, como em um sibilo muito curto."
+    },
+    {
+      "titulo": "Por que aparece com estertores",
+      "texto": "os dois sons vêm da reabertura de pequenas vias. O estalido marca a abertura, e o piado marca a vibração que pode vir depois."
+    },
+    {
+      "titulo": "Por que é inspiratório",
+      "texto": "é na inspiração que a pressão fica suficiente para reabrir essas vias."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        100,
+        272,
+        32,
+        22,
+        "d"
+      ],
+      [
+        "c",
+        200,
+        272,
+        32,
+        22,
+        "d"
+      ],
+      [
+        "t",
+        150,
+        330,
+        "mais comum nas bases"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Local variável, mais comum nas bases",
+      "grupos": [
+        "bases",
+        "dif"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Pneumonite de hipersensibilidade, bronquiolite, fibrose pulmonar",
+      "grupos": [
+        "consol",
+        "aw"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

@@ -1,0 +1,68 @@
+{
+  "id": "ron",
+  "ordem": 23,
+  "categoria": "pulmonar",
+  "nome": "Roncos",
+  "caracteristicas": "Sons contínuos e graves, parecidos com um ronco, produzidos por secreção em brônquios de maior calibre. Aparecem na inspiração e na expiração e costumam mudar ou sumir após tossir.",
+  "onde": "Difusos, sobre vias aéreas maiores.",
+  "causas": "Bronquite aguda ou crônica, DPOC exacerbada, bronquiectasias com secreção.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "é o mesmo princípio de oscilação do sibilo (som contínuo), mas em vias de maior calibre e com secreção espessa vibrando junto com a parede."
+    },
+    {
+      "titulo": "Por que são graves",
+      "texto": "há mais massa oscilando (parede larga somada à secreção), e massa maior vibra mais devagar, como uma corda grossa de violão. O resultado é um som baixo, tipo ronco."
+    },
+    {
+      "titulo": "Por que mudam com a tosse",
+      "texto": "a secreção se desloca, então o som muda de caráter, de lugar ou desaparece depois de tossir."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        100,
+        185,
+        38,
+        100,
+        ""
+      ],
+      [
+        "c",
+        200,
+        185,
+        38,
+        100,
+        ""
+      ],
+      [
+        "t",
+        150,
+        330,
+        "difuso"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Difusamente, sobre brônquios de maior calibre; mudam após a tosse",
+      "grupos": [
+        "dif"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Secreção em brônquios maiores: bronquite, DPOC exacerbada, bronquiectasias",
+      "grupos": [
+        "aw"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

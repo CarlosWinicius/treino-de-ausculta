@@ -1,0 +1,73 @@
+{
+  "id": "eao",
+  "ordem": 6,
+  "categoria": "cardiaco",
+  "nome": "Sopro da estenose aórtica",
+  "caracteristicas": "Sopro sistólico ejetivo, rude, em crescendo-decrescendo (em diamante): começa após B1 e termina antes de B2. Quanto mais grave a estenose, mais tardio o pico e menor a A2.",
+  "onde": "Foco aórtico (2º espaço intercostal direito), com irradiação para as carótidas.",
+  "causas": "Estenose aórtica calcífica degenerativa (idosos), valva aórtica bicúspide, sequela reumática.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "a valva aórtica abre mal, e o ventrículo esquerdo precisa gerar pressão alta para vencer a obstrução. O sangue passa em jato rápido e turbulento."
+    },
+    {
+      "titulo": "Por que tem forma de diamante",
+      "texto": "o fluxo cresce até o meio da ejeção e depois diminui. O sopro acompanha essa curva e termina antes de B2."
+    },
+    {
+      "titulo": "Sinais de gravidade",
+      "texto": "quanto maior a obstrução, mais tarde o sopro atinge o pico. A valva muito rígida quase não vibra ao fechar, e A2 fica fraca."
+    },
+    {
+      "titulo": "Irradiação",
+      "texto": "o jato segue pela aorta ascendente, por isso o sopro é ouvido nas carótidas."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        132,
+        130,
+        ""
+      ],
+      [
+        "a",
+        134,
+        120,
+        136,
+        34,
+        ""
+      ],
+      [
+        "t",
+        84,
+        122,
+        "2º EIC D"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Foco aórtico (2º espaço intercostal direito), irradiando para as carótidas",
+      "grupos": [
+        "ao"
+      ]
+    },
+    "final": {
+      "enunciado": "Que sintomas marcam a forma grave?",
+      "certa": "Angina, síncope e dispneia aos esforços",
+      "erradas": [
+        "Febre, petéquias e esplenomegalia",
+        "Turgência jugular, hipotensão e bulhas abafadas",
+        "Dor pleurítica, hemoptise e febre",
+        "Tremor, perda de peso e intolerância ao calor"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

@@ -1,0 +1,79 @@
+{
+  "id": "mvd",
+  "ordem": 16,
+  "categoria": "pulmonar",
+  "nome": "Murmúrio vesicular diminuído",
+  "caracteristicas": "Mesmo padrão do murmúrio normal, porém de intensidade bem menor. Quando não se ouve nada, fala-se em murmúrio abolido.",
+  "onde": "Compare sempre regiões simétricas dos dois hemitóraces.",
+  "causas": "Enfisema/DPOC, derrame pleural, pneumotórax, atelectasia, obesidade, hipoventilação por dor.",
+  "fisiologia": [
+    {
+      "titulo": "Menos fluxo",
+      "texto": "se entra pouco ar em uma região, há menos turbulência nos brônquios e o som já nasce mais fraco. É o caso da hipoventilação e da obstrução de um brônquio."
+    },
+    {
+      "titulo": "Mais barreira",
+      "texto": "ar, líquido ou gordura entre o pulmão e o estetoscópio atenuam o som. É o caso do pneumotórax, do derrame e da obesidade."
+    },
+    {
+      "titulo": "No enfisema",
+      "texto": "o fluxo diminui e o pulmão hiperinsuflado conduz mal o som. Os dois efeitos se somam."
+    },
+    {
+      "titulo": "Por que comparar os lados",
+      "texto": "a intensidade normal varia entre pessoas. A diferença entre regiões simétricas é o que mais ajuda."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        100,
+        185,
+        38,
+        100,
+        ""
+      ],
+      [
+        "c",
+        200,
+        185,
+        38,
+        100,
+        ""
+      ],
+      [
+        "t",
+        150,
+        330,
+        "comparar os dois lados"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Regiões simétricas dos dois hemitóraces, sempre comparando os lados",
+      "grupos": [
+        "par",
+        "dif",
+        "bases"
+      ]
+    },
+    "final": {
+      "enunciado": "Que combinação aponta para derrame pleural como causa?",
+      "certa": "Macicez à percussão e frêmito toracovocal diminuído",
+      "erradas": [
+        "Hipertimpanismo e frêmito toracovocal diminuído",
+        "Macicez à percussão e frêmito toracovocal aumentado",
+        "Som claro pulmonar e frêmito toracovocal normal",
+        "Hipertimpanismo e frêmito toracovocal aumentado"
+      ]
+    }
+  },
+  "naoOferecerCom": [
+    "mv"
+  ],
+  "gravacoes": [],
+  "revisadoPor": null
+}

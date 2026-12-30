@@ -1,0 +1,60 @@
+{
+  "id": "em",
+  "ordem": 11,
+  "categoria": "cardiaco",
+  "nome": "Estenose mitral (estalido + ruflar)",
+  "caracteristicas": "B1 hiperfonética, estalido de abertura da mitral logo após B2 e ruflar diastólico: um sopro grave, em ronco, com reforço pré-sistólico quando o ritmo é sinusal.",
+  "onde": "Foco mitral, com a campânula e o paciente em decúbito lateral esquerdo, após um pequeno esforço.",
+  "causas": "Praticamente sempre sequela de febre reumática.",
+  "fisiologia": [
+    {
+      "titulo": "Base",
+      "texto": "a fusão das comissuras, sequela reumática, estreita o orifício mitral. Na diástole se forma um gradiente de pressão entre átrio e ventrículo esquerdos, e o átrio passa a trabalhar sob pressão alta."
+    },
+    {
+      "titulo": "B1 hiperfonética",
+      "texto": "como o gradiente persiste até o fim da diástole, as cúspides ainda estão bem abertas quando o ventrículo contrai. Elas fecham a partir de uma posição ampla, com grande excursão, e o som sai alto."
+    },
+    {
+      "titulo": "Estalido de abertura",
+      "texto": "logo após B2, a pressão do ventrículo cai abaixo da pressão (alta) do átrio. A valva rígida abre e para de uma vez no limite de sua mobilidade, como uma vela que se enfuna. Quanto mais grave a estenose, maior a pressão atrial e mais cedo o estalido: intervalo B2–estalido curto indica estenose grave."
+    },
+    {
+      "titulo": "Ruflar",
+      "texto": "o fluxo turbulento atravessa um orifício estreito sob gradiente relativamente baixo, com velocidade moderada, e o som sai grave, em ronco."
+    },
+    {
+      "titulo": "Reforço pré-sistólico",
+      "texto": "no fim da diástole, a contração atrial aumenta o fluxo pela valva e o sopro cresce. Se o paciente entra em fibrilação atrial, esse reforço desaparece."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        206,
+        197,
+        "ápice"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Ápice (foco mitral), com a campânula, em decúbito lateral esquerdo e após pequeno esforço",
+      "grupos": [
+        "apex"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Sequela de febre reumática; associa-se a fibrilação atrial e embolia",
+      "grupos": [
+        "reum"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

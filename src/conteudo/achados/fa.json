@@ -1,0 +1,83 @@
+{
+  "id": "fa",
+  "ordem": 14,
+  "categoria": "cardiaco",
+  "nome": "Fibrilação atrial (ritmo irregular)",
+  "caracteristicas": "Ritmo irregularmente irregular: intervalos entre batimentos sempre diferentes e intensidade de B1 variável. Não há B4. Pode haver déficit de pulso (frequência no pulso menor que no coração).",
+  "onde": "Todos os focos; compare com o pulso radial.",
+  "causas": "Idade, hipertensão, valvopatia mitral, insuficiência cardíaca, hipertireoidismo, álcool.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "os átrios são ativados de forma desorganizada, e o nó atrioventricular deixa passar impulsos em intervalos imprevisíveis. Por isso não há padrão no ritmo."
+    },
+    {
+      "titulo": "Por que B1 varia",
+      "texto": "a posição das valvas no início da sístole depende da duração da diástole anterior. Como ela muda a cada batimento, a intensidade de B1 também muda."
+    },
+    {
+      "titulo": "Por que não há B4",
+      "texto": "falta a contração atrial organizada que produziria esse som."
+    },
+    {
+      "titulo": "Por que há déficit de pulso",
+      "texto": "depois de uma diástole curta, o ventrículo tem pouco sangue para ejetar. O batimento é ouvido no coração, mas não chega ao pulso."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        132,
+        130,
+        "A"
+      ],
+      [
+        "x",
+        168,
+        130,
+        "P"
+      ],
+      [
+        "x",
+        168,
+        152,
+        "AA"
+      ],
+      [
+        "x",
+        163,
+        195,
+        "T"
+      ],
+      [
+        "x",
+        206,
+        197,
+        "M"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Todos os focos, comparando com o pulso radial",
+      "grupos": [
+        "all"
+      ]
+    },
+    "final": {
+      "enunciado": "O que se espera ao comparar o coração com o pulso radial?",
+      "certa": "Menos batimentos no pulso do que no coração",
+      "erradas": [
+        "Mais batimentos no pulso do que no coração",
+        "Pulso regular com amplitude alternada",
+        "Pulso amplo que colapsa rápido",
+        "Pulso que some na expiração"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

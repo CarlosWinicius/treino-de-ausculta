@@ -1,0 +1,72 @@
+{
+  "id": "sib",
+  "ordem": 22,
+  "categoria": "pulmonar",
+  "nome": "Sibilos",
+  "caracteristicas": "Sons contínuos, musicais e agudos (como um assobio), predominantemente expiratórios, muitas vezes vários ao mesmo tempo (polifônicos), com expiração prolongada.",
+  "onde": "Difusos em todo o tórax. Um sibilo localizado e fixo sugere obstrução focal.",
+  "causas": "Asma, DPOC, bronquiolite, anafilaxia. Sibilo localizado: tumor ou corpo estranho.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "a via aérea está tão estreitada (broncoespasmo, edema, secreção) que as paredes quase se tocam. O ar acelera ao passar, a pressão cai (efeito Bernoulli) e as paredes passam a oscilar como a palheta de um instrumento de sopro. Isso produz um som musical, contínuo e com nota definida."
+    },
+    {
+      "titulo": "O que define a nota",
+      "texto": "a altura depende da massa e da tensão da parede que vibra e da velocidade do ar, não simplesmente do calibre do brônquio."
+    },
+    {
+      "titulo": "Por que predominam na expiração",
+      "texto": "na expiração, a pressão pleural fica positiva e comprime as vias intratorácicas, estreitando-as ainda mais. A expiração também se prolonga porque o ar sai com dificuldade."
+    },
+    {
+      "titulo": "Por que vários tons",
+      "texto": "muitos brônquios estreitados vibram ao mesmo tempo, cada um na sua nota (sibilos polifônicos). Na crise muito grave, o fluxo pode ser tão baixo que os sibilos somem ('tórax silencioso'), o que é sinal de gravidade, não de melhora."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        100,
+        185,
+        38,
+        100,
+        ""
+      ],
+      [
+        "c",
+        200,
+        185,
+        38,
+        100,
+        ""
+      ],
+      [
+        "t",
+        150,
+        330,
+        "difuso"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Difusamente nos dois hemitóraces (se localizado e fixo, sugere obstrução focal)",
+      "grupos": [
+        "dif"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Asma, DPOC, bronquiolite, anafilaxia; se localizado: tumor ou corpo estranho",
+      "grupos": [
+        "aw"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

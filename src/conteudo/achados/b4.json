@@ -1,0 +1,56 @@
+{
+  "id": "b4",
+  "ordem": 5,
+  "categoria": "cardiaco",
+  "nome": "Quarta bulha (B4): galope atrial",
+  "caracteristicas": "Som grave no fim da diástole, logo antes de B1, causado pela contração atrial contra um ventrículo rígido (pouco complacente). Ritmo em três tempos (“tu-tum-tá”).",
+  "onde": "Ápice, com a campânula e o paciente em decúbito lateral esquerdo.",
+  "causas": "Hipertrofia ventricular (hipertensão arterial, estenose aórtica), cardiopatia isquêmica, cardiomiopatia hipertrófica. Não existe B4 na fibrilação atrial.",
+  "fisiologia": [
+    {
+      "titulo": "Momento",
+      "texto": "B4 surge no fim da diástole, logo antes de B1, coincidindo com a contração atrial (onda P do ECG)."
+    },
+    {
+      "titulo": "Mecanismo",
+      "texto": "o átrio contrai e empurra sangue contra um ventrículo rígido, pouco complacente. A parede ventricular resiste à distensão, freia de repente esse fluxo final e vibra."
+    },
+    {
+      "titulo": "Por que exige o átrio",
+      "texto": "sem contração atrial efetiva não existe B4. Por isso ela nunca aparece na fibrilação atrial."
+    },
+    {
+      "titulo": "Por que indica rigidez",
+      "texto": "hipertrofia (HAS, estenose aórtica), isquemia e cardiomiopatia hipertrófica reduzem a complacência. O ventrículo passa a depender do 'empurrão' atrial para encher, e esse esforço vira som. É grave, como B3, e se ouve com a campânula."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        206,
+        197,
+        "ápice"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Ápice (foco mitral), com a campânula e o paciente em decúbito lateral esquerdo",
+      "grupos": [
+        "apex"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Ventrículo pouco complacente: hipertrofia (HAS, estenose aórtica), isquemia ou cardiomiopatia hipertrófica",
+      "grupos": [
+        "b4"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

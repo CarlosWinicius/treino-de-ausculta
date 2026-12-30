@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+# Áudio só entra com licença registrada: veja CONTEUDO.md
+*.mp3
+*.wav
+!public/audio/*

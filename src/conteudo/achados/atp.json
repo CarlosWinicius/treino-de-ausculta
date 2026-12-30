@@ -1,0 +1,59 @@
+{
+  "id": "atp",
+  "ordem": 13,
+  "categoria": "cardiaco",
+  "nome": "Atrito pericárdico",
+  "caracteristicas": "Som áspero, raspante e superficial, com até três componentes por ciclo (sístole atrial, sístole ventricular e diástole precoce). Não depende da respiração e muda com a posição.",
+  "onde": "Borda esternal esquerda baixa, com o diafragma e o paciente sentado, inclinado para a frente.",
+  "causas": "Pericardite viral, urêmica, pós-infarto (síndrome de Dressler) ou autoimune.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "os folhetos do pericárdio inflamados ficam ásperos e raspam um no outro quando o coração se move."
+    },
+    {
+      "titulo": "Por que tem até três componentes",
+      "texto": "o coração se move mais na contração atrial, na sístole ventricular e no enchimento rápido do início da diástole. Cada movimento pode gerar um ruído."
+    },
+    {
+      "titulo": "Por que muda com a posição",
+      "texto": "sentar e inclinar o tronco para a frente aproxima o coração da parede do tórax."
+    },
+    {
+      "titulo": "Como separar do atrito pleural",
+      "texto": "o atrito do pericárdio segue o ritmo do coração e continua quando o paciente prende a respiração."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        166,
+        190,
+        "borda esternal"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Borda esternal esquerda baixa, com o paciente sentado e inclinado para a frente",
+      "grupos": [
+        "bee"
+      ]
+    },
+    "final": {
+      "enunciado": "Que alteração do ECG costuma acompanhar a forma aguda?",
+      "certa": "Supradesnível de ST difuso com infradesnível de PR",
+      "erradas": [
+        "Onda delta com PR curto",
+        "Ondas em dente de serra",
+        "Bloqueio de ramo direito isolado",
+        "Prolongamento isolado do QT"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

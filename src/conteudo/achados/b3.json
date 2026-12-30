@@ -1,0 +1,56 @@
+{
+  "id": "b3",
+  "ordem": 4,
+  "categoria": "cardiaco",
+  "nome": "Terceira bulha (B3): galope ventricular",
+  "caracteristicas": "Som grave e abafado no início da diástole, logo após B2, durante o enchimento ventricular rápido. Forma um ritmo em três tempos (“tum-tá-tu”), como um galope.",
+  "onde": "Ápice (foco mitral), com a campânula e o paciente em decúbito lateral esquerdo. B3 de VD é mais audível na borda esternal esquerda.",
+  "causas": "Insuficiência cardíaca com disfunção sistólica e sobrecarga de volume (por exemplo, insuficiência mitral). Pode ser fisiológica em crianças, jovens e gestantes.",
+  "fisiologia": [
+    {
+      "titulo": "Momento",
+      "texto": "B3 surge no início da diástole, na fase de enchimento rápido, cerca de 0,12 a 0,18 s depois de B2."
+    },
+    {
+      "titulo": "Mecanismo",
+      "texto": "quando a mitral abre, o sangue acumulado no átrio entra rápido no ventrículo. Ao atingir o limite de distensão da parede ventricular, esse fluxo desacelera de forma brusca, e a parede, as cordoalhas e o sangue vibram juntos."
+    },
+    {
+      "titulo": "Por que é grave",
+      "texto": "a energia envolvida é pequena e a vibração é lenta, de baixa frequência, por isso se ouve melhor com a campânula."
+    },
+    {
+      "titulo": "Fisiológica ou patológica",
+      "texto": "em jovens, o ventrículo relaxa muito bem e o enchimento é muito rápido, gerando B3 normal. Na insuficiência cardíaca, o ventrículo está dilatado, a pressão no átrio está alta e entra um grande volume de uma vez, gerando B3 patológica. Na insuficiência mitral, o sangue regurgitado volta ao ventrículo na diástole e aumenta esse volume."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        206,
+        197,
+        "ápice"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Ápice (foco mitral), com a campânula e o paciente em decúbito lateral esquerdo",
+      "grupos": [
+        "apex"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Insuficiência cardíaca com disfunção sistólica e sobrecarga de volume; pode ser fisiológica em jovens e gestantes",
+      "grupos": [
+        "b3"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

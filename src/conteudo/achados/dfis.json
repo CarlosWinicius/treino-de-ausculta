@@ -1,0 +1,56 @@
+{
+  "id": "dfis",
+  "ordem": 2,
+  "categoria": "cardiaco",
+  "nome": "Desdobramento fisiológico de B2",
+  "caracteristicas": "Na inspiração, o maior retorno venoso ao VD atrasa P2 e separa A2 de P2 (“tum-tlá”). Na expiração, B2 volta a ser única. O desdobramento varia com a respiração.",
+  "onde": "Foco pulmonar (2º espaço intercostal esquerdo), com o diafragma.",
+  "causas": "Normal, especialmente em crianças e adultos jovens.",
+  "fisiologia": [
+    {
+      "titulo": "Base",
+      "texto": "B2 tem dois componentes, o fechamento da valva aórtica (A2) e o da pulmonar (P2). A2 vem primeiro."
+    },
+    {
+      "titulo": "Por que varia",
+      "texto": "na inspiração, a pressão dentro do tórax cai e mais sangue volta ao ventrículo direito. A ejeção pulmonar demora mais, e P2 se atrasa."
+    },
+    {
+      "titulo": "Por que some na expiração",
+      "texto": "o retorno venoso ao lado direito diminui, P2 se aproxima de A2 e o ouvido percebe um som único."
+    },
+    {
+      "titulo": "Como separar do fixo",
+      "texto": "aqui o intervalo abre e fecha com a respiração. No desdobramento fixo, ele não muda."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        168,
+        130,
+        "2º EIC E"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Foco pulmonar (2º espaço intercostal esquerdo), acompanhando a respiração",
+      "grupos": [
+        "pulmfoco"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Achado normal, comum em crianças e adultos jovens",
+      "grupos": [
+        "normal"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

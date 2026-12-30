@@ -1,0 +1,75 @@
+{
+  "id": "atpl",
+  "ordem": 26,
+  "categoria": "pulmonar",
+  "nome": "Atrito pleural",
+  "caracteristicas": "Ruído rude e irregular, como couro novo rangendo, no final da inspiração e no início da expiração. Não muda com a tosse, aumenta ao pressionar o estetoscópio e some na apneia.",
+  "onde": "Regiões axilares inferiores e bases.",
+  "causas": "Pleurite infecciosa, tromboembolismo pulmonar com infarto, doenças autoimunes. Tende a desaparecer quando o derrame se acumula.",
+  "fisiologia": [
+    {
+      "titulo": "Normal",
+      "texto": "as pleuras visceral e parietal deslizam uma sobre a outra lubrificadas por uma fina camada de líquido, sem ruído."
+    },
+    {
+      "titulo": "Mecanismo",
+      "texto": "na pleurite, as superfícies ficam inflamadas, ásperas e cobertas de fibrina. Ao deslizarem, elas prendem e soltam de forma intermitente, num ciclo de travar e escorregar, e isso produz um ruído de rangido, como couro novo."
+    },
+    {
+      "titulo": "Momento e local",
+      "texto": "o som aparece quando o deslizamento é maior, no fim da inspiração e no início da expiração. É mais audível nas regiões axilares inferiores e nas bases, onde o pulmão se move mais."
+    },
+    {
+      "titulo": "Comportamento",
+      "texto": "some na apneia porque sem movimento não há atrito. Não muda com a tosse porque não é secreção. Aumenta ao pressionar o estetoscópio porque aproxima as superfícies. Desaparece quando se acumula derrame, que separa as pleuras, e pode voltar quando o líquido é reabsorvido."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        66,
+        240,
+        16,
+        36,
+        ""
+      ],
+      [
+        "c",
+        234,
+        240,
+        16,
+        36,
+        ""
+      ],
+      [
+        "t",
+        150,
+        330,
+        "axilares inferiores e bases"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Regiões axilares inferiores e bases, onde a expansão pulmonar é maior",
+      "grupos": [
+        "bases"
+      ]
+    },
+    "final": {
+      "enunciado": "Como diferenciar este som do atrito do pericárdio?",
+      "certa": "Ele some quando o paciente prende a respiração",
+      "erradas": [
+        "Ele continua igual quando o paciente prende a respiração",
+        "Ele some depois que o paciente tosse",
+        "Ele aparece só na sístole",
+        "Ele só é ouvido com a campânula"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

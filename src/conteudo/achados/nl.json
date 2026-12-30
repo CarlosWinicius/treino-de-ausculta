@@ -1,0 +1,80 @@
+{
+  "id": "nl",
+  "ordem": 1,
+  "categoria": "cardiaco",
+  "nome": "Bulhas normofonéticas (B1 e B2)",
+  "caracteristicas": "Ritmo regular em dois tempos (“tum-tá”). B1, do fechamento das valvas mitral e tricúspide, abre a sístole; B2, do fechamento das valvas aórtica e pulmonar, abre a diástole. A sístole é mais curta que a diástole.",
+  "onde": "Todos os focos. B1 predomina no ápice (foco mitral); B2 predomina na base (focos aórtico e pulmonar).",
+  "causas": "Achado normal.",
+  "fisiologia": [
+    {
+      "titulo": "Origem de B1",
+      "texto": "no início da sístole, a pressão do ventrículo supera a do átrio e as valvas mitral e tricúspide se fecham. A tensão súbita das cúspides e das cordoalhas desacelera bruscamente o sangue, e esse conjunto vibra. A mitral fecha um pouco antes da tricúspide (M1–T1), mas os dois componentes costumam soar como um só."
+    },
+    {
+      "titulo": "Origem de B2",
+      "texto": "no fim da sístole, a pressão ventricular cai abaixo da pressão da aorta e da pulmonar, e as valvas semilunares se fecham. A coluna de sangue que volta é freada de uma vez e faz vibrar valvas e paredes arteriais. Como as pressões arteriais são altas e as valvas são menores e mais tensas, B2 é mais curta e mais aguda que B1."
+    },
+    {
+      "titulo": "Ritmo",
+      "texto": "com frequência normal, a sístole dura menos que a diástole. Por isso o intervalo B1–B2 é menor que o B2–B1, e é assim que se reconhece qual bulha é qual. Na taquicardia, quem encurta é a diástole."
+    },
+    {
+      "titulo": "Onde predomina",
+      "texto": "cada bulha é mais alta perto da valva que a gera. B1 predomina no ápice, sobre a mitral; B2 predomina na base, sobre as grandes artérias."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        132,
+        130,
+        "A"
+      ],
+      [
+        "x",
+        168,
+        130,
+        "P"
+      ],
+      [
+        "x",
+        168,
+        152,
+        "AA"
+      ],
+      [
+        "x",
+        163,
+        195,
+        "T"
+      ],
+      [
+        "x",
+        206,
+        197,
+        "M"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Todos os focos: B1 predomina no ápice e B2 na base",
+      "grupos": [
+        "all"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Achado normal",
+      "grupos": [
+        "normal"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

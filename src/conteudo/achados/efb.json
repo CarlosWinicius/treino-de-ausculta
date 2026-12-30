@@ -1,0 +1,50 @@
+{
+  "id": "efb",
+  "ordem": 19,
+  "categoria": "pulmonar",
+  "nome": "Estertores finos com respiração brônquica",
+  "caracteristicas": "Estertores finos inspiratórios sobre uma área de respiração brônquica (sopro tubário): a combinação típica da consolidação pulmonar.",
+  "onde": "Sobre a área consolidada.",
+  "causas": "Pneumonia com consolidação.",
+  "fisiologia": [
+    {
+      "titulo": "Dois fenômenos sobrepostos",
+      "texto": "a área consolidada conduz o som brônquico sem filtrar, e por isso se ouve respiração brônquica. Ao mesmo tempo, bronquíolos e alvéolos parcialmente cheios de exsudato se abrem de forma explosiva na inspiração e produzem estertores finos."
+    },
+    {
+      "titulo": "Evolução na pneumonia",
+      "texto": "no início, com alvéolos parcialmente preenchidos, predominam os estertores. Na consolidação completa, predomina o sopro tubário. Na resolução, os alvéolos voltam a ter ar e os estertores reaparecem (crepitação de retorno). Este som representa a fase em que os dois coexistem."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        200,
+        235,
+        32,
+        40,
+        "área consolidada (ex.)"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Sobre a área de consolidação pulmonar",
+      "grupos": [
+        "consol"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Pneumonia com consolidação",
+      "grupos": [
+        "consol"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

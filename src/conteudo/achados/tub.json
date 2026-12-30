@@ -1,0 +1,60 @@
+{
+  "id": "tub",
+  "ordem": 18,
+  "categoria": "pulmonar",
+  "nome": "Sopro tubário (respiração brônquica)",
+  "caracteristicas": "Som alto, agudo e “oco”, com pausa nítida entre inspiração e expiração; a expiração é tão ou mais longa e intensa que a inspiração.",
+  "onde": "Sobre a traqueia, é normal (som traqueal). Sobre o parênquima, indica consolidação.",
+  "causas": "Pneumonia com consolidação, atelectasia com brônquio pérvio. Vem com frêmito toracovocal aumentado e macicez.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "na consolidação, os alvéolos estão cheios de exsudato e o tecido vira um meio sólido e homogêneo. Ao contrário do pulmão aerado, ele conduz bem as frequências altas."
+    },
+    {
+      "titulo": "Resultado",
+      "texto": "o som produzido nos brônquios grandes, igual ao traqueal, chega à parede torácica sem ser filtrado. Ouve-se um som alto, agudo, com expiração longa e pausa entre as fases: o sopro tubário."
+    },
+    {
+      "titulo": "Condição indispensável",
+      "texto": "o brônquio que leva à área consolidada precisa estar pérvio. Se estiver obstruído (atelectasia obstrutiva, tumor), não há transmissão e o murmúrio fica abolido."
+    },
+    {
+      "titulo": "Mesma física, outros sinais",
+      "texto": "a boa condução explica também o frêmito toracovocal aumentado, a broncofonia, a egofonia e a pectorilóquia sobre a mesma área."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        200,
+        235,
+        32,
+        40,
+        "área consolidada (ex.)"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Sobre parênquima consolidado, onde normalmente haveria murmúrio vesicular",
+      "grupos": [
+        "consol"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Consolidação (pneumonia) ou atelectasia com brônquio pérvio; frêmito toracovocal aumentado",
+      "grupos": [
+        "consol"
+      ]
+    }
+  },
+  "naoOferecerCom": [
+    "traq"
+  ],
+  "gravacoes": [],
+  "revisadoPor": null
+}

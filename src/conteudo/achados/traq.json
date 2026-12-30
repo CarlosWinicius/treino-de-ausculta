@@ -1,0 +1,58 @@
+{
+  "id": "traq",
+  "ordem": 17,
+  "categoria": "pulmonar",
+  "nome": "Som traqueal normal",
+  "caracteristicas": "Som intenso, agudo e áspero, com inspiração e expiração de duração parecida e uma pausa entre elas.",
+  "onde": "Sobre a traqueia, no pescoço (fúrcula esternal).",
+  "causas": "Normal nesse local. O mesmo padrão sobre o parênquima indica consolidação (sopro tubário).",
+  "fisiologia": [
+    {
+      "titulo": "Origem",
+      "texto": "o ar passa rápido e de forma turbulenta pela traqueia, um tubo largo logo abaixo da pele."
+    },
+    {
+      "titulo": "Por que é alto, agudo e áspero",
+      "texto": "entre a fonte e o estetoscópio não há parênquima para filtrar o som. Todas as frequências chegam, inclusive as altas."
+    },
+    {
+      "titulo": "Por que as fases são parecidas e há pausa",
+      "texto": "a velocidade do ar é semelhante na entrada e na saída, então inspiração e expiração soam iguais. Na troca de fase o fluxo para por um instante, e isso cria a pausa."
+    },
+    {
+      "titulo": "Uso clínico",
+      "texto": "é a referência do 'som brônquico'. Se esse padrão aparece sobre o pulmão, o parênquima perdeu o ar e passou a conduzir o som, ou seja, há consolidação."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        150,
+        36,
+        "traqueia"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Sobre a traqueia, no pescoço (fúrcula esternal)",
+      "grupos": [
+        "cerv"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Achado normal nesse local; sobre o pulmão indicaria consolidação",
+      "grupos": [
+        "normal"
+      ]
+    }
+  },
+  "naoOferecerCom": [
+    "tub"
+  ],
+  "gravacoes": [],
+  "revisadoPor": null
+}

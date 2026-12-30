@@ -1,0 +1,73 @@
+{
+  "id": "eg",
+  "ordem": 21,
+  "categoria": "pulmonar",
+  "nome": "Estertores grossos (bolhosos)",
+  "caracteristicas": "Sons descontínuos, mais longos e graves que os finos, como bolhas estourando. Ocorrem no início da inspiração e na expiração e podem mudar com a tosse.",
+  "onde": "Variável; acompanham as áreas com secreção.",
+  "causas": "Bronquite, bronquiectasias, pneumonia com secreção, edema agudo de pulmão avançado.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "o ar atravessa secreção acumulada em vias aéreas de maior calibre, formando e estourando bolhas. A abertura de vias maiores também contribui."
+    },
+    {
+      "titulo": "Por que são mais longos e graves que os finos",
+      "texto": "a via é mais larga e a quantidade de líquido que vibra é maior, então cada estalido dura mais e tem frequência mais baixa (som 'bolhoso')."
+    },
+    {
+      "titulo": "Por que no início da inspiração e na expiração",
+      "texto": "o fluxo atravessa as vias maiores logo no começo da inspiração e de novo na expiração, onde está a secreção."
+    },
+    {
+      "titulo": "Por que mudam com a tosse",
+      "texto": "a tosse desloca ou elimina a secreção, e os estertores mudam de lugar, diminuem ou somem."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        100,
+        185,
+        38,
+        100,
+        "d"
+      ],
+      [
+        "c",
+        200,
+        185,
+        38,
+        100,
+        "d"
+      ],
+      [
+        "t",
+        150,
+        330,
+        "variável (onde há secreção)"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Áreas com secreção, variáveis; podem mudar após a tosse",
+      "grupos": [
+        "dif"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Secreção nas vias aéreas: bronquiectasias, bronquite crônica, edema agudo de pulmão avançado",
+      "grupos": [
+        "aw",
+        "consol"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

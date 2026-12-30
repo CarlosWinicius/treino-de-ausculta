@@ -1,0 +1,73 @@
+{
+  "id": "civ",
+  "ordem": 8,
+  "categoria": "cardiaco",
+  "nome": "Sopro da comunicação interventricular (CIV)",
+  "caracteristicas": "Sopro holossistólico rude e intenso, muitas vezes com frêmito, de B1 a B2. Curiosamente, CIVs pequenas costumam dar sopros mais altos.",
+  "onde": "Borda esternal esquerda baixa (3º–4º espaço intercostal), irradiando para a direita do esterno, “em faixa”.",
+  "causas": "Cardiopatia congênita (CIV). Em adultos, também a ruptura do septo após infarto.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "há comunicação entre os ventrículos. Na sístole, o ventrículo esquerdo, a cerca de 120 mmHg, ejeta sangue para o direito, a cerca de 25 mmHg."
+    },
+    {
+      "titulo": "Por que é holossistólico",
+      "texto": "essa diferença de pressão existe durante toda a sístole, de B1 a B2."
+    },
+    {
+      "titulo": "Por que é rude e intenso",
+      "texto": "o gradiente grande através de um orifício pequeno gera um jato muito rápido e turbulento, que costuma ser palpável como frêmito."
+    },
+    {
+      "titulo": "O paradoxo do tamanho",
+      "texto": "na CIV pequena, o gradiente se mantém e o jato é mais veloz, então o sopro é mais alto. Na CIV grande, as pressões tendem a se igualar, e, se surgir hipertensão pulmonar, o sopro diminui (caminho para Eisenmenger)."
+    },
+    {
+      "titulo": "Irradiação",
+      "texto": "o jato atravessa o septo da esquerda para a direita, por isso o sopro é máximo na borda esternal esquerda baixa e se espalha para a direita do esterno, 'em faixa'."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        166,
+        168,
+        ""
+      ],
+      [
+        "a",
+        158,
+        168,
+        112,
+        168,
+        "em faixa"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Borda esternal esquerda baixa (3º–4º espaço intercostal), irradiando “em faixa” para a direita",
+      "grupos": [
+        "bee"
+      ]
+    },
+    "final": {
+      "enunciado": "O que costuma acontecer com este sopro quando o defeito é pequeno?",
+      "certa": "Fica mais intenso, porque o jato é mais rápido",
+      "erradas": [
+        "Fica mais fraco, porque passa menos sangue",
+        "Passa a ser diastólico",
+        "Vira um sopro contínuo",
+        "Só aparece na inspiração"
+      ]
+    }
+  },
+  "naoOferecerCom": [
+    "im"
+  ],
+  "gravacoes": [],
+  "revisadoPor": null
+}

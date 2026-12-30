@@ -1,0 +1,70 @@
+{
+  "id": "im",
+  "ordem": 7,
+  "categoria": "cardiaco",
+  "nome": "Sopro da insuficiência mitral",
+  "caracteristicas": "Sopro holossistólico (pansistólico) em platô, de timbre suave, “em jato de vapor”: vai de B1 até B2 e pode encobri-la. B1 costuma estar hipofonética; B3 pode acompanhar.",
+  "onde": "Foco mitral (ápice), com irradiação para a axila.",
+  "causas": "Prolapso da valva mitral, doença reumática, dilatação do VE, disfunção de músculo papilar (isquemia), endocardite.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "a valva mitral não coapta. Durante a sístole, o ventrículo esquerdo ejeta parte do sangue de volta para o átrio, onde a pressão é muito menor."
+    },
+    {
+      "titulo": "Por que é holossistólico e em platô",
+      "texto": "a pressão do ventrículo supera a do átrio desde a contração isovolumétrica até o fim da sístole, e o gradiente se mantém alto e quase constante. O sopro então começa com B1, vai até B2 e tem intensidade uniforme."
+    },
+    {
+      "titulo": "Timbre",
+      "texto": "o gradiente grande produz um jato de alta velocidade, e o sopro sai agudo, soprado, 'em jato de vapor'. Ouve-se melhor com o diafragma."
+    },
+    {
+      "titulo": "Irradiação",
+      "texto": "o jato se dirige para trás e para a lateral do átrio esquerdo, por isso o sopro irradia para a axila."
+    },
+    {
+      "titulo": "Achados associados",
+      "texto": "B1 fica hipofonética porque as cúspides não se encontram bem. O volume regurgitado volta ao ventrículo na diástole, e essa sobrecarga de volume pode gerar B3."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        206,
+        197,
+        ""
+      ],
+      [
+        "a",
+        214,
+        197,
+        266,
+        184,
+        "axila"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Foco mitral (ápice), irradiando para a axila",
+      "grupos": [
+        "apex"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Prolapso de cúspide, doença reumática, dilatação do VE, disfunção de músculo papilar, endocardite",
+      "grupos": [
+        "reum"
+      ]
+    }
+  },
+  "naoOferecerCom": [
+    "civ"
+  ],
+  "gravacoes": [],
+  "revisadoPor": null
+}

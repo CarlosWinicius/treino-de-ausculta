@@ -1,0 +1,64 @@
+{
+  "id": "iao",
+  "ordem": 10,
+  "categoria": "cardiaco",
+  "nome": "Sopro da insuficiência aórtica",
+  "caracteristicas": "Sopro protodiastólico aspirativo, agudo (de alta frequência) e suave, em decrescendo, que começa imediatamente após B2.",
+  "onde": "Foco aórtico acessório (3º espaço intercostal esquerdo, borda esternal), com o diafragma, o paciente sentado e inclinado para a frente, em expiração forçada.",
+  "causas": "Doença reumática, dilatação da raiz da aorta, valva bicúspide, endocardite. Acompanha pulso em martelo d’água e pressão de pulso alargada.",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "a valva aórtica não fecha bem. Na diástole, o sangue reflui da aorta, de pressão alta, para o ventrículo esquerdo, de pressão baixa."
+    },
+    {
+      "titulo": "Por que começa logo após B2 e decresce",
+      "texto": "a diferença de pressão é máxima no instante em que a valva deveria fechar. Ao longo da diástole, a pressão aórtica cai e a ventricular sobe com o enchimento, o gradiente diminui e o sopro vai sumindo (decrescendo)."
+    },
+    {
+      "titulo": "Timbre",
+      "texto": "o gradiente alto com orifício regurgitante pequeno produz um jato rápido, e o som sai agudo, suave e aspirativo, como um 'shhh'. Por ser agudo e fraco, ouve-se com o diafragma bem apoiado."
+    },
+    {
+      "titulo": "Local e posição",
+      "texto": "o jato corre ao longo do septo em direção ao ventrículo, por isso se ouve melhor na borda esternal esquerda (foco aórtico acessório). Inclinar o paciente para a frente aproxima a raiz da aorta da parede torácica, e a expiração reduz o ar entre o coração e o estetoscópio."
+    },
+    {
+      "titulo": "Sinais periféricos",
+      "texto": "o ventrículo ejeta volume grande e parte dele volta na diástole. A pressão sistólica sobe e a diastólica cai, alargando a pressão de pulso: daí o pulso em martelo d’água."
+    }
+  ],
+  "torax": {
+    "vista": "anterior",
+    "marcas": [
+      [
+        "x",
+        168,
+        152,
+        "3º EIC E"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Foco aórtico acessório (3º espaço intercostal esquerdo), paciente sentado, inclinado para a frente, em expiração",
+      "grupos": [
+        "aoacc",
+        "bee"
+      ]
+    },
+    "final": {
+      "enunciado": "Que sinal periférico acompanha a forma crônica grave?",
+      "certa": "Pulso em martelo d’água, com pressão de pulso alargada",
+      "erradas": [
+        "Pulso paradoxal",
+        "Pulso de baixa amplitude e subida lenta",
+        "Pulso alternante",
+        "Pulso irregularmente irregular"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

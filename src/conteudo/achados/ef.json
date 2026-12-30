@@ -1,0 +1,72 @@
+{
+  "id": "ef",
+  "ordem": 20,
+  "categoria": "pulmonar",
+  "nome": "Estertores finos (crepitantes)",
+  "caracteristicas": "Sons descontínuos, muito curtos, agudos e de baixa intensidade, no meio e no final da inspiração. Lembram o abrir de um velcro ou o atrito de fios de cabelo e não mudam com a tosse.",
+  "onde": "Bases pulmonares, principalmente.",
+  "causas": "Congestão pulmonar (insuficiência cardíaca), fase inicial da pneumonia, doenças intersticiais (fibrose pulmonar).",
+  "fisiologia": [
+    {
+      "titulo": "Mecanismo",
+      "texto": "são estalidos de reabertura. Na expiração, pequenas vias aéreas (bronquíolos) se fecham porque estão com líquido ao redor (congestão, inflamação) ou porque o tecido é rígido e retrai (fibrose). Na inspiração seguinte, quando a pressão transpulmonar fica suficiente, cada uma se abre de repente, as pressões dos dois lados se igualam de uma vez e surge um estalido curto."
+    },
+    {
+      "titulo": "Por que no meio e no fim da inspiração",
+      "texto": "as vias pequenas e mais colapsadas são as últimas a abrir, então os estalidos se acumulam no final da fase."
+    },
+    {
+      "titulo": "Por que nas bases",
+      "texto": "pela gravidade, as regiões dependentes acumulam mais líquido e sofrem mais colapso."
+    },
+    {
+      "titulo": "Por que não mudam com a tosse",
+      "texto": "não há secreção móvel envolvida, apenas vias que abrem e fecham. Por isso persistem depois de tossir, ao contrário dos estertores grossos."
+    }
+  ],
+  "torax": {
+    "vista": "posterior",
+    "marcas": [
+      [
+        "c",
+        100,
+        272,
+        32,
+        22,
+        ""
+      ],
+      [
+        "c",
+        200,
+        272,
+        32,
+        22,
+        ""
+      ],
+      [
+        "t",
+        150,
+        330,
+        "bases"
+      ]
+    ]
+  },
+  "perguntas": {
+    "onde": {
+      "certa": "Bases pulmonares, principalmente",
+      "grupos": [
+        "bases"
+      ]
+    },
+    "final": {
+      "enunciado": "Quais são as causas e associações?",
+      "certa": "Congestão pulmonar (insuficiência cardíaca), pneumonia inicial, doença intersticial (fibrose)",
+      "grupos": [
+        "consol"
+      ]
+    }
+  },
+  "naoOferecerCom": [],
+  "gravacoes": [],
+  "revisadoPor": null
+}

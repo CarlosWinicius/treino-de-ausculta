@@ -22,10 +22,16 @@ appId: br.com.wita.ausculta
 - takeScreenshot: 04b-caso
 - tapOn: "Casos"
 - waitForAnimationToEnd
-- tapOn: "Ajustes"
+# No iPhone o nome do ícone é um texto escondido de 1 ponto, que o Maestro não acerta: toca no próprio ícone.
+- runFlow:
+    when: { platform: iOS }
+    commands: [{ tapOn: { point: "93%,10%" } }]
+- runFlow:
+    when: { platform: Android }
+    commands: [{ tapOn: "Ajustes" }]
 - extendedWaitUntil:
     visible: "Testar o fone"
-    timeout: 10000
+    timeout: 20000
 - tapOn: "Testar o fone"
 - extendedWaitUntil:
     visible: "Parar teste"

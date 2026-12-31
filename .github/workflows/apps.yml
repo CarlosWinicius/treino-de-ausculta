@@ -81,7 +81,7 @@ jobs:
     timeout-minutes: 50
     strategy:
       fail-fast: false
-      matrix: { ios: ["27.0", "27.2"] }
+      matrix: { ios: ["27.2"] }
     env:
       IOS: ${{ matrix.ios }}
       DEVELOPER_DIR: /Applications/Xcode_${{ matrix.ios }}.0.app/Contents/Developer

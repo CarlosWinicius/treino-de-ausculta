@@ -29,6 +29,12 @@ jobs:
     needs: rascunho
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: "36", alvo: google_apis }
+          - { api: "37.0", alvo: google_apis_ps16k }
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -48,7 +54,7 @@ jobs:
           # Assinatura descartável, só para instalar no aparelho virtual.
           keytool -genkeypair -keystore /tmp/t.jks -storepass teste123 -alias t -keyalg RSA -validity 2 -dname CN=teste
           $ANDROID_HOME/build-tools/36.0.0/apksigner sign --ks /tmp/t.jks --ks-pass pass:teste123 --out /tmp/teste.apk saida/ausculta-sem-assinatura.apk
-          gh release upload "$RASCUNHO" saida/*
+          if [ "${{ matrix.api }}" = 36 ]; then gh release upload "$RASCUNHO" saida/*; fi
       - run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -56,8 +62,8 @@ jobs:
       - name: Testar no aparelho virtual
         uses: ReactiveCircus/android-emulator-runner@v2
         with:
-          api-level: 36
-          target: google_apis
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.alvo }}
           arch: x86_64
           profile: pixel_7
           disable-animations: true
@@ -66,7 +72,7 @@ jobs:
       - name: Guardar telas
         if: always()
         run: |
-          [ -d telas ] && tar czf telas-android.tgz telas && gh release upload "$RASCUNHO" telas-android.tgz
+          [ -d telas ] && tar czf telas-android-${{ matrix.api }}.tgz telas && gh release upload "$RASCUNHO" telas-android-${{ matrix.api }}.tgz
 
   iphone:
     needs: rascunho
@@ -90,6 +96,7 @@ jobs:
           exit ${PIPESTATUS[0]}
       - run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Testar no simulador
+        timeout-minutes: 14
         run: bash testes-app/iphone.sh
       - name: Guardar telas
         if: always()

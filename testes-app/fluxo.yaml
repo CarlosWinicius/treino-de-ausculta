@@ -17,6 +17,11 @@ appId: br.com.wita.ausculta
 - tapOn: "Casos"
 - waitForAnimationToEnd
 - takeScreenshot: 04-casos
+- tapOn: "Desmaio.*"
+- waitForAnimationToEnd
+- takeScreenshot: 04b-caso
+- tapOn: "Casos"
+- waitForAnimationToEnd
 - tapOn: "Ajustes"
 - extendedWaitUntil:
     visible: "Testar o fone"

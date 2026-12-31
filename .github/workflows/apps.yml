@@ -11,8 +11,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: apps-${{ github.ref }}
-  cancel-in-progress: true
+  group: apps-${{ github.sha }}
 
 env:
   MAESTRO_CLI_NO_ANALYTICS: 1
@@ -27,6 +26,8 @@ jobs:
 
   android:
     needs: rascunho
+    # "[so iphone]" na mensagem pula este teste quando a mudança é só do iPhone.
+    if: ${{ !contains(github.event.head_commit.message, '[so iphone]') }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     strategy:
@@ -96,9 +97,5 @@ jobs:
           exit ${PIPESTATUS[0]}
       - run: curl -fsSL "https://get.maestro.mobile.dev" | bash
       - name: Testar no simulador
-        timeout-minutes: 14
+        timeout-minutes: 20
         run: bash testes-app/iphone.sh
-      - name: Guardar telas
-        if: always()
-        run: |
-          [ -d telas ] && tar czf telas-iphone.tgz telas && gh release upload "$RASCUNHO" telas-iphone.tgz

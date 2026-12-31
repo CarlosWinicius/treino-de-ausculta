@@ -1,0 +1,47 @@
+# Roda igual no Android e no iPhone com o Maestro (maestro.dev).
+appId: br.com.wita.ausculta
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Comece por aqui"
+    timeout: 90000
+- takeScreenshot: 01-inicio
+- assertNotVisible: ".*R\\$.*"
+- tapOn: "Treinar"
+- waitForAnimationToEnd
+- takeScreenshot: 02-treinar
+- tapOn: "Biblioteca"
+- waitForAnimationToEnd
+- takeScreenshot: 03-biblioteca
+- tapOn: "Casos"
+- waitForAnimationToEnd
+- takeScreenshot: 04-casos
+- tapOn: "Ajustes"
+- extendedWaitUntil:
+    visible: "Testar o fone"
+    timeout: 10000
+- tapOn: "Testar o fone"
+- extendedWaitUntil:
+    visible: "Parar teste"
+    timeout: 10000
+- takeScreenshot: 05-som-tocando
+# Sair do app precisa parar o som.
+- runFlow:
+    when: { platform: Android }
+    commands:
+      - pressKey: Home
+      - launchApp: { stopApp: false }
+      - extendedWaitUntil:
+          visible: "Testar o fone"
+          timeout: 15000
+      - back
+      - extendedWaitUntil:
+          visible: "Casos clínicos"
+          timeout: 10000
+      - tapOn: "Ajustes"
+- scrollUntilVisible:
+    element: "Salvar cópia"
+- tapOn: "Salvar cópia"
+- waitForAnimationToEnd
+- takeScreenshot: 06-salvar-copia

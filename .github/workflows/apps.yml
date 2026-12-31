@@ -1,0 +1,97 @@
+name: Montar os apps
+
+# Monta e testa os apps de Android e iPhone. O resultado vai para um rascunho em Releases,
+# que só quem edita o repositório vê. Nada aqui publica em loja.
+on:
+  push:
+    branches: [apps-celular]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  MAESTRO_CLI_NO_ANALYTICS: 1
+  GH_TOKEN: ${{ github.token }}
+  RASCUNHO: apps-${{ github.run_number }}
+
+jobs:
+  rascunho:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh release create "$RASCUNHO" --draft --prerelease --target "$GITHUB_SHA" --title "Apps, montagem ${{ github.run_number }}" --notes "Montagem de teste." -R "$GITHUB_REPOSITORY"
+
+  android:
+    needs: rascunho
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm test
+      - run: npm run app
+      - name: Montar
+        run: cd android && ./gradlew --no-daemon assembleRelease bundleRelease
+      - name: Separar os arquivos
+        run: |
+          mkdir saida
+          cp android/app/build/outputs/apk/release/app-release-unsigned.apk saida/ausculta-sem-assinatura.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab saida/ausculta-sem-assinatura.aab
+          # Assinatura descartável, só para instalar no aparelho virtual.
+          keytool -genkeypair -keystore /tmp/t.jks -storepass teste123 -alias t -keyalg RSA -validity 2 -dname CN=teste
+          $ANDROID_HOME/build-tools/36.0.0/apksigner sign --ks /tmp/t.jks --ks-pass pass:teste123 --out /tmp/teste.apk saida/ausculta-sem-assinatura.apk
+          gh release upload "$RASCUNHO" saida/*
+      - run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Testar no aparelho virtual
+        uses: ReactiveCircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_7
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash testes-app/android.sh
+      - name: Guardar telas
+        if: always()
+        run: |
+          [ -d telas ] && tar czf telas-android.tgz telas && gh release upload "$RASCUNHO" telas-android.tgz
+
+  iphone:
+    needs: rascunho
+    runs-on: xcode-27
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v6
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci
+      - run: npm run app
+      - name: Montar para aparelho, sem assinatura
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination generic/platform=iOS -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build | tail -30
+          exit ${PIPESTATUS[0]}
+      - name: Montar para o simulador
+        run: |
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath /tmp/dd CODE_SIGNING_ALLOWED=NO build | tail -30
+          exit ${PIPESTATUS[0]}
+      - run: curl -fsSL "https://get.maestro.mobile.dev" | bash
+      - name: Testar no simulador
+        run: bash testes-app/iphone.sh
+      - name: Guardar telas
+        if: always()
+        run: |
+          [ -d telas ] && tar czf telas-iphone.tgz telas && gh release upload "$RASCUNHO" telas-iphone.tgz

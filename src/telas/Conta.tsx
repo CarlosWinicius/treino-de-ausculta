@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { apagaConta, atualiza, cancelaRenovacao, entra, mandaCodigo, sai, useConta } from "../servidor/conta";
+import { NO_APP } from "../plataforma";
 import { TEM_SERVIDOR, VENDA } from "../venda";
 
 const dia = (t: number) => new Date(t).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" });
@@ -8,7 +9,7 @@ export function Conta() {
   const c = useConta();
   return (
     <section className="inicio">
-      {!TEM_SERVIDOR ? <><h1>A conta ainda não existe</h1><p className="lide">Ela chega junto com a assinatura. Até lá, o app inteiro funciona sem login.</p><a className="principal" href="#/treinar">Treinar agora</a></>
+      {!TEM_SERVIDOR ? <><h1>A conta ainda não existe</h1><p className="lide">{NO_APP ? "O app inteiro funciona sem login." : "Ela chega junto com a assinatura. Até lá, o app inteiro funciona sem login."}</p><a className="principal" href="#/treinar">Treinar agora</a></>
         : c.email ? <Dentro /> : c.situacao === "carregando" ? <h1>Abrindo sua conta</h1> : <Entrar />}
     </section>
   );
@@ -32,7 +33,7 @@ function Entrar() {
   return (
     <>
       <h1>{mandou ? "Digite o código" : "Entrar"}</h1>
-      <p className="lide">{mandou ? <>Mandamos um código para {email.trim()}. Se não chegar em alguns minutos, olhe o spam.</> : "Você recebe um código por e-mail e não precisa de senha. Para assinar, entre primeiro."}</p>
+      <p className="lide">{mandou ? <>Mandamos um código para {email.trim()}. Se não chegar em alguns minutos, olhe o spam.</> : `Você recebe um código por e-mail e não precisa de senha.${NO_APP ? "" : " Para assinar, entre primeiro."}`}</p>
       <form className="formulario" onSubmit={envia}>
         {!mandou ? <label key="e">E-mail<input type="email" required autoComplete="email" maxLength={254} value={email} onChange={(e) => setEmail(e.target.value)} /></label>
           : <label key="c">Código<input inputMode="numeric" autoComplete="one-time-code" required autoFocus pattern="[0-9 ]{6,12}" value={codigo} onChange={(e) => setCodigo(e.target.value)} /></label>}
@@ -40,7 +41,7 @@ function Entrar() {
       </form>
       {erro && <p role="alert" className="erro">{erro}</p>}
       {mandou && <div className="linha-botoes"><button className="discreto" disabled={indo} onClick={() => void pede()}>Mandar outro código</button><button className="discreto" onClick={() => { setMandou(false); setCodigo(""); setErro(""); }}>Trocar o e-mail</button></div>}
-      {!mandou && <p className="nota">Ainda não assina? <a href="#/planos">Veja a assinatura</a>. A amostra grátis não pede conta.</p>}
+      {!mandou && <p className="nota">{!NO_APP && <>Ainda não assina? <a href="#/planos">Veja a assinatura</a>. </>}A amostra grátis não pede conta.</p>}
     </>
   );
 }
@@ -74,7 +75,7 @@ function Dentro() {
       {!a && situacao === "pronta" && <>
         <h2>Nenhuma assinatura neste e-mail</h2>
         <p>Se você acabou de pagar, a liberação leva alguns minutos. Se você assinou com outro e-mail, saia e entre com ele.</p>
-        <div className="linha-botoes"><button className="principal" onClick={() => void atualiza()}>Conferir de novo</button>{VENDA.aberta && <a className="secundario" href="#/planos">Ver a assinatura</a>}</div>
+        <div className="linha-botoes"><button className="principal" onClick={() => void atualiza()}>Conferir de novo</button>{VENDA.aberta && !NO_APP && <a className="secundario" href="#/planos">Ver a assinatura</a>}</div>
       </>}
       <h2>Sair ou apagar</h2>
       <div className="linha-botoes"><button className="secundario" onClick={() => void sai()}>Sair deste aparelho</button>{!confirma && <button className="secundario" onClick={() => setConfirma(true)}>Apagar a conta</button>}</div>

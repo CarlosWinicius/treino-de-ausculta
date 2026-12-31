@@ -1,3 +1,4 @@
+import { NO_APP } from "../plataforma";
 import { TEM_SERVIDOR, VENDA } from "../venda";
 
 export function Privacidade() {
@@ -6,8 +7,8 @@ export function Privacidade() {
       <h1>Privacidade</h1>
       <p className="lide">{TEM_SERVIDOR ? "Para usar o Ausculta sem conta, você não informa nenhum dado pessoal." : "O Ausculta não pede nem recebe dados pessoais seus."}</p>
       <h2>O que fica no seu aparelho</h2>
-      <p>Respostas, revisões, casos, simulados e ajustes ficam guardados no navegador. Em <a href="#/ajustes">Ajustes</a> você baixa uma cópia ou apaga tudo. O app não usa anúncios nem rastreadores.</p>
-      <p>O site é hospedado no GitHub Pages, que registra o endereço de internet de quem acessa, por segurança.</p>
+      <p>Respostas, revisões, casos, simulados e ajustes ficam guardados {NO_APP ? "no app" : "no navegador"}. Em <a href="#/ajustes">Ajustes</a> você salva uma cópia ou apaga tudo. O app não usa anúncios nem rastreadores.</p>
+      {!NO_APP && <p>O site é hospedado no GitHub Pages, que registra o endereço de internet de quem acessa, por segurança.</p>}
       {TEM_SERVIDOR && <>
         <h2>O que guardamos no servidor</h2>
         <table><thead><tr><th>Dado</th><th>Para quê</th><th>Até quando</th></tr></thead><tbody>

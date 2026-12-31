@@ -6,10 +6,12 @@ import { App } from "./App";
 import { abreGuardado } from "./nucleo/acesso";
 import { iniciaRota } from "./nucleo/rota";
 import { iniciaConta } from "./servidor/conta";
+import { NO_APP } from "./plataforma";
 
 iniciaRota();
 abreGuardado();
 iniciaConta();
+if (NO_APP) void import("./nucleo/nativo").then((n) => n.iniciaNativo());
 
 createRoot(document.getElementById("app")!).render(<StrictMode><App /></StrictMode>);
 

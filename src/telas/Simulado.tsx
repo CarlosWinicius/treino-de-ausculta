@@ -1,3 +1,4 @@
+import { NO_APP } from "../plataforma";
 import { useEffect, useRef, useState } from "react";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
 import { ACHADOS, porId, type Categoria } from "../conteudo";
@@ -39,7 +40,7 @@ export function Simulado() {
         {tamanhos.filter((n) => n <= max).map((n) => <button key={n} aria-pressed={tam === n} onClick={() => setTam(n)}>{n} sons, até {Math.ceil((n * POR_SOM) / 60)} minutos</button>)}
       </div></fieldset>
       <button className="principal" onClick={() => setIds(montaProva(filtro, tam))}>Começar o simulado</button>
-      {!completo() && <p className="nota">Este é o simulado curto, com os sons grátis. <a href="#/planos">Quem assina</a> faz provas de 10 e 20 sons com o acervo inteiro.</p>}
+      {!completo() && <p className="nota">Este é o simulado curto, com os sons grátis. {NO_APP ? <>Já assina? <a href="#/conta">Entre na sua conta</a>.</> : <><a href="#/planos">Quem assina</a> faz provas de 10 e 20 sons com o acervo inteiro.</>}</p>}
       {provas.length > 0 && <>
         <h2>Simulados anteriores</h2>
         <ul className="linhas">{[...provas].reverse().slice(0, 10).map((p) => (

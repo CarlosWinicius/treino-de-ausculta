@@ -16,6 +16,7 @@ import { Progresso } from "./telas/Progresso";
 import { Simulado } from "./telas/Simulado";
 import { Termos } from "./telas/Termos";
 import { Treinar } from "./telas/Treinar";
+import { NO_APP } from "./plataforma";
 import { VENDA } from "./venda";
 import { Trilhas } from "./telas/Trilhas";
 
@@ -28,10 +29,11 @@ type NoMenu = keyof typeof TELAS;
 type Tela = NoMenu | keyof typeof SEM_MENU;
 const NOMES: Record<Tela, string> = { ...TELAS, ...SEM_MENU };
 const PRINCIPAIS: NoMenu[] = ["inicio", "treinar", "trilhas", "casos", "biblioteca"];
-const OUTRAS: NoMenu[] = ["comparar", "simulado", "progresso", "planos", "ajustes"];
+const OUTRAS: NoMenu[] = NO_APP ? ["comparar", "simulado", "progresso", "ajustes"] : ["comparar", "simulado", "progresso", "planos", "ajustes"];
 
 function daUrl(): { tela: Tela; item?: string } {
   const [t, item] = location.hash.replace(/^#\/?/, "").split("/");
+  if (NO_APP && t === "planos") return { tela: "conta" };
   return { tela: t in NOMES ? (t as Tela) : "inicio", item };
 }
 
@@ -72,7 +74,7 @@ export function App() {
         {tela === "simulado" && <Simulado />}
         {tela === "progresso" && <Progresso />}
         {tela === "ajustes" && <Ajustes />}
-        {tela === "planos" && <Planos />}
+        {!NO_APP && tela === "planos" && <Planos />}
         {tela === "conta" && <Conta />}
         {tela === "privacidade" && <Privacidade />}
         {tela === "termos" && <Termos />}

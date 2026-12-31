@@ -1,3 +1,4 @@
+import { NO_APP } from "../plataforma";
 import { useEffect, useMemo, useState } from "react";
 import type { Som } from "../audio/sintese";
 import { para, prepara, toca, useTocador } from "../audio/tocador";
@@ -56,6 +57,7 @@ export function Inicio() {
 }
 
 function Aviso() {
+  if (NO_APP) return completo() ? null : <p className="aviso">Você está na amostra grátis, com 10 sons e 2 casos. Já assina? <a href="#/conta">Entre na sua conta</a></p>;
   if (!VENDA.aberta) return <p className="aviso">Por enquanto o Ausculta está todo aberto. Quando a assinatura abrir, 10 sons e 2 casos continuam grátis. <a href="#/planos">Ver o que muda</a></p>;
   return completo() ? null : <p className="aviso">Você está na amostra grátis, com 10 sons e 2 casos. <a href="#/planos">Ver a assinatura</a></p>;
 }

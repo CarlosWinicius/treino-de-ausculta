@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-app
 .DS_Store
 # Áudio só entra com licença registrada: veja CONTEUDO.md
 *.mp3
